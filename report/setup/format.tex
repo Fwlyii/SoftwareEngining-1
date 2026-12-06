@@ -1,162 +1,113 @@
 % !Mode:: "TeX:UTF-8"
-%  Authors: 张井   Jing Zhang: prayever@gmail.com     天津大学2010级管理与经济学部信息管理与信息系统专业硕士生
-%           余蓝涛 Lantao Yu: lantaoyu1991@gmail.com  天津大学2008级精密仪器与光电子工程学院测控技术与仪器专业本科生
-
-% 2018/5/23修正
-%           李幼萌 Youmeng Li: liyoumeng@tju.edu.cn   天津大学软件学院软件工程系
-
-%%%%%%%%%%%%%%%%% Fonts Definition and Basics %%%%%%%%%%%%%%%%%
-\newcommand{\song}{\CJKfamily{zhsong}}  % 宋体
-\newcommand{\fs}{\CJKfamily{zhfs}}      % 仿宋体
-\newcommand{\kai}{\CJKfamily{zhkai}}    % 楷体
-\newcommand{\hei}{\CJKfamily{zhsong}\bfseries} % 正文标题采用与报告正文相同的宋体粗体
-\newcommand{\li}{\CJKfamily{zhsong}}    % 隶书无对应字体时回退到宋体
-\newcommand{\yihao}{\fontsize{26pt}{26pt}\selectfont}       % 一号, 单倍行距
-\newcommand{\xiaoyi}{\fontsize{24pt}{24pt}\selectfont}      % 小一, 单倍行距
-\newcommand{\erhao}{\fontsize{22pt}{1.25\baselineskip}\selectfont}       % 二号, 1.25倍行距
-\newcommand{\xiaoer}{\fontsize{18pt}{18pt}\selectfont}      % 小二, 单倍行距
-\newcommand{\sanhao}{\fontsize{16pt}{16pt}\selectfont}      % 三号, 单倍行距
-\newcommand{\xiaosan}{\fontsize{15pt}{15pt}\selectfont}     % 小三, 单倍行距
-\newcommand{\sihao}{\fontsize{14pt}{14pt}\selectfont}       % 四号, 单倍行距
-\newcommand{\xiaosi}{\fontsize{12pt}{12pt}\selectfont}      % 小四, 单倍行距
-\newcommand{\wuhao}{\fontsize{10.5pt}{10.5pt}\selectfont}   % 五号, 单倍行距
-\newcommand{\xiaowu}{\fontsize{9pt}{9pt}\selectfont}        % 小五, 单倍行距
-
+% 版式基于天津大学课程报告模板，字号、标题与图表规范与《知微》《架构》两份报告保持一致。
+%%%%%%%%%%%%%%%%% 字体命令 %%%%%%%%%%%%%%%%%
+\newcommand{\song}{\CJKfamily{zhsong}}
+\newcommand{\fs}{\CJKfamily{zhfs}}
+\newcommand{\kai}{\CJKfamily{zhkai}}
+\newcommand{\hei}{\CJKfamily{zhsong}\bfseries}
+\newcommand{\li}{\CJKfamily{zhsong}}
+\newcommand{\yihao}{\fontsize{26pt}{26pt}\selectfont}
+\newcommand{\xiaoyi}{\fontsize{24pt}{24pt}\selectfont}
+\newcommand{\erhao}{\fontsize{22pt}{1.25\baselineskip}\selectfont}
+\newcommand{\xiaoer}{\fontsize{18pt}{18pt}\selectfont}
+\newcommand{\sanhao}{\fontsize{16pt}{16pt}\selectfont}
+\newcommand{\xiaosan}{\fontsize{15pt}{15pt}\selectfont}
+\newcommand{\sihao}{\fontsize{14pt}{14pt}\selectfont}
+\newcommand{\xiaosi}{\fontsize{12pt}{12pt}\selectfont}
+\newcommand{\wuhao}{\fontsize{10.5pt}{10.5pt}\selectfont}
+\newcommand{\xiaowu}{\fontsize{9pt}{9pt}\selectfont}
 \newcommand\prechaptername{第}
 \newcommand\postchaptername{章}
+\ctexset{punct=hangmobanjiao,chapter={name={,},number=\arabic{chapter}}}
 
-\ctexset{punct=hangmobanjiao}           % 中文标点样式
+%%%%%%%%%%%%%%%%% 列表 %%%%%%%%%%%%%%%%%
+\setitemize{label=\ReportTriangle,leftmargin=2.6em,itemsep=0.15em,partopsep=0em,parsep=0em,topsep=0.2em,before=\setlength{\parfillskip}{0pt plus 0.80\linewidth}}
+\setenumerate{leftmargin=2.6em,itemsep=0.15em,partopsep=0em,parsep=0em,topsep=0.2em,before=\setlength{\parfillskip}{0pt plus 0.80\linewidth}}
 
-% 调整罗列环境的布局
-\setitemize{leftmargin=3em,itemsep=0em,partopsep=0em,parsep=0em,topsep=-0em}
-\setenumerate{leftmargin=3em,itemsep=0em,partopsep=0em,parsep=0em,topsep=0em}
-
-% 自定义项目列表标签及格式 \begin{publist} 列表项 \end{publist}
-\newcounter{pubctr} %自定义新计数器
-\newenvironment{publist}{%%%%%定义新环境
-\begin{list}{[\arabic{pubctr}]} %%标签格式
-    {
-     \usecounter{pubctr}
-     \setlength{\leftmargin}{2.5em}   % 左边界 \leftmargin =\itemindent + \labelwidth + \labelsep
-     \setlength{\itemindent}{0em}     % 标号缩进量
-     \setlength{\labelsep}{1em}       % 标号和列表项之间的距离,默认0.5em
-     \setlength{\rightmargin}{0em}    % 右边界
-     \setlength{\topsep}{0ex}         % 列表到上下文的垂直距离
-     \setlength{\parsep}{0ex}         % 段落间距
-     \setlength{\itemsep}{0ex}        % 标签间距
-     \setlength{\listparindent}{0pt}  % 段落缩进量
-    }}
-{\end{list}}
-
+%%%%%%%%%%%%%%%%% 正文字号与行距：12 bp，基线间距 18 bp（与《知微》《架构》完全一致） %%%%%%%%%%%%%%%%%
 \makeatletter
-\renewcommand\normalsize{
-  \@setfontsize\normalsize{12bp}{12bp} % 正文字号 12 bp
-  \setlength\abovedisplayskip{4pt}
-  \setlength\abovedisplayshortskip{4pt}
-  \setlength\belowdisplayskip{\abovedisplayskip}
-  \setlength\belowdisplayshortskip{\abovedisplayshortskip}
+\renewcommand\normalsize{%
+  \@setfontsize\normalsize{12bp}{14.4bp}%
+  \setlength\abovedisplayskip{4pt}%
+  \setlength\abovedisplayshortskip{4pt}%
+  \setlength\belowdisplayskip{\abovedisplayskip}%
+  \setlength\belowdisplayshortskip{\abovedisplayshortskip}%
   \let\@listi\@listI}
-\def\defaultfont{\renewcommand{\baselinestretch}{1.5}\normalsize\selectfont} % 设置行距
-
+\def\defaultfont{\renewcommand{\baselinestretch}{1.25}\normalsize\selectfont}
+\XeTeXlinebreakskip = 0pt plus 1.3pt minus 0.25pt
 \makeatother
 
-%%%%%%%%%%%%% Contents %%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%% 目录 %%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\NewDocumentCommand{\FormatTocChap}{m}{
+  \tl_set:Nx \l_tmpa_tl {#1}
+  \tl_if_in:nVTF {123456789} \l_tmpa_tl {\zhnumber{#1}、} {#1\hspace{0.7em}}
+}
+\ExplSyntaxOff
 \renewcommand{\contentsname}{目\qquad 录}
-\setcounter{tocdepth}{2} % 控制目录深度
+\setcounter{tocdepth}{1}
+\titlecontents{chapter}[0pt]{\vspace{7pt}\song\bfseries\fontsize{12bp}{18bp}\selectfont}
+             {\FormatTocChap{\thecontentslabel}}{}
+             {\titlerule*[6pt]{.}\contentspage}
+\titlecontents{section}[2.2em]{\song\fontsize{11bp}{17.2bp}\selectfont}
+             {\thecontentslabel\hspace{0.7em}}{}
+             {\titlerule*[6pt]{.}\contentspage}
 
-%%%%%%%%%% Chapter and Section %%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%% 章节标题（纯黑严肃学术版式，与《知微》《架构》一致） %%%%%%%%%%%%%%%%%
 \setcounter{secnumdepth}{3}
 \setlength{\parindent}{2em}
-\setlength{\parskip}{0pt plus 1pt}
+\setlength{\parskip}{0pt}
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
+\makeatletter\@secpenalty=0\makeatother
 
-\renewcommand{\chaptername}{\prechaptername\thechapter\postchaptername}
-\titleformat{\chapter}{\centering\hei\bfseries\fontsize{18bp}{21.6bp}\selectfont}{\zhnumber{\arabic{chapter}}、}{0pt}{}
-\titlespacing{\chapter}{0pt}{4pt}{9pt}
-
-\titleformat{\section}{\hei\bfseries\fontsize{15bp}{18bp}\selectfont}{\thesection}{1em}{}
+\renewcommand{\chaptername}{\zhnumber{\thechapter}、}
+\titleclass{\chapter}{straight}
+\titleformat{\chapter}{\centering\bfseries\fontsize{18bp}{21.6bp}\selectfont}{\zhnumber{\arabic{chapter}}、}{0pt}{}
+\titlespacing*{\chapter}{0pt}{10pt}{9pt}
+\titleformat{\section}{\raggedright\bfseries\fontsize{15bp}{18bp}\selectfont}{\thesection}{1em}{}
 \titlespacing{\section}{0pt}{8pt plus 2pt minus 1pt}{5pt}
-\titleformat{\subsection}{\hei\bfseries\fontsize{12bp}{14.4bp}\selectfont}{\thesubsection}{.75em}{}
-\titlespacing{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
-\titleformat{\subsubsection}{\hei\bfseries\normalsize}{\thesubsubsection}{.75em}{}
-\titlespacing{\subsubsection}{0pt}{6pt plus 1pt}{3pt}
-\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries}{}{0pt}{}
-\titlespacing{\paragraph}{0pt}{4pt}{.75em}
+\titleformat{\subsection}{\raggedright\bfseries\fontsize{12bp}{14.4bp}\selectfont}{\thesubsection}{0.75em}{}
+\titlespacing{\subsection}{0pt}{7pt plus 1pt minus 1pt}{3pt}
+\titleformat{\subsubsection}{\raggedright\bfseries\fontsize{12bp}{14.4bp}\selectfont}{\thesubsubsection}{0.75em}{}
+\titlespacing{\subsubsection}{0pt}{6pt plus 1pt minus 1pt}{3pt}
+\titleformat{\paragraph}[runin]{\bfseries\fontsize{12bp}{14.4bp}\selectfont}{}{0pt}{}
+\titlespacing{\paragraph}{0pt}{.5ex}{1em}
 
-%%%%%%%%%% Table, Figure and Equation %%%%%%%%%%%%%%%%%
-\renewcommand{\tablename}{表}                                     % 插表题头
-\renewcommand{\figurename}{图}                                    % 插图题头
-\renewcommand{\thefigure}{\arabic{chapter}-\arabic{figure}}       % 使图编号为 7-1 的格式 %\protect{~}
-\renewcommand{\thetable}{\arabic{chapter}-\arabic{table}}         % 使表编号为 7-1 的格式
-\renewcommand{\theequation}{\arabic{chapter}-\arabic{equation}}   % 使公式编号为 7-1 的格式
+%%%%%%%%%%%%%%%%% 课程要求对照框（与《知微》ReqList 细黑线方框完全一致） %%%%%%%%%%%%%%%%%
+\newcommand{\ReqGroup}[1]{\par\vspace{0.12em}\noindent{\bfseries #1}\par\vspace{0.05em}}
+\newcommand{\ReqRule}{\par\vspace{0.24em}\noindent\rule{\linewidth}{0.4pt}\par\vspace{0.08em}}
+\newcommand{\ReqItem}[3]{\par\noindent\hspace*{1.1em}\makebox[8.4em][l]{#1}#2\ \dotfill\ \mbox{#3}\par}
+\newenvironment{ReqList}{\par\smallskip\setlength{\FrameSep}{5.5pt}\setlength{\FrameRule}{0.5pt}\begin{framed}\fontsize{10.0bp}{12.6bp}\selectfont\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}}{\end{framed}\smallskip}
 
-\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
-\setlength{\floatsep}{9pt plus 2pt minus 2pt}
-\setlength{\intextsep}{10pt plus 2pt minus 2pt}
-\renewcommand{\topfraction}{.92}
-\renewcommand{\bottomfraction}{.85}
-\renewcommand{\textfraction}{.12}
-\renewcommand{\floatpagefraction}{.72}
+%%%%%%%%%%%%%%%%% 图、表与公式 %%%%%%%%%%%%%%%%%
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\thefigure}{\arabic{chapter}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{chapter}-\arabic{table}}
+\renewcommand{\theequation}{\arabic{chapter}-\arabic{equation}}
+\setlength{\abovecaptionskip}{7pt}
+\setlength{\belowcaptionskip}{6pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{0.76}
+\renewcommand{\bottomfraction}{0.64}
+\renewcommand{\textfraction}{0.20}
+\renewcommand{\floatpagefraction}{0.86}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
 \makeatletter
 \setlength{\@fptop}{0pt}
-\setlength{\@fpsep}{11pt}
+\setlength{\@fpsep}{12pt plus 1fil}
 \setlength{\@fpbot}{0pt plus 1fil}
 \makeatother
-\setcounter{topnumber}{4}
-\setcounter{bottomnumber}{3}
-\setcounter{totalnumber}{5}
 
-%%%%%%%%%% Page: number, header and footer  %%%%%%%%%%%%%%%%%
-
-%\frontmatter 或 \pagenumbering{roman}
-%\mainmatter 或 \pagenumbering{arabic}
 \makeatletter
-\renewcommand\frontmatter{\clearpage
-  \@mainmatterfalse
-  }
+\renewcommand\frontmatter{\clearpage\@mainmatterfalse}
 \makeatother
-
-%%%%%%%%%%%% References %%%%%%%%%%%%%%%%%
-\renewcommand{\bibname}{参考文献}
-% 重定义参考文献样式，来自thu
-\makeatletter
-\renewenvironment{thebibliography}[1]{
-    \titleformat{\chapter}{\raggedright\sihao\hei}{\chaptername}{2em}{}
-   \chapter*{\bibname}
-   \wuhao
-   \list{\@biblabel{\@arabic\c@enumiv}}
-        {\renewcommand{\makelabel}[1]{##1\hfill}
-         \settowidth\labelwidth{0 cm}
-         \setlength{\labelsep}{0pt}
-         \setlength{\itemindent}{0pt}
-         \setlength{\leftmargin}{\labelwidth+\labelsep}
-         \addtolength{\itemsep}{-0.7em}
-         \usecounter{enumiv}
-         \let\p@enumiv\@empty
-         \renewcommand\theenumiv{\@arabic\c@enumiv}}
-    \sloppy\frenchspacing
-    \clubpenalty4000
-    \@clubpenalty \clubpenalty
-    \widowpenalty4000
-    \interlinepenalty4000
-    \sfcode`\.\@m}
-   {\def\@noitemerr
-     {\@latex@warning{Empty `thebibliography' environment}}
-    \endlist\frenchspacing}
-\makeatother
-
-\addtolength{\bibsep}{-0.5em}     % 缩小参考文献间的垂直间距
-\setlength{\bibhang}{2em}         % 每个条目自第二行起缩进的距离
-
-% 参考文献引用作为上标出现
-%\newcommand{\citeup}[1]{\textsuperscript{\cite{#1}}}
-\makeatletter
-    \def\@cite#1#2{\textsuperscript{[{#1\if@tempswa , #2\fi}]}}
-\makeatother
-%% 引用格式
-\bibpunct{[}{]}{,}{s}{}{,}
 
 %%%%%%%%%%%% Cover %%%%%%%%%%%%%%%%%
 % 封面、摘要、版权、致谢格式定义

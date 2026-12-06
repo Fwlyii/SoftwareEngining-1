@@ -1,0 +1,83 @@
+% 图 2-5：现代分层架构堆叠图 + 横切安全柱 + 事务外外部服务隔离舱（纯矢量重绘，取代模糊位图）
+\begin{tikzpicture}[
+  x=1pt,y=1pt,
+  layerbox/.style={draw=#1!65,fill=#1!5,line width=.7pt,rounded corners=3pt},
+  chip/.style={draw=#1!45,fill=white,line width=.5pt,rounded corners=2pt,inner xsep=4.5pt,inner ysep=2.5pt,
+    font=\fontsize{7.4bp}{8.8bp}\selectfont,text=seInk,align=center},
+  ltag/.style={fill=#1,text=white,rounded corners=2pt,minimum width=44pt,minimum height=18pt,
+    font=\fontsize{8.0bp}{9bp}\selectfont\bfseries,align=center},
+  flow/.style={-{Stealth[length=4pt,width=3.2pt]},line width=.8pt,draw=seSlate!75}
+]
+  % ===== 左侧横切纵深安全柱 =====
+  \draw[draw=seSlate!75,fill=seSlate!8,line width=.75pt,rounded corners=3.5pt] (0,0) rectangle (66,186);
+  \fill[seSlate,rounded corners=2.5pt] (0,164) rectangle (66,186);
+  \fill[seSlate] (0,164) rectangle (66,170);
+  \node[text=white,font=\fontsize{8.0bp}{9.2bp}\selectfont\bfseries] at (33,175) {横切保障柱};
+  \foreach \y/\t/\s in {
+    141/{Spring Security}/{JWT 角色鉴权},
+    104/{资源归属校验}/{跨账号 403 拦截},
+    67/{全局异常映射}/{401/403/409/503},
+    30/{统一契约日志}/{HttpResult<T>}
+  }{
+    \node[chip=seSlate,minimum width=56pt,minimum height=28pt] at (33,\y) {\textbf{\t}\\{\fontsize{6.6bp}{7.8bp}\selectfont\color{seMuted}\s}};
+  }
+
+  % ===== 中央四层核心架构栈 =====
+  % Layer 1: 表现层
+  \draw[layerbox=seBlue] (78,144) rectangle (320,186);
+  \node[ltag=seBlue] at (106,165) {表现层};
+  \node[chip=seBlue,minimum width=56pt] at (164,165) {\textbf{Vue 3 SPA}\\33 视图 · 4 主题};
+  \node[chip=seBlue,minimum width=62pt] at (228,165) {\textbf{四端角色壳层}\\顾/商/骑/管隔离};
+  \node[chip=seBlue,minimum width=52pt] at (289,165) {\textbf{路由守卫}\\Axios 拦截};
+
+  % Layer 2: 接口层
+  \draw[layerbox=seBlueMid] (78,96) rectangle (320,136);
+  \node[ltag=seBlueMid] at (106,116) {接口层};
+  \node[chip=seBlueMid,minimum width=76pt] at (174,116) {\textbf{REST Controller}\\24 控制器 · 135 映射};
+  \node[chip=seBlueMid,minimum width=54pt] at (244,116) {\textbf{WebSocket}\\实时推送};
+  \node[chip=seBlueMid,minimum width=42pt] at (295,116) {\textbf{Nginx}\\同源代理};
+
+  % Layer 3: 业务层
+  \draw[layerbox=seTeal] (78,48) rectangle (320,88);
+  \node[ltag=seTeal] at (106,68) {业务层};
+  \node[chip=seTeal,minimum width=58pt] at (165,68) {\textbf{计价与建单}\\权威重算 · 幂等};
+  \node[chip=seTeal,minimum width=58pt] at (228,68) {\textbf{履约与配送}\\状态机 · 抢单锁};
+  \node[chip=seTeal,minimum width=54pt] at (288,68) {\textbf{资产与 AI}\\券/积分 · 分流};
+
+  % Layer 4: 持久与数据层
+  \draw[layerbox=seSlate] (78,0) rectangle (320,40);
+  \node[ltag=seSlate] at (106,20) {数据层};
+  \node[chip=seSlate,minimum width=68pt] at (170,20) {\textbf{MyBatis Mapper}\\条件更新 · 快照写入};
+  \node[chip=seSlate,minimum width=62pt] at (240,20) {\textbf{MySQL 8.0}\\23 张表 · 6 迁移};
+  \node[chip=seSlate,minimum width=40pt] at (295,20) {\textbf{本地存储}\\uploads/};
+
+  % 层间垂直调用箭头
+  \foreach \y in {144,96,48} {
+    \draw[flow] (199,\y) -- (199,\y-8);
+  }
+  % 横切连接细虚线
+  \foreach \y in {165,116,68,20} {
+    \draw[seSlate!45,densely dashed,line width=.55pt] (66,\y) -- (78,\y);
+  }
+
+  % ===== 右侧外部服务事务外隔离舱 =====
+  \draw[draw=seAmber!80,fill=seAmberSoft!75,line width=.8pt,densely dashed,rounded corners=3.5pt] (336,0) rectangle (440,186);
+  \fill[seAmber,rounded corners=2.5pt] (336,164) rectangle (440,186);
+  \fill[seAmber] (336,164) rectangle (440,170);
+  \node[text=white,font=\fontsize{8.0bp}{9.2bp}\selectfont\bfseries] at (388,175) {外部服务隔离舱};
+
+  \node[fill=white,draw=seAmber!65,rounded corners=2pt,minimum width=92pt,minimum height=22pt,
+        font=\fontsize{7.2bp}{8.8bp}\selectfont\bfseries,text=seAmber!90!black,align=center] at (388,144)
+    {事务外调用 · 10 s 超时\\AiCircuitBreaker 熔断};
+
+  \node[chip=seAmber,minimum width=90pt,minimum height=30pt] at (388,104)
+    {\textbf{DeepSeek 文字模型}\\对话问答 · 失败切本地};
+  \node[chip=seAmber,minimum width=90pt,minimum height=30pt] at (388,64)
+    {\textbf{DashScope 多模态}\\图片识菜 · 语音转写};
+  \node[chip=seAmber,minimum width=90pt,minimum height=30pt] at (388,24)
+    {\textbf{高德地图 API}\\POI 选址 · GCJ-02 距离};
+
+  % 业务层 -> 外部隔离舱 箭头
+  \draw[flow,draw=seAmber,line width=1.0pt] (320,68) -- (336,68);
+  \node[fill=white,inner sep=1pt,font=\fontsize{6.6bp}{7.5bp}\selectfont\bfseries,text=seAmber] at (328,79) {解耦};
+\end{tikzpicture}

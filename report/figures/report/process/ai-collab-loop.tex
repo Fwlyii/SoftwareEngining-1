@@ -1,0 +1,20 @@
+\begin{tikzpicture}[
+    x=1pt,y=1pt,
+    review box/.style={rectangle,rounded corners=2.5pt,align=center,
+      minimum height=40pt,minimum width=96pt,inner xsep=2pt,inner ysep=3pt,
+      draw=researchBlue!66,fill=researchBlue!7,text=researchInk,
+      line width=.55pt,font=\fontsize{9.3bp}{13bp}\selectfont},
+    arr/.style={-{Stealth[length=4pt,width=3.4pt]},line width=.66pt,draw=researchInk!80}
+  ]
+    \node[review box] (s1) at (48,0) {\textbf{1. 约束输入}\\锁定 DTO/表/红线};
+    \node[review box] (s2) at (155.5,0) {\textbf{2. 辅助产出}\\样板/SQL/用例草稿};
+    \node[review box,draw=researchBronze!80,fill=researchBronze!9] (s3) at (263,0)
+      {\textbf{3. 人工审计}\\查鉴权/事务/断言};
+    \node[review box,draw=researchTeal!75,fill=researchTeal!8] (s4) at (370.5,0)
+      {\textbf{4. 门禁验证}\\575 项回归与 PR 合入};
+    \foreach \srcnode/\dstnode in {s1/s2,s2/s3,s3/s4}
+      \draw[arr] (\srcnode.east) -- (\dstnode.west);
+    \draw[arr,densely dashed,draw=researchBronze] (s3.south) -- (263,-37) --
+      node[midway,below=2pt,text=researchBronze!80!black,font=\fontsize{8.7bp}{10bp}\selectfont]
+        {发现隐式漂移则打回重写} (48,-37) -- (s1.south);
+  \end{tikzpicture}

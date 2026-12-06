@@ -1,4 +1,138 @@
+\section{HTTP 状态与业务错误}
+
+表~\ref{tab:http-error-map} 汇总常见的 HTTP 状态和客户端处理。具体请求的行为还取决于访问角色及业务状态。
+
+\begin{longtable}{C{.169\linewidth}L{.33\linewidth}L{.46\linewidth}}
+\caption{GlobalExceptionHandler HTTP 状态码与业务错误码映射规范表}\label{tab:http-error-map}\\
+\toprule
+\textbf{HTTP 状态码} & \textbf{对应业务错误码（code）} & \textbf{触发场景与客户端处理建议} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{c}{{\tablename\ \thetable{} 续表}}\\
+\toprule
+\textbf{HTTP 状态码} & \textbf{对应业务错误码（code）} & \textbf{触发场景与客户端处理建议} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+200 OK & \code{OK} & 业务执行成功，读取 \code{data} 渲染视图。 \\
+400 Bad Request & \code{PARAM_VERIFIED_FAILED}、\code{PARAM_NOT_MATCHED}、\code{PARAM_NOT_MATCHED_GET}、\code{PARAM_NOT_MATCHED_POST} & 字段校验失败、类型错误或缺少必填参数，按失败原因更正输入。 \\
+401 Unauthorized & \code{AUTHENTICATION_FAILED} 等认证错误 & 登录凭证缺失或无效时，前端引导登录。 \\
+403 Forbidden & \code{UNAUTHORIZED}、\code{NOT_ENOUGH_PERMISSION}、\code{USER_DENIED}、\code{ACCOUNT_DISABLED} & 授权失败、资源归属不符，或\mbox{账号已停用。} \\
+404 Not Found & \code{NOT_FOUND}、\code{BUSINESS_MISSED}、\code{ORDER_MISSED}、\code{FOOD_MISSED} & 目标店铺、菜品、地址或订单 ID 不存在或已被逻辑删除。 \\
+409 Conflict & \code{WITHOUT_ERROR_CODE}（订单/任务状态冲突） & 并发抢单已被他人抢走、重复支付或订单处于不可取消阶段。 \\
+422 Unprocessable & \code{QUANTITY_ILLEGAL}、\code{CART_EMPTY}、\code{ORDER_SUBMIT_FAILED} & 校验未通过的业务请求，例如商品数量不符合规则或待结算购物车为空。 \\
+503 Unavailable & \code{FEATURE_UNAVAILABLE} & DashScope 识菜或语音服务缺少配置时，前端提示服务不可用。地图配置接口另以 \code{enabled=false} 指示界面保留手填地址。 \\
+\end{longtable}
+
+\section{联调用例速查}
+
+同一类接口共用验证思路。查询同时检查有数据和空列表，写入同时检查响应与数据变化，涉及资金和配送的接口还要核对业务状态。第~\ref{sec:def-api-auth} 至第~\ref{sec:def-api-delivery} 节给出完整联调示例。
+
+\begin{longtable}{@{}L{.19\linewidth}L{.31\linewidth}L{.47\linewidth}@{}}
+\caption{典型输入与预期观察项}\label{tab:api-verify-sample}\\
+\toprule
+\textbf{动作} & \textbf{请求条件} & \textbf{联调检查} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{动作} & \textbf{请求条件} & \textbf{联调检查} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+注册并登录 & 合法账号与角色，另检查字段为空、密码错误 & 核对注册返回与登录角色，错误输入返回相应字段校验或认证错误。 \\
+读取订单或地址 & 自己的资源、另一用户的资源、无有效会话 & 核对数据归属，错误会话与访问他人资源分别得到认证或授权错误。 \\
+订单提交 & 同一顾客、同一幂等键，或已变化的购物车 & 重试核对订单号与库存扣减次数。选择已失效时查看分项提示。 \\
+付款与冲正 & 待支付订单、券不可用、余额不足或重复支付 & 核对扣款状态、余额与积分流水，失败请求不应增加账本记录。 \\
+领取配送任务 & 当前在线骑手、任务已被\mbox{他人领取} & 核对任务归属和订单状态，冲突后刷新\mbox{待接列表。} \\
+图片与语音入口 & 正常文件、缺少表单文件、未配置识别服务 & 核对识别结果或草稿。按 HTTP 状态处理输入问题，服务不可用时保留手工入口。 \\
+\end{longtable}
+
+
+\section{联调检查记录}
+
+以下四张表对应第~\ref{chap:definition}~章接口设计中的登录鉴权、下单付款与失败重试三段联调，列出每种情形应检查的请求与数据库记录。
+
+\begin{table}[H]
+  \centering
+  \caption{认证和资源归属联调检查}\label{tab:def-api-access}
+  \reporttablesize
+  \begin{tabularx}{\linewidth}{@{}L{.20\linewidth}YY@{}}
+  \toprule
+  检查层次 & 示例 & 可观察结果 \\
+  \midrule
+  认证凭证 & 未带有效凭证直接进入受保护接口 & 返回 401，页面引导重新登录 \\
+  角色授权 & 顾客会话请求管理员审核接口 & 返回 403，申请记录不变 \\
+  资源归属 & 使用本人的顾客会话请求\mbox{另一顾客的订单} & 拒绝访问，响应不返回该订单详情 \\
+  当前状态 & 已登录且身份正确，但配送\mbox{任务已被领取} & 状态冲突提示，页面重新获取\mbox{任务列表} \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{购物车与订单联调的主要请求}\label{tab:def-api-submit}
+  \reporttablesize
+  \begin{tabularx}{\linewidth}{@{}L{.18\linewidth}L{.38\linewidth}Y@{}}
+  \toprule
+  页面动作 & 请求 & 核对内容 \\
+  \midrule
+  修改选餐 & \code{POST /api/carts/items}，\code{GET /api/carts/list} & 商品、数量及店铺分组 \\
+  建立订单 & \code{POST /api/orders/submit} & 订单号、库存、菜品与地址快照 \\
+  付款或取消 & \code{PUT /api/orders/status} & 订单状态、优惠券及余额和积分流水 \\
+  回看订单 & \code{GET /api/orders/detail}，\code{GET /api/v1/orders/{id}/status-history} & 订单快照与状态变化时间线 \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{minipage}[t]{.48\linewidth}
+    \vspace{0pt}
+    \caption{库存不足时的回滚检查}\label{tab:def-check-rollback}
+    \reporttablesize
+    \begin{tabularx}{\linewidth}{@{}L{.35\linewidth}Y@{}}
+    \toprule
+    观察项 & 应有结果 \\
+    \midrule
+    提交响应 & HTTP 409 \\
+    首件库存 & 保持提交前数量 \\
+    购物车 & 原两项均保留 \\
+    订单与明细 & 未生成新记录 \\
+    状态历史 & 未写入建单记录 \\
+    \bottomrule
+    \end{tabularx}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}
+    \vspace{0pt}
+    \caption{同键重试时的订单检查}\label{tab:def-check-retry}
+    \reporttablesize
+    \begin{tabularx}{\linewidth}{@{}L{.35\linewidth}Y@{}}
+    \toprule
+    观察项 & 应有结果 \\
+    \midrule
+    提交响应 & 返回第一次的订单号 \\
+    订单主表 & 仍为一条订单记录 \\
+    订单明细 & 本例仍为一条明细 \\
+    菜品名称 & 保留改名前的名称 \\
+    菜品单价 & 保留建单时的价格 \\
+    \bottomrule
+    \end{tabularx}
+  \end{minipage}
+\end{table}
+
 % 24 个控制器的实现映射，按业务合表。
+\section{接口映射索引}
+
+后端集成了 springdoc，启动后可在 \code{/swagger-ui} 查看全部接口的分组、路径、参数和响应结构（图~\ref{fig:swagger}），本附录的索引与其保持一致。
+
+\begin{figure}[!htb]
+  \centering
+  \shot[.94\linewidth]{live/x-swagger.png}
+  \caption{后端 Swagger 接口文档页（以 AI 智能客服分组为例）}\label{fig:swagger}
+\end{figure}
+
 135 个映射按业务和所属控制器排列。同一路径的两种注册报文分别列出，地址创建的两个路径合记一行。路径花括号内为路径参数，查询参数列在“主要入参”栏，括号标记可选项和默认值。各路径下说明访问条件，店铺归属、订单归属和状态检查由服务层完成。
 
 常规响应只写 \code{HttpResult} 的数据类型。登录令牌、直接返回的用户资料及文件响应单独列明。
@@ -18,7 +152,7 @@
 }}
 
 \Needspace{.19\textheight}
-\section{认证与个人资料}
+\subsection{认证与个人资料}
 
 \begin{longtable}{@{}C{.055\linewidth}L{.381\linewidth}L{.269\linewidth}L{.250\linewidth}@{}}
 \caption{认证与个人资料映射索引}\label{tab:api-index-1}\\
@@ -54,7 +188,7 @@
 \end{longtable}
 
 \Needspace{.19\textheight}
-\section{店铺与互动}
+\subsection{店铺与互动}
 
 \begin{longtable}{@{}C{.055\linewidth}L{.381\linewidth}L{.269\linewidth}L{.250\linewidth}@{}}
 \caption{店铺与互动映射索引}\label{tab:api-index-2}\\
@@ -100,7 +234,7 @@
 \end{longtable}
 
 \Needspace{.19\textheight}
-\section{菜品及库存}
+\subsection{菜品及库存}
 
 \begin{longtable}{@{}C{.055\linewidth}L{.381\linewidth}L{.269\linewidth}L{.250\linewidth}@{}}
 \caption{菜品及库存映射索引}\label{tab:api-index-3}\\
@@ -133,7 +267,7 @@
 \end{longtable}
 
 \Needspace{.19\textheight}
-\section{购物车与收货地址}
+\subsection{购物车与收货地址}
 
 \begin{longtable}{@{}C{.055\linewidth}L{.381\linewidth}L{.269\linewidth}L{.250\linewidth}@{}}
 \caption{购物车与收货地址映射索引}\label{tab:api-index-4}\\
@@ -168,7 +302,7 @@
 \end{longtable}
 
 \Needspace{.19\textheight}
-\section{订单与履约}
+\subsection{订单与履约}
 
 \begin{longtable}{@{}C{.055\linewidth}L{.381\linewidth}L{.269\linewidth}L{.250\linewidth}@{}}
 \caption{订单与履约映射索引}\label{tab:api-index-5}\\
@@ -204,7 +338,7 @@
 \end{longtable}
 
 \Needspace{.19\textheight}
-\section{骑手与配送任务}
+\subsection{骑手与配送任务}
 
 \begin{longtable}{@{}C{.055\linewidth}L{.381\linewidth}L{.269\linewidth}L{.250\linewidth}@{}}
 \caption{骑手与配送任务映射索引}\label{tab:api-index-6}\\
@@ -238,7 +372,7 @@
 \end{longtable}
 
 \Needspace{.19\textheight}
-\section{资产与偏好}
+\subsection{资产与偏好}
 
 \begin{longtable}{@{}C{.055\linewidth}L{.381\linewidth}L{.269\linewidth}L{.250\linewidth}@{}}
 \caption{资产与偏好映射索引}\label{tab:api-index-7}\\
@@ -270,7 +404,7 @@
 \end{longtable}
 
 \Needspace{.19\textheight}
-\section{评价与通知}
+\subsection{评价与通知}
 
 \begin{longtable}{@{}C{.055\linewidth}L{.381\linewidth}L{.269\linewidth}L{.250\linewidth}@{}}
 \caption{评价与通知映射索引}\label{tab:api-index-8}\\
@@ -299,7 +433,7 @@
 \end{longtable}
 
 \Needspace{.19\textheight}
-\section{平台治理}
+\subsection{平台治理}
 
 \begin{longtable}{@{}C{.055\linewidth}L{.381\linewidth}L{.269\linewidth}L{.250\linewidth}@{}}
 \caption{平台治理映射索引}\label{tab:api-index-9}\\
@@ -339,7 +473,7 @@
 \end{longtable}
 
 \Needspace{.19\textheight}
-\section{地图}
+\subsection{地图}
 
 \begin{longtable}{@{}C{.055\linewidth}L{.381\linewidth}L{.269\linewidth}L{.250\linewidth}@{}}
 \caption{地图映射索引}\label{tab:api-index-10}\\
@@ -366,7 +500,7 @@
 
 地图接入按页面需要选择接口。打开选址时先读取配置，有服务配置后再试关键字搜索。用户通过地图点选位置时，用逆地理编码把坐标解析为地址；从店铺或收货地址计算路线时，则分别传入起点和终点。联调时把配置结果、地图请求结果和保存后的地址分开核对。这样可以定位是地图服务没有返回候选，还是候选已经选中却没有带回地址表单。
 
-\section{AI 点餐}
+\subsection{AI 点餐}
 
 问答入口与结构化点餐同列在表~\ref{tab:api-index-11}。查看会话时可以按分页读取列表，也可以拿会话编号读取详情。点餐页先用能力接口判断可开启的入口，再按输入类型选择消息、推荐、图片或音频接口。图片和音频都通过表单上传，结果分别用于识菜和生成点餐草稿。
 

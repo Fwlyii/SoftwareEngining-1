@@ -1,0 +1,178 @@
+\chapter{AI 赋能专题}\label{chap:ai}
+
+\ChapterEpigraph{假舆马者，非利足也，而致千里；假舟楫者，非能水也，而绝江河。君子生非异也，善假于物也。}{《荀子·劝学》}
+
+本项目在两个维度上使用 AI：\textbf{研发过程中}辅助需求核查、样板起草与测试补全，草稿一律交回组员逐项复核；\textbf{系统交付后}面向顾客提供问答、推荐、图片识菜与语音点餐草稿。本章依次说明双维 AI 赋能全景架构（\ref{sec:ai-overview} 节）、研发过程的人机协同审计（\ref{sec:ai-dev} 节）、系统运行时的多模态能力与安全护栏（\ref{sec:ai-runtime} 节），以及工程成效评估与核查反思（\ref{sec:ai-eval} 节）。
+
+\section{AI 赋能全景架构}\label{sec:ai-overview}
+
+图~\ref{fig:ai-dual-arch} 左侧是研发链路：从 SRS 用例出发，经 AI 起草，再到人工审查和回归测试；右侧是运行链路：从顾客发出请求开始，系统按输入选择本地问答、菜单筛选或外部模型，调用出错时按既定规则回退。两条链路共享一个核心信任边界（定义~\ref{def:ai-boundary}）——\textbf{AI 只提供候选，结论由人或业务规则给出}。
+
+\begin{definition}[AI 辅助与业务裁决的信任边界]\label{def:ai-boundary}
+设研发阶段产物集合为 $\mathcal{A}_{\mathrm{dev}}$、运行时写操作集合为 $\mathcal{W}_{\mathrm{run}}$。任何由大语言模型生成的草稿 $a\in\mathcal{A}_{\mathrm{dev}}$ 须经负责人审查并通过自动化回归门禁后方可合入主干；任何运行时智能输出仅可生成只读候选卡片，绝不绕过服务端认证上下文、库存校验与定价引擎直接触发 $w\in\mathcal{W}_{\mathrm{run}}$。
+\end{definition}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=.92\linewidth]{generated/fig-ai-dual-wing.jpg}
+  \caption{研发过程与系统运行时的双维 AI 赋能全景架构}\label{fig:ai-dual-arch}
+\end{figure}
+
+\Needspace{14\baselineskip}
+\section{研发过程的 AI 协同}\label{sec:ai-dev}
+
+\subsection{各工程阶段的应用}
+
+\paragraph{需求核查}整理 SRS 时，人容易顺着成功流程往下写。我们让 AI 帮忙找出没有交代的分支，例如店铺休息后还能否加购、库存不足时哪些写入要回滚，产品负责人再拿着这些问题去查页面与代码。碰到订单阶段在文档中有两种叫法，就先核准状态值和各端能做的动作，再统一用词。课上讲的需求核查，在这里帮我们把一个模糊的状态词改成了\textbf{可以逐端检查的条件}。
+
+\paragraph{迁移与样板代码}为快照、备注和坐标加列时，AI 参照已有 SQL 起草了 \code{003}、\code{005} 和 \code{006} 的迁移模板；列能否为空、旧订单从哪里读取数据，则由组员查过旧记录后决定。DTO 校验、MyBatis 映射和 CSS 主题变量同样可以从草稿开始，合入前由负责同学回到已有接口和数据，核对字段、权限来源以及旧版本留下的记录。
+
+\subsection{人机协同闭环}
+
+\begin{figure}[!htb]
+  \begin{minipage}[c]{.50\linewidth}\centering
+    \includegraphics[width=\linewidth]{generated/fig-ai-audit-wheel.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.47\linewidth}
+    \CaseCard{四步协同操作纪律}{%
+      \textbf{01 约束输入}\quad 先附上项目现有 DTO、表结构与权限红线，限定生成上下文。\\[3pt]
+      \textbf{02 辅助产出}\quad 由 AI 起草迁移 SQL、映射模板与边界单测样板。\\[3pt]
+      \textbf{03 人工审计}\quad 逐项核查身份来源、更新条件、空值处理与事务起止。\\[3pt]
+      \textbf{04 门禁验证}\quad 经 \code{./mvnw test}、\code{npm test} 与 PR 复核放行，漂移则打回重写。}
+  \end{minipage}
+  \caption{研发过程的四步人机协同审计闭环与操作纪律}\label{fig:ai-collab-loop}
+\end{figure}
+
+给 AI 布置任务时，我们先附上项目现有的 DTO、表结构和业务条件（图~\ref{fig:ai-collab-loop} 第一步）；拿到草稿后，组员检查身份来源、更新条件、空值和事务的起止，约定应当看到的结果，再运行 \code{./mvnw test} 和 \code{npm test}。像管理员检索这类时序问题，AI 能提示几处可疑调用，但\textbf{哪次请求回来得晚，仍要靠浏览器复现和写好的用例来确认}。
+
+\subsection{人工核查怎样落到代码}
+
+\CaseCard{核查一：请求体不能决定“我是谁”}{评审 AI 对话控制器时，我们发现 DTO 草稿允许请求写入 \code{userId}。于是把 \code{AiChatRequestDTO.userId} 设为 \code{READ_ONLY}，改由后端从认证上下文取得当前用户。同时把模型请求移到事务之外，收到回复后再写入对话，等待网络响应期间数据库连接仍可服务其他请求。}
+
+\CaseCard{核查二：测试最后比较的是哪个值}{结算接口响应成功以后，还要查清用的是哪一份价格。\code{OrderPricingTrustBoundaryTest} 对照服务端算出的应收金额，检查请求里多传的价格字段是否改变结果。图片或语音服务缺少密钥时，后端统一返回 \code{503 FEATURE_UNAVAILABLE}，前端给出具体提示。这些结果写成断言后，每次回归都会再查一遍。}
+
+核查一的修改落到代码上，只是在 DTO 字段上加了一行注解（代码~\ref{lst:readonly}），但它把“我是谁”的判断彻底收回到了服务端。
+
+\Needspace{12\baselineskip}
+\begin{lstlisting}[language=Java,caption={请求体中的用户 ID 只读，由服务端从登录态注入（AiChatRequestDTO）},label={lst:readonly}]
+@Size(max = 1000, message = "单次消息不能超过1000个字符")
+private String message;
+
+@JsonProperty(access = JsonProperty.Access.READ_ONLY)   // 反序列化时忽略客户端传入的值
+@Schema(description = "由服务端从登录态注入的用户 ID", accessMode = Schema.AccessMode.READ_ONLY)
+private Long userId;
+\end{lstlisting}
+
+\section{系统运行时的 AI 能力}\label{sec:ai-runtime}
+
+\subsection{多模态服务与意图分流}
+
+顾客从 \code{/ai-chat} 及其子页面进入助手：想问规则可以直接输入文字，想找菜就给出预算和菜名，也可以上传图片或音频。点餐页提供\textbf{文字对话、规则推荐、图片识菜和语音草稿}四个入口，各自的接口、模型及服务不可用时的处理见附录表~\ref{tab:runtime-ai-matrix}。顾客问退款规则时，已有说明就能回答；图片识菜和语音转写则必须调用外部服务。图~\ref{fig:ai-guardrails} 把本地与外部两条路径分开画出，两条路径都要回答三个问题：谁在提问、回复可以使用哪些数据、结果返回后写入什么。
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=.94\linewidth]{generated/fig-ai-guardrail-shield.jpg}
+  \caption{运行时意图分流、事务外调用与四重安全护栏}\label{fig:ai-guardrails}
+\end{figure}
+
+\KeyBox{四重安全护栏}{\textbf{数据来源}\quad 候选菜品只来自当前在售且库存充足的菜单；加购由顾客在卡片上确认，金额仍由购物车和结算接口计算。\\
+\textbf{身份隔离}\quad 用户 ID 取自认证上下文，订单查询限定在当前用户，待查询的业务内容只当作数据处理，日志隐藏对话正文。\\
+\textbf{事务边界}\quad 模型请求在数据库事务外完成，收到响应后再用短事务写入 \code{ai_chat_history}。\\
+\textbf{超时降级}\quad DeepSeek 与 DashScope 默认总超时均为 10 秒，重试上限分别为 3 次和 1 次；配置缺失或调用失败时，顾客改用本地帮助和菜单筛选。}
+
+顾客说“某个价格以内想吃什么”时，预算从表单或问题文本中提取（算法~\ref{alg:ai-budget}）。推荐服务先用库存筛掉买不到的商品，再把起送差额、配送费和店铺满减算进去，估算最低结算金额。菜单卡片只是推荐结果，顾客点选以后，购物车再按当时的店铺和库存接受加购。
+
+\begin{algorithm}[!htb]
+  \caption{预算约束下的本地菜单规则推荐（AiRecommendationServiceImpl）}\label{alg:ai-budget}
+  \begin{algolines}
+    \item \algkw{输入}\;认证用户 $u$，关键词 $k$，预算 $B$，履约方式 $m$\quad \algkw{输出}\;有序候选卡片列表 $C$
+    \item 仅检索在营店铺（\code{OPEN}）且在售有库存（\code{stock>0}）的菜品集合 $\mathcal{F}$ \algcmt{杜绝虚构与售罄菜}
+    \item 按 $k$ 与口味偏好过滤 $\mathcal{F}$，计算估算最低结算额 $\hat{p}_f = \operatorname{quoteMin}(f, m)$ \algcmt{含满减与配送费}
+    \item 保留 $\hat{p}_f \le B$ 的候选并按匹配度与价格排序，截取前 $K$ 项组装只读卡片 $C$ \algcmt{不改购物车}
+    \item 在独立短事务内写入对话历史（来源 \code{local}），返回 $C$ 供顾客人工确认加购
+  \end{algolines}
+\end{algorithm}
+
+\subsection{从输入到推荐结果}
+
+助手收到文字后，先确认登录用户及会话归属，再按关键词分流：退款、会员一类疑问从本地规则找答案，提到订单与配送时转入订单对话，给出菜名或预算就从菜单筛选。一般对话和订单对话经 \code{AiChatServiceImpl} 处理，模型不可用时由本地分支接手；几种回复共用一个历史服务，重新打开会话时仍能读到之前的问答。
+
+\begin{figure}[!htb]
+  \centering
+  \scalebox{.92}{\input{figures/uml/ai-chat-transaction-sequence}}
+  \caption{文字问答的生成、回退与历史保存（UML 时序图）}\label{fig:ai-chat-history-sequence-uml}
+\end{figure}
+
+\paragraph{文字问答的调用与保存}图~\ref{fig:ai-chat-history-sequence-uml} 展开了 \code{AiChatServiceImpl.chat} 的调用过程。服务从当前登录会话取得用户编号并核对会话归属；配置了密钥时先请 DeepSeek 生成回复，若没有可用文本，则由本地规则生成答案，页面显示的来源也随之改为本地。得到回复后，历史服务在\textbf{单独的事务}内重查会话归属并写入本轮问答，写入完成后控制器才返回成功。联调时，把回复中标明的来源与同一会话的历史记录对照，就能分别核对这条回复由谁生成、下次打开时能否读回。
+
+\Needspace{12\baselineskip}
+\begin{lstlisting}[language=Java,caption={文字问答：先试外部模型，失败则回退本地规则（AiChatServiceImpl.chat，节选）},label={lst:chat-fallback}]
+request.setUserId(currentUser.requireUserId());           // 身份只取自认证上下文
+history.requireWritableSession(sessionId);                // 先校验会话归属
+String message = null;
+String source = "local";
+if (config.getApiKey() != null && !config.getApiKey().isBlank()) {
+    try {                                                 // 事务之外调用外部模型
+        message = responseText(provider.chatCompletionSync(providerRequest(request, sessionId)));
+        if (message != null) source = "deepseek";
+    } catch (RuntimeException ex) {
+        log.warn("模型调用不可用，使用本地帮助: {}", ex.getClass().getSimpleName());
+    }
+}
+if (message == null) message = local.reply(request);      // 本地规则兜底
+response.setSource(source);                               // 页面据此标明回复来源
+\end{lstlisting}
+
+\paragraph{推荐与购物车的分界}\code{AssistantIntegrationTest} 用商品数量、预算和库存检查推荐结果，并同时查看两张表：推荐完成后应新增一条对话历史，而\textbf{购物车保持为空}。顾客看完结果后自己决定是否加购，测试把这条分界固定了下来。同一套件还分别测试了未登录访问和跨用户会话，后者在生成回复前就被拒绝。
+
+\subsection{模型适配与异常回归}
+
+图片识别出的菜名先在平台菜单中匹配，重复候选合并；语音转出的文字先整理成草稿，留给用户核对菜名和份数。单元测试直接给定识别结果，例如一例返回“两份牛肉面”，检查候选能否对上菜单。浏览器录音还要考虑用户何时关闭抽屉：打开后立即关闭时，即使权限回调晚到，音轨也要及时释放。超时方面，\code{DeepSeekDeadlineTest} 使用延迟响应的模拟服务，配置 1 秒总超时和 3 次重试上限，断言调用在 3 秒内抛出异常，且模拟服务只收到一次请求。
+
+\subsection{演示环境验证}
+
+走查用的演示环境\textbf{没有配置} DeepSeek 和 DashScope 密钥，正好检验降级路径（图~\ref{fig:ai-screens}）。打开问答客服可以看到欢迎页与快捷问题，从“20 元内吃什么”这类问题开始，顾客还可以补充要求；切到智能筛选，输入“鸡腿饭”和 30 元预算，页面从演示库里找出在售商品——照烧鸡腿饭 18.80 元、脆皮鸡腿堡 19.90 元，与演示菜单上的同名商品一致，每张卡片都能点选加购。
+
+\paragraph{展示口径与预算复查}卡片显示的是店铺名和商品单价，预算筛选用的却是计入配送和优惠后的最低结算金额。复查时需从候选卡片回到具体店铺和菜品，对照原预算与配送条件逐一核对，确保展示单价与实际结算金额口径透明。
+
+\begin{figure}[!htb]
+  \centering
+  \subshot{.235\linewidth}{screenshots/ui-ai-chat-qa.png}{(a) 问答客服}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-ai-assistant.png}{(b) 本地规则筛选}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-ai-voice.png}{(c) 语音点菜未配置}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-ai-media-unconfigured.png}{(d) 图片识菜未配置}
+  \caption{AI 点餐运行界面（演示环境未配置外部模型）}\label{fig:ai-screens}\label{fig:ai-qa-recommend}\label{fig:ai-voice-media}\label{fig:ai-media-unconfigured}\label{fig:ai-runtime-placeholder}
+\end{figure}
+
+语音与图片页面打开时先请求 \code{/api/v1/assistant/capabilities}：读到能力状态时，明确写出缺少的是哪项服务——录音和选择音频按钮下方提示语音模型未配置，图片入口因缺少识菜模型而关闭（图~\ref{fig:ai-screens}c、d）；若能力请求本身失败，则提示检查连接并留出重试入口。接通服务后，语音既可以走浏览器授权录音，也可以选择本地音频文件，转写出的菜名、份数和预算先进入草稿，顾客修改后可以重新匹配；图片识菜取出关键词后列出菜单中的候选，确认具体菜品后才加入购物车。
+
+\Needspace{14\baselineskip}
+\section{成效评估与核查反思}\label{sec:ai-eval}
+
+\subsection{工程成效}
+
+AI 主要用于准备代码样板、SQL 迁移草稿和回归用例。系统最终包含 33 个页面、23 张表和 135 个接口映射，前后端 575 项自动化测试全部通过；复核时逐项对照了订单阶段、计价步骤和外部服务配置。在缺少外部模型配置的环境里，顾客仍能用本地菜单筛选商品，图片与语音入口按实际状态给出提示，也能返回普通点餐——\textbf{截图留住了页面状态，回归用例留住了业务判断}。
+
+\code{AssistantIntegrationTest} 预置了营业和休息的店铺，并给菜品设置了不同库存：推荐只返回营业店铺中有库存的那一项，对话历史新增一条，购物车没有写入；独立推荐接口用同一预算查询两份菜，得到空列表；本地退款问答在历史中标记为 \code{local}，模拟历史写入失败时接口返回服务器错误。由此既能从页面找到候选菜品，也能从会话追溯到产生回复的分支。
+
+\subsection{AI 使用的阶段定位与规范}
+
+课程把人机协同划分为“人工主导、人机结对、Agent 自主”三个阶段。对照我们的实际做法，本项目处在\textbf{人机结对}阶段（图~\ref{fig:ai-stages}）：AI 起草需求清单、迁移脚本和测试样板，但每一份产出都由负责人审查、由测试验证后才能合入；涉及资金、权限和数据归属的规则，始终由组员讨论决定。
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=.94\linewidth]{generated/fig-ai-maturity-pyramid.jpg}
+  \caption{人机协同三阶成熟度金字塔与本项目定位}\label{fig:ai-stages}
+\end{figure}
+
+\KeyBox{本组的 AI 使用规范}{\textbf{给上下文}\quad 提问时附上现有 DTO、表结构和业务条件，不让 AI 凭空猜测。\\
+\textbf{不越权}\quad 资金、权限、数据归属与删除操作的规则只由人确定，AI 草稿中涉及这些逻辑的部分逐行复核。\\
+\textbf{必验证}\quad AI 生成的代码与测试必须在本地运行通过，并由另一名组员评审后合入，输出不能直接当作正确结果。\\
+\textbf{留痕迹}\quad 在 PR 描述中说明哪些部分由 AI 起草、做过哪些修改，便于日后追溯。\\
+\textbf{护隐私}\quad 不把真实密钥、个人数据和完整数据库发送给外部模型，演示环境只使用脱敏的种子数据。}
+
+\subsection{核查暴露的问题与改进方向}
+
+评审结算代码时，负责该模块的组员先确认请求所属用户，再核对服务端定价依据、写入字段和回归断言，\textbf{AI 提供的草稿也经过同一套检查}。需求基线与当前实现之间的差异及后续演进事项见附录表~\ref{tab:gap-improvement}。
+
+接入有效凭证后，我们计划补测 DeepSeek 对话、DashScope 图片识别和语音转写，记录不同输入的完成率与响应时间；并发场景下再观察单用户 Token 预算、路由调用次数与熔断状态，检查异常请求是否拖慢普通点餐。补测沿用原来那组菜品、预算与份数：先对齐能力接口和按钮状态，再逐一试验文字、图片与音频，观察识别文本、草稿和候选商品；每轮记明服务配置、输入样本与返回状态，耗时按识别、模型生成和菜单匹配分别记录。哪一步失败就从哪一步查起，同时确认本地筛选仍可使用。

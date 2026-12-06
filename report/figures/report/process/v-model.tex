@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1pt,y=1pt,
+  dev/.style={draw=tjublue,fill=tjutint,line width=.6pt,rounded corners=2pt,minimum width=92pt,minimum height=24pt,align=center,font=\fontsize{8.6bp}{10bp}\selectfont},
+  tst/.style={draw=researchTeal,fill=researchTeal!8,line width=.6pt,rounded corners=2pt,minimum width=118pt,minimum height=24pt,align=center,font=\fontsize{8.6bp}{10bp}\selectfont},
+  ar/.style={-{Latex[length=3.6pt]},line width=.6pt,draw=black!50},
+  pair/.style={densely dashed,draw=black!35,line width=.5pt}]
+  \node[dev] (d1) at (0,120) {\textbf{需求分析}\\SRS 2.0 · 22 项故事};
+  \node[dev] (d2) at (30,84) {\textbf{概要设计}\\架构 · 状态机};
+  \node[dev] (d3) at (60,48) {\textbf{详细设计}\\类图 · 接口 · 表结构};
+  \node[dev,draw=black!60,fill=black!4] (d4) at (150,12) {\textbf{编码实现}\\Vue 3 · Spring Boot};
+  \node[tst] (t4) at (240,48) {\textbf{单元测试}\\JUnit 5 · Node 测试运行器};
+  \node[tst] (t3) at (270,84) {\textbf{集成测试}\\MockMvc + H2 · 契约测试};
+  \node[tst] (t2) at (300,120) {\textbf{系统 / 验收测试}\\四端走查 · 跨组交叉验收};
+  \draw[ar] (d1) -- (d2); \draw[ar] (d2) -- (d3); \draw[ar] (d3) |- (d4); \draw[ar] (d4) -| (t4); \draw[ar] (t4) -- (t3); \draw[ar] (t3) -- (t2);
+  \draw[pair] (d3) -- node[above,font=\fontsize{7bp}{8bp}\selectfont,text=black!60] {验证模块逻辑} (t4);
+  \draw[pair] (d2) -- node[above,font=\fontsize{7bp}{8bp}\selectfont,text=black!60] {验证接口与状态交接} (t3);
+  \draw[pair] (d1) -- node[above,font=\fontsize{7bp}{8bp}\selectfont,text=black!60] {确认需求是否满足} (t2);
+\end{tikzpicture}

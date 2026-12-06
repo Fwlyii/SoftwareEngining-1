@@ -67,6 +67,22 @@
   \end{tabular}
 \end{minipage}\par
 
+
+表~\ref{tab:training-labs} 列出第~\ref{sec:report-team}~章图~\ref{fig:training-flow} 中五项实操演练的具体操作与通过条件。
+
+\begin{longtable}{L{.20\linewidth}L{.42\linewidth}L{.34\linewidth}}
+\caption{团队工程实操演练与检查点}\label{tab:training-labs}\\
+\toprule
+\textbf{演练} & \textbf{操作} & \textbf{通过条件} \\
+\midrule
+Lab-01 环境联启 & 使用 \code{docker-compose.demo.yml}，或分别启动本地 MySQL、后端 Jar 与 Vue。再以 \code{demo_user}、\code{demo_merchant}、\code{demo_rider} 和 \code{demo_admin} 逐一登录。 & 四端首屏无控制台报错，接口返回 200，角色入口隔离。 \\
+Lab-02 分支协作 & 从 \code{main} 创建特性分支，提交一项包含测试的变更，发起关联飞书任务的 PR。 & 提交信息规范，SM 复核通过，合入后无遗留冲突或\mbox{构建警告。} \\
+Lab-03 角色权限 & 分别使用 Postman 或 MockMvc 验证无 Token 和跨账号的受保护请求。 & 请求返回相应的 401 或 403，服务端按 JWT 上下文\mbox{确认身份。} \\
+Lab-04 \mbox{事务与快照} & 验证 \code{food} 表的条件库存更新。商家修改当前菜名后，查询 \code{orderdetailet} 中的\mbox{历史明细。} & 库存保持非负，历史订单的商品名称仍为成交时快照。 \\
+Lab-05 缺陷回归 & 先写失败用例，再以最小改动使其通过，并把一次含截图的复现经过记入 \mbox{WPS 台账。} & 用例可以重复回归，台账可以追到修复记录与\mbox{复测结果。} \\
+\bottomrule
+\end{longtable}
+
 \section{过程映射与会议纪要}
 
 
@@ -261,7 +277,7 @@ T308 & 575 项全量回归验证与 9 月 16 日跨组交叉验收 & 全部 & �
 9.13 & 设计首页动效，联调管理侧仲裁与助手，将外部模型请求移出数据库事务。 \\
 9.14 & 交付首页、分类及 AI 转场（\code{9b1a849}--\code{28b5666}），按 \code{prefers-reduced-motion} 减弱动画。 \\
 9.15 & 合入 AI 分支，复测导航、窄屏、自取、主题与游客浏览。关闭语音抽屉时释放音轨（\code{ddbeb3a}），云端部署解耦（\code{5418af1}）。 \\
-9.16 & 以 \code{17f80ab} 集成高德选址和 GCJ-02 距离，修复离线路径（\code{74e8dbc}）并准备交叉验收。 \\
+9.16 & 以 \code{17f80ab} 集成高德选址和 GCJ-02 距离，修复离线路径（\code{74e8dbc}），为跨组交叉验收做准备。 \\
 9.17--19 & 核对 25 张交叉验收截图，复跑后端 340 项、前端 235 项，归档设计差异和未配置密钥时的检查结果。 \\
 \end{longtable}
 
@@ -297,6 +313,52 @@ T308 & 575 项全量回归验证与 9 月 16 日跨组交叉验收 & 全部 & �
 
 
 
+\section{迭代评审与里程碑}
+
+三轮 Sprint 的评审与回顾记录见表~\ref{tab:sprint1-review} 至表~\ref{tab:sprint3-review}，四个里程碑的检查结果见表~\ref{tab:milestones}。
+
+\begin{longtable}{L{.18\linewidth}L{.44\linewidth}L{.29\linewidth}}
+\caption{Sprint 1 迭代评审验收与回顾总结表}\label{tab:sprint1-review}\\
+\toprule
+\textbf{评估维度} & \textbf{核心结论与验收事实} & \textbf{沉淀行动项（Try）} \\
+\midrule
+增量评审（Review） & \code{US001--US007} 中顾客核心点餐链路全部跑通。完成认证与商品目录 2 轮 TDD 提交。Docker 基础服务可正常启动。 & 在 Sprint 2 全面推行“RED-GREEN-REFACTOR”三步\mbox{提交模式。} \\
+过程回顾（Keep/Prob） & 保留飞书任务与 PR 审查节奏。初版接口未对齐自取规则，结算联调中\mbox{补做了调整。} & 新增“业务枚举与状态编码变更必须在组会\mbox{同步后再编码”规范。} \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{L{.18\linewidth}L{.44\linewidth}L{.29\linewidth}}
+\caption{Sprint 2 迭代评审验收与回顾总结表}\label{tab:sprint2-review}\\
+\toprule
+\textbf{评估维度} & \textbf{核心结论与验收事实} & \textbf{沉淀行动项（Try）} \\
+\midrule
+增量评审（Review） & \code{US008--US016} 商家接单出餐、骑手抢单送达、钱包积分抵扣与评价回复均已联调成功，WPS 缺陷表正式运转。 & 将集中联调暴露的“返回死循环、窄屏溢出”纳入 Sprint 3 优先修复。 \\
+过程回顾（Keep/Prob） & 保留订单名称快照的 TDD 回归。登录等跨分支\mbox{样式合并}暴露了全局 CSS \mbox{覆盖冲突。} & Sprint 3 推行页面级主题变量与\mbox{壳层对齐规范。} \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{L{.18\linewidth}L{.44\linewidth}L{.29\linewidth}}
+\caption{Sprint 3 迭代评审验收与回顾总结表}\label{tab:sprint3-review}\\
+\toprule
+\textbf{评估维度} & \textbf{核心结论与验收事实} & \textbf{沉淀行动项（Try）} \\
+\midrule
+增量评审（Review） & \code{US017--US022} 的管理治理、多模态 AI、高德适配与四端看板完成集成，575 项自动化测试全部通过。 & 形成可一键启动的 Docker 演示镜像与差异演进清单。 \\
+过程回顾（Keep/Prob） & 集成前后继续执行 TDD 与契约测试。未配置外部 API 密钥的界面降级测试\mbox{集中在后期完成。} & 后续外部依赖在设计初期即同步定义“降级提示\mbox{与测试替身”。} \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{C{.10\linewidth}L{.22\linewidth}C{.13\linewidth}L{.46\linewidth}}
+\caption{项目核心里程碑（M1--M4）检查与达成结果表}\label{tab:milestones}\\
+\toprule
+\textbf{里程碑} & \textbf{里程碑名称} & \textbf{计划/实际日} & \textbf{标志性准出交付物} \\
+\midrule
+M1 & SRS 2.0 需求冻结 & 9.6 / 9.6 & 17 张 UML/draw.io 建模图、23 张表 DDL 与 22 项用户故事基线。 \\
+M2 & MVP 核心链路贯通 & 9.7 / 9.7 & 游客/顾客浏览、购物车、防重提交、取消回滚与登录鉴权跑通。 \\
+M3 & 四端全链路联调封板 & 9.15 / 9.15 & 商家/骑手/管理端协同、资产积分体系、AI 多模态与统一壳层合入 \code{main}。 \\
+M4 & 验收交付与文档归档 & 9.19 / 9.19 & 575 项回归通过，归档 25 张交叉验收截图，完成 Docker 演示配置。 \\
+\bottomrule
+\end{longtable}
+
 \section{风险登记与跟踪}
 
 风险清单和处置结果采用同一编号。概率与影响分为高、中、低三个等级。
@@ -323,7 +385,6 @@ R005 模型 & 高／中 & 模型超时、密钥缺失或费用超出预期。 & 
 R006 地图 & 中／中 & 未配置地图或\mbox{定位失败影响选址。} & 保留离线区域选择与文本地址，\mbox{显示距离暂无。} \\
 R007 计价 & 中／高 & 外送与自取规则混用，券重复核销。 & \code{OrderPricingService} 按履约方式计价，券核销采用事务状态锁。 \\
 R008 界面 & 中／中 & 返回循环、窄屏溢出。 & 统一返回规则，以 TDD 检查导航，并测试 375~px 窄屏与减弱动效。 \\
-\pagebreak[4]
 R009 协作 & 高／中 & 视图与接口多人并行引发合并冲突。 & 特性分支小步提交，关键整合由 SM 组织复核与构建检查。 \\
 R010 进度 & 中／高 & 范围扩大挤占\mbox{主流程验收时间。} & MoSCoW 分级，本期采用模拟支付，实时 GPS 轨迹独立排期。 \\
 R011 角色 & 中／高 & 顾客、商家、骑手与\mbox{管理员串端。} & \code{LoginRolePolicy} 与 \code{authGuard.js} 校验角色，切端清理私有缓存。 \\
@@ -359,5 +420,56 @@ R012 & 9.15 已解决 & \code{5418af1} 解除云端的本机路径依赖，按 \
 \end{longtable}
 
 复查时可以用原编号把预案与验收记录对在一起。R008 的返回规则可沿所列提交找到失败用例、修复和重构，再用同一组入口核对退出路径。R012 按部署说明核对环境变量和数据卷，启动后用表~\ref{tab:deploy-endpoints} 所列的地址逐个验证服务入口。
+
+\section{任务 PERT 三点估算与成员工时明细}
+
+本节收录第~\ref{chap:management}~章（表~\ref{tab:pert-estimation} 与图~\ref{fig:mgmt-workload}）对应的全部 11 组任务包 PERT 三点估算明细（表~\ref{tab:pert-detail}）以及四位成员各轮精确投入工时对照（表~\ref{tab:member-workload}）。
+
+\begin{longtable}{@{}L{.11\linewidth}L{.28\linewidth}R{.052\linewidth}R{.052\linewidth}R{.052\linewidth}R{.068\linewidth}R{.060\linewidth}R{.068\linewidth}R{.078\linewidth}@{}}
+\caption{核心任务三点估算（PERT）与实际工时偏差明细}\label{tab:pert-detail}\\
+\toprule
+\TH{任务} & \TH{模块摘要} & \TH{$O$} & \TH{$M$} & \TH{$P$} & \TH{$E$ (h)} & \TH{$\sigma$} & \TH{实际} & \TH{偏差} \\
+\midrule
+\endfirsthead
+\multicolumn{9}{c}{\tablename\ \thetable{} 续表}\\
+\toprule
+\TH{任务} & \TH{模块摘要} & \TH{$O$} & \TH{$M$} & \TH{$P$} & \TH{$E$ (h)} & \TH{$\sigma$} & \TH{实际} & \TH{偏差} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+T101--102 & SRS 建模与数据库基线 & 14 & 18 & 22 & 18.0 & 1.33 & 19.0 & +5.6\% \\
+T103--105 & 认证、检索、购物车与下单事务 & 24 & 30 & 36 & 30.0 & 2.00 & 31.5 & +5.0\% \\
+T106--107 & 顾客首页、详情、地址与结算页 & 18 & 24 & 30 & 24.0 & 2.00 & 24.5 & +2.1\% \\
+T108 & Sprint 1 认证与下单测试用例 & 6 & 8 & 10 & 8.0 & 0.67 & 7.5 & $-$6.3\% \\
+T201--203 & 商家履约、骑手抢单与资产服务 & 24 & 30 & 36 & 30.0 & 2.00 & 31.0 & +3.3\% \\
+T204--205 & 商家端页面与骑手工作台 & 17 & 22 & 27 & 22.0 & 1.67 & 22.5 & +2.3\% \\
+T206--207 & 备注与评价接口、集中联调缺陷 & 12 & 16 & 20 & 16.0 & 1.33 & 16.5 & +3.1\% \\
+T301--303 & 管理治理与多模态 AI 服务 & 22 & 28 & 34 & 28.0 & 2.00 & 29.0 & +3.6\% \\
+T304 & 高德地图代理与坐标距离适配 & 8 & 10 & 12 & 10.0 & 0.67 & 10.5 & +5.0\% \\
+T305--306 & AI 前端、主题动效与管理看板 & 19 & 24 & 29 & 24.0 & 1.67 & 25.0 & +4.2\% \\
+T307--308 & TDD 导航修复与全链路交叉验收 & 15 & 20 & 25 & 20.0 & 1.67 & 21.0 & +5.0\% \\
+\midrule
+\textbf{合计} & \textbf{三轮 Sprint 全周期} & \textbf{179} & \textbf{230} & \textbf{281} & \textbf{230.0} & --- & \textbf{238.0} & \textbf{+3.48\%} \\
+\end{longtable}
+
+\begin{table}[!htb]
+  \centering
+  \caption{各轮成员实际投入工时汇总明细（h）}\label{tab:member-workload}
+  \ReportTableStyleCompact
+  \renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{6pt}
+  \begin{tabularx}{.88\linewidth}{@{}Xrrrrr@{}}
+    \toprule
+    \TH{成员} & \TH{Sprint 1} & \TH{Sprint 2} & \TH{Sprint 3} & \TH{总计 (h)} & \TH{占比} \\
+    \midrule
+    李承文（SM / 后端） & 23.0 & 22.0 & 23.0 & \textbf{68.0} & 28.6\% \\
+    范文丽（前端 / 看板） & 21.0 & 19.0 & 23.0 & \textbf{63.0} & 26.5\% \\
+    赵紫怡（PO / 数据） & 21.5 & 15.0 & 19.5 & \textbf{56.0} & 23.5\% \\
+    仲禹潼（QA / 地图） & 17.0 & 14.0 & 20.0 & \textbf{51.0} & 21.4\% \\
+    \midrule
+    \textbf{合计} & \textbf{82.5} & \textbf{70.0} & \textbf{85.5} & \textbf{238.0} & \textbf{100.0\%} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \endgroup

@@ -1,0 +1,60 @@
+% 图 2-12(b)：骑手配送任务状态机与异常挂起仲裁（与图 2-12(a) 纯净单色 UML 风格完全统一）
+\begin{tikzpicture}[
+  x=1pt,y=1pt,
+  st/.style={draw=black!75,fill=black!3,rounded corners=3pt,line width=.65pt,
+    minimum width=56pt,minimum height=21pt,align=center,font=\fontsize{8.2bp}{9.6bp}\selectfont\bfseries,text=black!90},
+  stend/.style={st,draw=black!90,fill=black!10,line width=.9pt,text=black},
+  stcancel/.style={st,draw=black!55,fill=black!5,text=black!78},
+  arr/.style={-{Stealth[length=4pt,width=3.2pt]},line width=.65pt,draw=black!68},
+  lbl/.style={font=\fontsize{7.1bp}{8.4bp}\selectfont,text=black!85,fill=white,inner sep=1.2pt,align=center},
+  exbox/.style={draw=black!75,fill=black!5,dashed,rounded corners=3pt,line width=.75pt},
+  optbox/.style={draw=black!48,fill=white,rounded corners=2.5pt,line width=.55pt,align=center,
+    inner xsep=5pt,inner ysep=3pt,font=\fontsize{7.4bp}{9.4bp}\selectfont,text=black!88}
+]
+  % 起点实心圆
+  \fill[black!85] (8,108) circle[radius=3.8pt];
+
+  % 顶行主状态链
+  \node[st,minimum width=62pt] (s0) at (58,108) {待骑手接单};
+  \node[st,minimum width=48pt] (s1) at (144,108) {已接单};
+  \node[st,minimum width=48pt] (s2) at (216,108) {已到店};
+  \node[st,minimum width=48pt] (s3) at (288,108) {配送中};
+  \node[st,minimum width=48pt] (s4) at (360,108) {已送达};
+  \node[stend,minimum width=48pt] (s5) at (428,108) {已完成};
+  % 终点双环
+  \draw[black!85,line width=.8pt] (464,108) circle[radius=4.5pt];
+  \fill[black!85] (464,108) circle[radius=2.5pt];
+
+  \draw[arr] (12,108) -- (s0.west);
+  \draw[arr] (s0.east) -- node[lbl,above=1pt]{骑手抢单} node[lbl,below=2pt,font=\fontsize{6.3bp}{7.4bp}\selectfont,text=black!58]{竞争失败不变} (s1.west);
+  \draw[arr] (s1.east) -- node[lbl,above=1pt]{到店} (s2.west);
+  \draw[arr] (s2.east) -- node[lbl,above=1pt]{取餐} (s3.west);
+  \draw[arr] (s3.east) -- node[lbl,above=1pt]{送达} (s4.west);
+  \draw[arr] (s4.east) -- node[lbl,above=1pt]{确认/超时} (s5.west);
+  \draw[arr] (s5.east) -- (459,108);
+
+  % 配送异常挂起汇总汇流线（来自 已接单 / 已到店 / 配送中）
+  \draw[black!65,line width=.65pt] (s1.south) -- (144,86) -- (288,86) -- (s3.south);
+  \draw[black!65,line width=.65pt] (s2.south) -- (216,86);
+  \draw[arr] (216,86) -- node[lbl,right=2pt]{骑手上报异常} (216,70);
+
+  % 配送异常仲裁框
+  \draw[exbox] (124,42) rectangle (308,70);
+  \node[font=\fontsize{8.4bp}{9.5bp}\selectfont\bfseries,text=black!90] at (216,61) {配送异常（状态 9 · 挂起仲裁）};
+  \node[font=\fontsize{7.1bp}{8.2bp}\selectfont,text=black!72] at (216,49) {地址异常 / 商家未出餐 / 无法联系顾客 / 其他异常};
+
+  % 三条管理员仲裁分支
+  \node[optbox] (r1) at (124,10) {\textbf{恢复} · 返回异常前节点\\[-1pt]{\fontsize{6.6bp}{7.8bp}\selectfont\color{black!62}仅限已接单 / 已到店 / 配送中}};
+  \node[optbox] (r2) at (256,10) {\textbf{改派} · 清除原骑手\\[-1pt]{\fontsize{6.6bp}{7.8bp}\selectfont\color{black!62}重新返回待骑手接单池}};
+  \node[stcancel,minimum width=52pt] (sc) at (384,10) {已取消};
+  \draw[black!65,line width=.8pt] (424,10) circle[radius=4.5pt];
+  \fill[black!65] (424,10) circle[radius=2.5pt];
+  \draw[arr] (sc.east) -- (419,10);
+
+  \draw[arr] (160,42) |- (124,30) -- (r1.north);
+  \draw[arr] (256,42) -- (r2.north);
+  \draw[arr] (308,56) -- node[lbl,above=1pt]{管理员取消 · 退资产} (384,56) -- (sc.north);
+
+  % 待接任务直接取消路径
+  \draw[arr,draw=black!55,rounded corners=3pt] (s0.south) -- (58,10) -- node[lbl,above=1pt,pos=.22]{待接任务取消} (58,-12) -- (384,-12) -- (sc.south);
+\end{tikzpicture}

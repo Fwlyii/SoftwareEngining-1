@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=1pt,y=1pt,
+  cm/.style={circle,draw=#1,fill=white,line width=.9pt,minimum size=6pt,inner sep=0pt},
+  br/.style={line width=1.3pt,draw=#1},
+  lab/.style={font=\fontsize{8.2bp}{9.4bp}\selectfont,text=black!75},
+  pr/.style={font=\fontsize{6.8bp}{8bp}\selectfont,text=#1,fill=white,inner sep=1pt}]
+  \definecolor{gmain}{HTML}{00558C}\definecolor{gfa}{HTML}{3B78A8}\definecolor{gfb}{HTML}{5E8FB5}\definecolor{gfc}{HTML}{465564}\definecolor{gfd}{HTML}{B87333}
+  % main
+  \draw[br=gmain] (0,60) -- (430,60);
+  \node[lab,anchor=east,text=gmain] at (-4,60) {\textbf{main}};
+  \foreach \x in {10,70,150,215,290,350,420} \node[cm=gmain] at (\x,60) {};
+  % feature branches
+  \draw[br=gfa] (20,60) .. controls (32,60) and (32,90) .. (44,90) -- (100,90) .. controls (112,90) and (112,60) .. (124,60);
+  \foreach \x in {54,76,96} \node[cm=gfa] at (\x,90) {};
+  \node[lab,anchor=south west,text=gfa] at (44,93) {feature/order-snapshot};
+  \node[pr=gfa] at (124,72) {PR};
+  \draw[br=gfb] (80,60) .. controls (92,60) and (92,30) .. (104,30) -- (180,30) .. controls (192,30) and (192,60) .. (204,60);
+  \foreach \x in {116,140,166} \node[cm=gfb] at (\x,30) {};
+  \node[lab,anchor=north west,text=gfb] at (104,26) {feature/delivery-task};
+  \node[pr=gfb] at (204,46) {PR};
+  \draw[br=gfc] (160,60) .. controls (172,60) and (172,92) .. (184,92) -- (255,92) .. controls (267,92) and (267,60) .. (279,60);
+  \foreach \x in {196,220,244} \node[cm=gfc] at (\x,92) {};
+  \node[lab,anchor=south west,text=gfc] at (184,95) {feature/ai-assistant};
+  \node[pr=gfc] at (279,74) {PR};
+  \draw[br=gfd] (225,60) .. controls (237,60) and (237,30) .. (249,30) -- (318,30) .. controls (330,30) and (330,60) .. (342,60);
+  \node[cm=gfd,fill=accentred!15] at (260,30) {}; \node[cm=gfd,fill=accentgreen!20] at (284,30) {}; \node[cm=gfd,fill=tjutint] at (306,30) {};
+  \node[lab,anchor=north west,text=gfd] at (249,26) {fix/navigation-tdd（红—绿—重构）};
+  \node[pr=gfd] at (342,46) {PR};
+  % tags
+  \foreach \x/\t in {70/{M2 · 9.7},290/{M3 · 9.15 封板},420/{\texttt{6ddb219}}} {
+    \draw[black!50,line width=.5pt] (\x,64) -- (\x,112);
+    \node[lab,anchor=south,fill=black!5,inner sep=2pt,rounded corners=1pt] at (\x,112) {\t};
+  }
+\end{tikzpicture}

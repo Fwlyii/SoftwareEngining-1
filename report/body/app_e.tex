@@ -11,7 +11,7 @@
 公共入口 &
 登录 \code{/login}，注册 \code{/register}，站内通知 \code{/notifications}。 \\
 顾客选购 &
-首页 \code{/index}、店铺列表 \code{/businessList}、店铺详情 \code{/businessInfo}、搜索 \code{/search}、收藏 \code{/favorites}。 \\
+首页 \code{/index}、店铺列表 \code{/businessList}、详情 \code{/businessInfo}、搜索 \code{/search}、收藏 \code{/favorites}。 \\
 顾客交易 &
 购物车 \code{/cart}、支付 \code{/payment}、支付结果 \code{/successfulPayment}、订单列表 \code{/orderList} 和详情 \code{/listDetail}。 \\
 顾客账户 &
@@ -40,8 +40,44 @@
 \midrule
 清爽蓝白 & \code{light} & 默认主题，蓝色用于主要操作，卡片保持白底。 \\
 深海夜色 & \code{dark} & 深蓝底配浅色文字，卡片与表单使用同一套深色变量。 \\
-薄荷青 & \code{mint} & 青绿色调。应用后的界面见图~\ref{fig:def-ui-placeholders}。 \\
+薄荷青 & \code{mint} & 青绿色调。应用后的界面见图~\ref{fig:def-ui-customer}。 \\
 暖阳橙 & \code{warm} & 琥珀色调，价格和主按钮沿用主题强调色。 \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+
+\section{其他运行界面}
+
+第~\ref{chap:definition}~章展示了各端的主要业务页面，图~\ref{fig:app-ui-long} 补充首页与四端“我的”页面的完整长截图，图~\ref{fig:app-ui-register} 为注册页。
+
+\begin{figure}[!htb]
+  \centering
+  \subshot{.185\linewidth}{report/home.png}{(a) 顾客首页}\hfill
+  \subshot{.185\linewidth}{report/customer.png}{(b) 顾客个人中心}\hfill
+  \subshot{.185\linewidth}{report/merchant.png}{(c) 商家信息}\hfill
+  \subshot{.185\linewidth}{report/rider.png}{(d) 骑手中心}\hfill
+  \subshot{.185\linewidth}{report/admin.png}{(e) 管理后台}
+  \caption{首页与四端个人中心长截图}\label{fig:app-ui-long}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \subshot{.235\linewidth}{live/x-business-list.png}{(a) 商家列表与排序}\hfill
+  \subshot{.235\linewidth}{live/x-favorites.png}{(b) 我的收藏}\hfill
+  \subshot{.235\linewidth}{live/x-myinfo.png}{(c) 个人信息}\hfill
+  \subshot{.235\linewidth}{live/x-orderlist.png}{(d) 订单列表}
+  \caption{演示环境中的其他页面}\label{fig:app-ui-more}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \begin{minipage}[c]{.26\linewidth}\centering
+    \shot[\linewidth]{screenshots/ui-register.png}
+  \end{minipage}\hspace{1.5em}
+  \begin{minipage}[c]{.5\linewidth}
+    \fontsize{10.5bp}{15bp}\selectfont
+    注册页把账号、手机号、密码确认和可选头像放在同一个表单中，密码按强度规则即时校验。填写完成后回到统一登录入口，选择角色登录；暂时只具备申请资格的用户可以先进入相应的入驻页。
+  \end{minipage}
+  \caption{支持头像与强密码校验的注册页（\code{/register}）}\label{fig:app-ui-register}\label{fig:def-ui-auth}
+\end{figure}

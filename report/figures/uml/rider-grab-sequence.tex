@@ -1,0 +1,65 @@
+% 新增标准黑白 UML 时序图：商家出餐、消息推送与骑手并发抢单履约时序（宽松行距、零文字碰撞）
+\begin{tikzpicture}[
+  x=1pt,y=1pt,
+  actor/.style={draw=black!85,fill=black!4,line width=.65pt,minimum width=56pt,minimum height=20pt,align=center,
+    font=\fontsize{7.4bp}{8.6bp}\selectfont\bfseries},
+  life/.style={dashed,draw=black!55,line width=.55pt},
+  act/.style={draw=black!80,fill=white,line width=.6pt},
+  msg/.style={-{Stealth[length=4pt,width=2.8pt]},draw=black!85,line width=.6pt},
+  ret/.style={-{Stealth[length=4pt,width=2.8pt]},dashed,draw=black!72,line width=.55pt},
+  mlbl/.style={font=\fontsize{6.8bp}{7.9bp}\selectfont,fill=white,inner sep=1.2pt},
+  frag/.style={draw=black!72,line width=.6pt},
+  ftag/.style={draw=black!72,fill=black!6,line width=.55pt,anchor=north west,font=\fontsize{6.8bp}{7.8bp}\selectfont\bfseries,inner xsep=4pt,inner ysep=1.5pt}
+]
+  \def\xa{30}\def\xb{116}\def\xc{206}\def\xd{296}\def\xe{378}\def\xf{446}
+
+  \node[actor] (A) at (\xa,298) {商家端};
+  \node[actor] (B) at (\xb,298) {订单与履约服务};
+  \node[actor] (C) at (\xc,298) {通知与 WS 服务};
+  \node[actor] (D) at (\xd,298) {MySQL 任务表};
+  \node[actor] (E) at (\xe,298) {骑手 A};
+  \node[actor] (F) at (\xf,298) {骑手 B};
+
+  \foreach \x in {\xa,\xb,\xc,\xd,\xe,\xf} {
+    \draw[life] (\x,288) -- (\x,4);
+  }
+
+  % 激活条
+  \draw[act] (\xb-2.5,274) rectangle (\xb+2.5,214);
+  \draw[act] (\xc-2.5,248) rectangle (\xc+2.5,222);
+  \draw[act] (\xb-2.5,192) rectangle (\xb+2.5,82);
+  \draw[act] (\xd-2.5,160) rectangle (\xd+2.5,96);
+  \draw[act] (\xb-2.5,64)  rectangle (\xb+2.5,16);
+
+  % 1. 商家出餐并发布配送任务
+  \draw[msg] (\xa,272) -- node[mlbl,above=1.5pt]{PUT /ready（确认出餐）} (\xb-2.5,272);
+  \draw[msg] (\xb+2.5,258) -- node[mlbl,above=1.5pt]{状态 2→3 · 插入待接任务（version=0）} (\xd,258);
+  \draw[msg] (\xb+2.5,244) -- node[mlbl,above=1.5pt]{广播待接任务} (\xc-2.5,244);
+  \draw[ret] (\xc+2.5,233) -- node[mlbl,above=1.5pt,pos=0.58]{WS 推送：新外送任务} (\xe,233);
+  \draw[ret] (\xc+2.5,224) -- (\xf,224);
+  \draw[ret] (\xb-2.5,214) -- node[mlbl,above=1.5pt]{200 OK（已出餐）} (\xa,214);
+
+  % 2. 并发抢单 par 组合片段（宽松行距 16-18pt，零重叠）
+  \draw[frag] (86,74) rectangle (470,206);
+  \node[ftag] at (86,206) {par 并发抢单（乐观锁防重领）};
+
+  \draw[msg] (\xe,188) -- node[mlbl,above=1.5pt,pos=0.45]{POST /tasks/\{id\}/accept（骑手 A）} (\xb+2.5,188);
+  \draw[msg] (\xf,172) -- node[mlbl,above=1.5pt,pos=0.58]{POST /tasks/\{id\}/accept（骑手 B）} (\xb+2.5,172);
+
+  % 条件更新成功路径
+  \draw[msg] (\xb+2.5,155) -- node[mlbl,above=1.5pt]{UPDATE ... WHERE status=WAITING AND rider\_id IS NULL} (\xd-2.5,155);
+  \draw[ret] (\xd-2.5,139) -- node[mlbl,above=1.5pt]{受影响行数 = 1（version=1，归属骑手 A）} (\xb+2.5,139);
+  \draw[ret] (\xb+2.5,124) -- node[mlbl,above=1.5pt,pos=0.72]{200 OK（抢单成功）} (\xe,124);
+
+  % 分隔线：并发失败路径
+  \draw[dashed,black!55,line width=.5pt] (86,115) -- (470,115);
+  \draw[msg] (\xb+2.5,102) -- node[mlbl,above=1.5pt]{同条件 UPDATE（骑手 B 竞争）} (\xd-2.5,102);
+  \draw[ret] (\xd-2.5,91) -- node[mlbl,above=1.5pt]{受影响行数 = 0（任务已被占用）} (\xb+2.5,91);
+  \draw[ret] (\xb+2.5,80) -- node[mlbl,above=1.5pt,pos=0.74]{409 CONFLICT（提示刷新列表）} (\xf,80);
+
+  % 3. 履约推进与完成通知
+  \draw[msg] (\xe,60) -- node[mlbl,above=1.5pt,pos=0.5]{依次上报：到店（4）→ 取餐（5）→ 送达（6）} (\xb+2.5,60);
+  \draw[msg] (\xb+2.5,45) -- node[mlbl,above=1.5pt]{按原状态条件更新并写入时间线历史} (\xd,45);
+  \draw[msg] (\xb+2.5,30) -- node[mlbl,above=1.5pt]{写站内信 + WS 通知} (\xc,30);
+  \draw[ret] (\xc,17) -- node[mlbl,above=1.5pt,pos=0.62]{同步顾客端与商家端进度} (\xa,17);
+\end{tikzpicture}

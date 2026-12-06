@@ -1,0 +1,65 @@
+% 新增标准黑白 UML 组件图：前后端核心组件与外部适配器依赖关系
+\begin{tikzpicture}[
+  x=1pt,y=1pt,
+  pkg/.style={draw=black!65,fill=black!2,dashed,line width=.6pt,rounded corners=2pt},
+  comp/.style={draw=black!85,fill=white,line width=.7pt,minimum height=30pt,align=center,
+    font=\fontsize{7.8bp}{9.2bp}\selectfont,inner xsep=6pt,inner ysep=4pt},
+  compdb/.style={draw=black!85,fill=black!4,line width=.7pt,minimum height=28pt,align=center,
+    font=\fontsize{7.6bp}{9.0bp}\selectfont,inner xsep=6pt,inner ysep=3.5pt},
+  dep/.style={-{Stealth[length=4pt,width=3pt]},dashed,draw=black!75,line width=.6pt},
+  assoc/.style={draw=black!80,line width=.65pt},
+  lbl/.style={font=\fontsize{6.8bp}{8.0bp}\selectfont,text=black!75,fill=white,inner sep=1.2pt}
+]
+  % ---- 1. 前端子系统包
+  \draw[pkg] (0,146) rectangle (452,212);
+  \node[anchor=north west,font=\fontsize{7.8bp}{9bp}\selectfont\bfseries] at (6,209) {«subsystem» 前端单页应用（elmclient · Vue 3 SPA）};
+
+  \node[comp,minimum width=98pt] (fe_views) at (60,171) {«component»\\[-1pt]\textbf{四端视图壳层}\\[-1pt]{\fontsize{6.5bp}{7.5bp}\selectfont 33 视图 · 4 套主题}};
+  \node[comp,minimum width=96pt] (fe_router) at (186,171) {«component»\\[-1pt]\textbf{路由与角色守卫}\\[-1pt]{\fontsize{6.5bp}{7.5bp}\selectfont meta.role · 返回栈}};
+  \node[comp,minimum width=98pt] (fe_http) at (316,171) {«component»\\[-1pt]\textbf{API 客户端与幂等}\\[-1pt]{\fontsize{6.5bp}{7.5bp}\selectfont Axios · Idempotency-Key}};
+  \node[comp,minimum width=68pt] (fe_ws) at (414,171) {«component»\\[-1pt]\textbf{WS 订阅}\\[-1pt]{\fontsize{6.5bp}{7.5bp}\selectfont 订单实时通知}};
+
+  \draw[dep] (fe_views) -- (fe_router);
+  \draw[dep] (fe_router) -- (fe_http);
+
+  % ---- 标准 UML Lollipop 接口（提供/需求接口，标签分列左右两侧零碰撞）
+  \draw[assoc] (fe_http.south) -- (316,133);
+  \draw[assoc] (312,129) arc[start angle=180,end angle=360,radius=4pt];
+  \draw[assoc,fill=white] (316,125) circle[radius=3pt];
+  \draw[assoc] (316,122) -- (316,116);
+  \node[lbl,anchor=east] at (307,129) {REST /api/v1（135 映射）};
+
+  \draw[assoc] (fe_ws.south) -- (414,133);
+  \draw[assoc] (410,129) arc[start angle=180,end angle=360,radius=4pt];
+  \draw[assoc,fill=white] (414,125) circle[radius=3pt];
+  \draw[assoc] (414,122) -- (414,116);
+  \node[lbl,anchor=west] at (422,129) {WebSocket};
+
+  % ---- 2. 后端核心子系统包
+  \draw[pkg] (0,50) rectangle (452,116);
+  \node[anchor=north west,font=\fontsize{7.8bp}{9bp}\selectfont\bfseries] at (6,113) {«subsystem» 后端核心服务（elm\_bk · Spring Boot 3.4）};
+
+  \node[comp,minimum width=92pt] (be_sec) at (56,78) {«component»\\[-1pt]\textbf{安全鉴权过滤链}\\[-1pt]{\fontsize{6.5bp}{7.5bp}\selectfont JWT · RBAC · 异常拦截}};
+  \node[comp,minimum width=102pt] (be_ord) at (172,78) {«component»\\[-1pt]\textbf{交易与计价内核}\\[-1pt]{\fontsize{6.5bp}{7.5bp}\selectfont 建单 · 结算 · 资产回退}};
+  \node[comp,minimum width=96pt] (be_del) at (288,78) {«component»\\[-1pt]\textbf{履约与通知组件}\\[-1pt]{\fontsize{6.5bp}{7.5bp}\selectfont 状态机 · 抢单 · WS 推送}};
+  \node[comp,minimum width=92pt] (be_ai) at (398,78) {«component»\\[-1pt]\textbf{AI 与地图适配层}\\[-1pt]{\fontsize{6.5bp}{7.5bp}\selectfont 脱事务外调 · 降级熔断}};
+
+  \draw[dep] (be_sec) -- (be_ord);
+  \draw[dep] (be_ord) -- (be_del);
+  \draw[dep] (be_ai.south west) -- ++(0,-6) -| (be_ord.south east);
+
+  % ---- 3. 持久层与外部服务边界（分轨走线零交叉）
+  \node[compdb,minimum width=138pt] (db_mysql) at (86,12) {«database» \textbf{MySQL 8.0 持久化}\\[-1pt]{\fontsize{6.5bp}{7.5bp}\selectfont 23 张表 · 乐观锁与条件更新}};
+  \node[compdb,minimum width=116pt] (ext_ai) at (246,12) {«external» \textbf{DeepSeek / DashScope}\\[-1pt]{\fontsize{6.5bp}{7.5bp}\selectfont 文本问答 · 识菜 · 语音转写}};
+  \node[compdb,minimum width=108pt] (ext_map) at (390,12) {«external» \textbf{高德地图 Web API}\\[-1pt]{\fontsize{6.5bp}{7.5bp}\selectfont POI 选址 · GCJ-02 逆编码}};
+
+  % 持久层走线（y=38）
+  \draw[dep] (be_ord.south) -- (172,38) -- (62,38) -- (62,26);
+  \draw[dep] (be_del.south) -- (288,42) -- (116,42) -- (116,26);
+  \node[lbl] at (142,38) {MyBatis / JDBC};
+
+  % 外部服务走线（y=34）
+  \draw[dep] (be_ai.south) -- (398,34) -- (246,34) -- (ext_ai.north);
+  \draw[dep] (398,34) -- (398,26);
+  \node[lbl] at (324,34) {HTTP · 10s 超时};
+\end{tikzpicture}

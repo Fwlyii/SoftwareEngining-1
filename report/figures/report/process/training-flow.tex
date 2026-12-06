@@ -1,0 +1,50 @@
+% 图 1-4：三阶能力进阶阶梯图（灵感源自《知微》d10 阶梯递增图，取代 6 个平排方框）
+\begin{tikzpicture}[
+  x=1pt,y=1pt,
+  tier/.style={draw=#1!70,fill=#1!6,line width=.75pt,rounded corners=3.5pt},
+  steppill/.style={fill=#1,text=white,rounded corners=2.5pt,inner xsep=6pt,inner ysep=2.5pt,
+    font=\fontsize{8.2bp}{9.5bp}\selectfont\bfseries},
+  subcard/.style={draw=#1!45,fill=white,line width=.55pt,rounded corners=2.5pt,align=left,
+    inner xsep=6pt,inner ysep=4pt,font=\fontsize{7.6bp}{10.2bp}\selectfont,text=seInk},
+  uparr/.style={-{Stealth[length=5pt,width=4pt]},line width=1.1pt,draw=#1!75}
+]
+  % 底部进阶箭头标尺
+  \draw[seGrid,line width=1.6pt] (10,4) -- (428,4);
+  \node[anchor=west,font=\fontsize{7.4bp}{8.5bp}\selectfont\bfseries,text=seBlue] at (10,-5) {阶段一：全员公共基础};
+  \node[anchor=center,font=\fontsize{7.4bp}{8.5bp}\selectfont\bfseries,text=seTeal] at (220,-5) {阶段二：三轨并行专题实操};
+  \node[anchor=east,font=\fontsize{7.4bp}{8.5bp}\selectfont\bfseries,text=seAmber] at (432,-5) {阶段三：首轮考核门禁};
+
+  % ====== 阶梯 1（左下底座） ======
+  \draw[tier=seBlue] (4,14) rectangle (132,102);
+  \node[steppill=seBlue,anchor=north west] at (10,96) {STEP 01 · 全员通识};
+  \node[subcard=seBlue,text width=106pt,anchor=north west] at (10,74)
+    {\textbf{\color{seBlue}Lab-01 环境联启}\\四端首屏无报错，接口 200，角色路由隔离};
+  \node[subcard=seBlue,text width=106pt,anchor=north west] at (10,42)
+    {\textbf{\color{seBlue}Lab-02 分支协作}\\特性分支提交带测试改动，经 SM 复核合入};
+
+  % ====== 阶梯 2（中层抬升三轨并行） ======
+  \draw[tier=seTeal] (150,42) rectangle (296,158);
+  \node[steppill=seTeal,anchor=north west] at (156,152) {STEP 02 · 分层专题};
+  \node[subcard=seTeal,text width=122pt,anchor=north west] at (156,130)
+    {\textbf{\color{seTeal}Lab-03 角色权限}（前端/QA）\\无 Token 401，跨账号返回 403};
+  \node[subcard=seTeal,text width=122pt,anchor=north west] at (156,98)
+    {\textbf{\color{seTeal}Lab-04 事务快照}（后端/DB）\\条件扣库存非负，旧单读成交快照};
+  \node[subcard=seTeal,text width=122pt,anchor=north west] at (156,66)
+    {\textbf{\color{seTeal}Lab-05 缺陷回归}（QA/运维）\\先写失败用例再最小修复，台账闭环};
+
+  % ====== 阶梯 3（右上顶层门禁） ======
+  \draw[tier=seAmber] (314,88) rectangle (436,184);
+  \node[steppill=seAmber,anchor=north west] at (320,178) {STEP 03 · 准入考核};
+  \node[fill=seAmberSoft,draw=seAmber!70,rounded corners=2.5pt,minimum width=110pt,minimum height=22pt,
+        font=\fontsize{8.5bp}{9.5bp}\selectfont\bfseries,text=seAmber!90!black] at (375,146)
+    {4/4 成员全员达标};
+  \node[anchor=north west,align=left,font=\fontsize{7.6bp}{11.2bp}\selectfont,text=seInk] at (322,130)
+    {\textcolor{seAmber}{\ensuremath{\checkmark}}\enspace 独立启动容器环境\\
+     \textcolor{seAmber}{\ensuremath{\checkmark}}\enspace 规范分支与 PR 复核\\
+     \textcolor{seAmber}{\ensuremath{\checkmark}}\enspace JWT / 金额 / 快照红线\\
+     \textcolor{seAmber}{\ensuremath{\checkmark}}\enspace 自动单测与回归通过};
+
+  % 阶梯跃升连接弧
+  \draw[uparr=seBlue] (132,78) .. controls (141,78) and (141,100) .. (150,100);
+  \draw[uparr=seTeal] (296,120) .. controls (305,120) and (305,140) .. (314,140);
+\end{tikzpicture}

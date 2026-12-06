@@ -1,0 +1,46 @@
+% 图 2-1：TQCS 四象限罗盘目标图（中心辐射结构，取代 4 个普通矩形框）
+\begin{tikzpicture}[
+  x=1pt,y=1pt,
+  qcard/.style={draw=#1!55,fill=#1!4,line width=.7pt,rounded corners=5pt},
+  kpibadge/.style={fill=#1,text=white,rounded corners=7pt,inner xsep=6pt,inner ysep=2pt,
+    font=\fontsize{7.5bp}{8.5bp}\selectfont\bfseries}
+]
+  % 四象限圆角卡片（留出中央圆盘交汇区）
+  % 左上 T (进度)
+  \draw[qcard=seBlue] (0,92) rectangle (208,176);
+  \fill[seBlue] (0,173.5) rectangle (208,176);
+  \node[anchor=north west,font=\fontsize{10.5bp}{12bp}\selectfont\bfseries,text=seBlue] at (10,168) {T · 进度 Time};
+  \node[kpibadge=seBlue,anchor=north east] at (198,169) {19 天 · 3 轮 Sprint};
+  \node[anchor=north west,text width=176pt,align=left,font=\fontsize{8.2bp}{11.8bp}\selectfont,text=seInk] at (10,147)
+    {\textbf{短周期按期收敛}：9 月 1--19 日完成全部 P0/P1 主流程与扩展能力，M1--M4 四个里程碑均按计划日达成。};
+
+  % 右上 Q (质量)
+  \draw[qcard=seTeal] (226,92) rectangle (434,176);
+  \fill[seTeal] (226,173.5) rectangle (434,176);
+  \node[anchor=north west,font=\fontsize{10.5bp}{12bp}\selectfont\bfseries,text=seTeal] at (244,168) {Q · 质量 Quality};
+  \node[kpibadge=seTeal,anchor=north east] at (424,169) {575/575 · 100\%};
+  \node[anchor=north west,text width=174pt,align=left,font=\fontsize{8.2bp}{11.8bp}\selectfont,text=seInk] at (244,147)
+    {\textbf{自动化回归护航}：后端 53 类 340 项、前端 28 文件 235 项全绿；12 类核心缺陷闭环，跨组 25 张截图留证。};
+
+  % 左下 C (成本)
+  \draw[qcard=seAmber] (0,0) rectangle (208,84);
+  \fill[seAmber] (0,0) rectangle (208,2.5);
+  \node[anchor=north west,font=\fontsize{10.5bp}{12bp}\selectfont\bfseries,text=seAmber] at (10,76) {C · 成本 Cost};
+  \node[kpibadge=seAmber,anchor=north east] at (198,77) {238 h · +3.48\%};
+  \node[anchor=north west,text width=176pt,align=left,font=\fontsize{8.2bp}{11.8bp}\selectfont,text=seInk] at (10,55)
+    {\textbf{四人高效协同}：计划 230 h、实际 238 h，CPI=0.97；无外部 AI/地图密钥时可本地筛选与手填地址零成本运行。};
+
+  % 右下 S (范围)
+  \draw[qcard=sePurple] (226,0) rectangle (434,84);
+  \fill[sePurple] (226,0) rectangle (434,2.5);
+  \node[anchor=north west,font=\fontsize{10.5bp}{12bp}\selectfont\bfseries,text=sePurple] at (244,76) {S · 范围 Scope};
+  \node[kpibadge=sePurple,anchor=north east] at (424,77) {22 故事 · MoSCoW};
+  \node[anchor=north west,text width=174pt,align=left,font=\fontsize{8.2bp}{11.8bp}\selectfont,text=seInk] at (244,55)
+    {\textbf{严控范围蔓延}：聚焦四端交易闭环与特色增值；真实支付清算与高频 GPS 轨迹明确划出本期基线。};
+
+  % 中央核心罗盘徽章（将四象限有机联结为整体平衡系统）
+  \fill[white] (217,88) circle[radius=30pt];
+  \draw[seBlue,line width=1.6pt] (217,88) circle[radius=27.5pt];
+  \fill[seBlue] (217,88) circle[radius=23.5pt];
+  \node[align=center,text=white,font=\fontsize{9.0bp}{10.5bp}\selectfont\bfseries] at (217,88) {TQCS\\[-1pt]{\fontsize{6.8bp}{8bp}\selectfont\mdseries 平衡基线}};
+\end{tikzpicture}

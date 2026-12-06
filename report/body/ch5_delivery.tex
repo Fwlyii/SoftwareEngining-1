@@ -1,270 +1,256 @@
 \chapter{项目交付}\label{chap:delivery}
 
-交付验收从顾客下单开始。我们用同一个订单号在商家、骑手和管理员页面核对状态、处理权限和后续动作。自动化测试核对库存、结算和权限规则，浏览器走查确认各端能完成实际操作。部署文档记录启动和复核步骤，接手者可按文档\mbox{复现同一套演示环境}。
+\ChapterEpigraph{古人学问无遗力，少壮工夫老始成。纸上得来终觉浅，绝知此事要躬行。}{宋·陆游《冬夜读书示子聿》}
 
-\section{项目测试文档}
+交付验收从顾客下单开始：用同一个订单号，在商家、骑手和管理员页面核对状态、处理权限和后续动作。本章依次给出项目核心制品的归档清单（\ref{sec:deliv-artifacts} 节）、四层测试文档与跨组交叉验收结果（\ref{sec:deliv-test} 节），以及容器化部署架构与复核步骤（\ref{sec:deliv-deploy} 节），接手者按文档即可复现同一套演示环境。
+
+\section{项目制品总览与归档清单}\label{sec:deliv-artifacts}
+
+围绕课程对\textbf{项目制品（软件代码及项目定义、过程管理、项目管理全套文档）}的考核要求，表~\ref{tab:artifact-inventory} 按四类汇总本项目最终归档的可验证制品、仓库定位与量化规模（源码基线快照 \code{6ddb219}）。
+
+\begin{table}[!htb]
+  \centering
+  \caption{项目核心制品归档清单（软件代码与三类工程文档）}\label{tab:artifact-inventory}
+  \ReportTableStyleCompact
+  \renewcommand{\arraystretch}{1.30}\setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\linewidth}{@{}p{5.8em}p{9.2em}Xp{8.8em}@{}}
+    \toprule
+    \TH{制品分类} & \TH{核心制品内容} & \TH{仓库路径 / 归档载体} & \TH{量化规模} \\
+    \midrule
+    \textbf{软件代码与运行制品} & 前后端源码、数据库脚本、测试与容器编排 & \code{elmclient/}、\code{elm_bk/}、\code{elm_bk/db/}、\code{docker-compose.demo.yml}、\code{scripts/} & 447 文件\newline 40.8 KLOC \\
+    \textbf{项目定义文档} & SRS 2.0、UML 建模图、数据字典与接口契约 & \code{docs/SRS.pdf}、\code{figures/srs/}、本报告第 2 章与附录 A--C、E & 22 故事 · 17 图\newline 23 表 · 135 接口 \\
+    \textbf{过程管理文档} & 迭代任务、每日立会日志、会议纪要与缺陷台账 & GitHub（265 提交 / 34 PR）、飞书空间、WPS 台账、第 3 章与附录 F & 3 轮 Sprint\newline 9 次例会 · 12 缺陷 \\
+    \textbf{项目管理与验证文档} & WBS、PERT、甘特/燃尽/EVM、RMMM 与实证 & \code{docs/DEPLOYMENT.md}、\code{evidence/2026-11-16/}、第 4--5 章与附录 D/F & 238 h · 12 风险\newline 575 测试 · 25 截图 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{项目测试文档}\label{sec:deliv-test}
 
 \subsection{测试计划与测试策略}
 
-\subsubsection{分层测试体系}
-
-库存、金额和角色权限一类的判断，每次改动都要重查，适合写成能重复运行的用例。页面上的按钮、提示和不同角色之间的交接，则放到浏览器里看。我们把内部走查遇到的问题记在 WPS 缺陷台账，9 月 16 日的跨组验收另留了记录。
+库存、金额和角色权限一类的判断，每次改动都要重查，适合写成能重复运行的用例；页面上的按钮、提示和不同角色之间的交接，则放到浏览器里实际操作。测试体系据此分为四层：
 
 \begin{reportpoints}
-  \item 后端使用 JUnit 5、Mockito、MockMvc 和 H2 验证权限、交易、库存、历史快照、配送状态，以及 AI 和地图适配。套件有 53 个测试类。
-  \item 前端使用 Node Test Runner 运行 28 个测试文件，检查页面返回、结算校验、备注、主题等交互逻辑，以及与后端约定的字段。
-  \item 联调中出现的回归问题用 TDD 处理。先提交能够复现问题的失败测试，再修复并重构相关逻辑。表~\ref{tab:tdd-trace} 保留了相应的提交记录。
-  \item 仲禹潼牵头组织四端走查，在台账中登记复现步骤、截图和修复状态。跨组验收按对方 SRS 编号执行，项目归档 25 张截图，其中 24 张纳入本报告素材。
+  \item \textbf{后端自动化}\quad JUnit 5、Mockito、MockMvc 和 H2 验证权限、交易、库存、历史快照、配送状态以及 AI 和地图适配，共 53 个测试类。
+  \item \textbf{前端自动化}\quad Node Test Runner 运行 28 个测试文件，检查页面返回、结算校验、备注、主题等交互逻辑，以及与后端约定的字段。
+  \item \textbf{缺陷驱动回归}\quad 联调中出现的回归问题用 TDD 处理：先提交能复现问题的失败测试，再修复并重构，提交记录见附录表~\ref{tab:tdd-trace}。
+  \item \textbf{人工走查与交叉验收}\quad 仲禹潼牵头四端走查，在 WPS 台账登记复现步骤、截图和修复状态；跨组验收按对方 SRS 编号执行，归档 25 张截图。
 \end{reportpoints}
 
-游客反复跳回登录弹窗时，台账记下了“未登录、进入店铺、再返回”的顺序。后来复测的人起点一样，看到的结果也可以直接和原截图对比。我们把现象、模块、复现步骤、截图和修复状态放在一行，界面建议另记，先修会卡住操作的问题。
 
-复测 BUG-04 时，先用已经领过新人券的账号再次领取，再比对前后的券列表和资产流水。后端由 \mbox{\code{AssetServiceTest}} 检查三种情况。成功发券时按顺序写入，用户已经领过就拒绝写入，发券失败则不记成功流水。这组断言直接检查写入结果，能发现页面刷新后看不出来的重复记录。
-
-换到另一个角色时，我们记下它从哪里进入、看到订单处于哪一步、当时有哪些动作可做。顾客的进度和工作台对不上时，记录可以帮我们找出最后一个一致的状态，再去查下一次操作。
-
-\begin{figure}[H]
+\Needspace{10\baselineskip}
+\begin{wrapfigure}[9]{r}{0.49\linewidth}
+  \vspace{-6pt}
   \centering
-  \includegraphics[width=.96\linewidth,height=.58\textheight,keepaspectratio]{figures/report/process/bug-register.png}
-  \caption{内部人工功能筛查与缺陷登记台账（WPS 跟踪记录）}\label{fig:test-bug-register}
+  \shot[\linewidth]{report/process/bug-register.png}
+  \caption{内部功能筛查与缺陷登记台账}\label{fig:test-bug-register}
+  \vspace{-6pt}
+\end{wrapfigure}
+
+\paragraph{台账记法}台账把现象、模块、复现步骤、截图和修复状态放在同一行（图~\ref{fig:test-bug-register}），界面建议另记，\textbf{先修会卡住操作的问题}。例如游客反复跳回登录弹窗时，台账记下“未登录、进入店铺、再返回”的顺序，后来复测的人从同一起点出发，结果可以直接和原截图对比。切换到另一个角色时，同样记下它从哪里进入、看到订单处于哪一步、当时有哪些动作可做；顾客进度与工作台对不上时，据此找出最后一个一致的状态，再查下一次操作。
+
+\paragraph{断言写入结果}复测 BUG-04（新人券重复领取）时，先用已领过券的账号再次领取，比对前后的券列表和资产流水。后端由 \code{AssetServiceTest} 检查三种情况：成功发券时按顺序写入，已领过则拒绝写入，发券失败不记成功流水。这组断言直接检查写入结果，能发现页面刷新后看不出来的重复记录。
+
+\subsection{测试分层与用例设计}
+
+测试工作融合测试金字塔与课程中的 V 模型组织（图~\ref{fig:v-model}）：金字塔由底层 575 项秒级自动化回归逐层收束至顶层 25 张跨组交叉验收，每一层测试都与右侧开发设计阶段一一对应，确保从代码逻辑到 SRS 需求逐层闭环。
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=.88\linewidth]{generated/fig-test-pyramid.jpg}
+  \caption{四层质量保障测试金字塔与 V 模型验证映射}\label{fig:v-model}
 \end{figure}
+
+\paragraph{黑盒用例设计}对规则清晰、输入组合多的功能，我们用等价类划分和边界值分析设计用例。以积分抵扣为例，规则有三条：积分须为 100 的整数倍，不得超过账户可用积分，抵扣金额不得超过券后金额的 20\%。沿用第~\ref{chap:definition}~章的算例（券后金额 47.40 元，抵扣上限 9.48 元，顾客持有 1200 积分），设计出表~\ref{tab:points-cases} 中的 8 条用例，覆盖了全部有效类、无效类和上下边界。
+
+\begin{table}[!htb]
+  \centering
+  \caption{积分抵扣的等价类与边界值用例（券后金额 47.40 元，可用 1200 积分）}\label{tab:points-cases}
+  \ReportTableStyleCompact\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{5pt}
+  \begin{tabularx}{\linewidth}{@{}clXl@{}}
+    \toprule
+    \TH{编号} & \TH{输入积分 $p$} & \TH{所属等价类 / 边界} & \TH{预期结果} \\
+    \midrule
+    TC-01 & 0 & 有效类：不使用积分（下边界） & 实付 47.40 元 \\
+    TC-02 & 100 & 有效类：最小抵扣档 & 抵扣 1.00 元，实付 46.40 元 \\
+    TC-03 & 800 & 有效类：上限以内 & 抵扣 8.00 元，实付 39.40 元 \\
+    TC-04 & 900 & 边界：不超过 20\% 上限的最大档 & 抵扣 9.00 元，实付 38.40 元 \\
+    TC-05 & 1000 & 无效类：超过 20\% 上限（10.00 > 9.48） & 拒绝，提示超出可抵上限 \\
+    TC-06 & 150 & 无效类：非 100 的整数倍 & 拒绝，提示按 100 积分一档使用 \\
+    TC-07 & 1300 & 无效类：超过可用积分 1200 & 拒绝，提示积分不足 \\
+    TC-08 & $-100$ & 无效类：负数 & 参数校验失败（HTTP 400） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{白盒与回归}对订单状态推进这类分支多的逻辑，后端测试按状态机的每条合法跃迁和典型非法跃迁设计用例，保证每个判定的真、假分支至少各执行一次；前端则以纯函数为单位（结算上下文、主题、返回路径）直接测试。所有用例在每次合并前运行，构成持续集成意义上的回归保护。
 
 \subsection{测试报告}
 
-\subsubsection{自动化测试执行结果汇总}
+我们先后在源码快照 \code{17f80ab2} 和 \code{6ddb219} 上运行全量测试，报告以后一次快照为准。2026 年 11 月 16 日复跑时，前端使用 Node.js 22.16.0，后端使用 OpenJDK 17.0.21 和 Maven Wrapper，结果见表~\ref{tab:auto-test-summary}：\textbf{前端 235 项、后端 340 项全部通过}，失败、错误和跳过均为 0。
 
-我们在源码快照 \code{17f80ab2} 和 \code{6ddb219} 先后跑了全量测试，报告与后一次快照核对。2026 年 11 月 16 日复跑时，前端用 Node.js 22.16.0，后端用 OpenJDK 17.0.21 和 Maven Wrapper。表~\ref{tab:auto-test-summary} 汇总了结果。\textbf{前端 235 项、后端 340 项均通过}，\mbox{失败、错误和跳过均为 0}。
-
-\begin{table}[!htbp]
-\centering\small
-\caption{全量自动化测试执行结果汇总表（快照 \texttt{6ddb219} 实测）}\label{tab:auto-test-summary}
-\begin{tabular}{L{.24\linewidth}L{.26\linewidth}C{.12\linewidth}C{.10\linewidth}C{.10\linewidth}C{.10\linewidth}}
-\toprule
-\textbf{测试套件} & \textbf{运行环境与工具} & \textbf{通过数} & \textbf{失败} & \textbf{错误/跳过} & \textbf{通过率} \\
-\midrule
-后端全量测试（53 类） & OpenJDK 17.0.21 / Maven Surefire / H2 & 340 & 0 & 0 & 100\% \\
-前端全量测试（28 文件） & Node.js 22.16.0 / \code{node --test} & 235 & 0 & 0 & 100\% \\
-\midrule
-\textbf{合计} & \textbf{前后端自动化测试总计} & \textbf{575} & \textbf{0} & \textbf{0} & \textbf{100\%} \\
-\bottomrule
-\end{tabular}
+\begin{table}[!htb]
+  \centering
+  \caption{全量自动化测试执行结果（快照 \texttt{6ddb219}）}\label{tab:auto-test-summary}
+  \ReportTableStyle
+  \begin{tabularx}{\linewidth}{@{}lXcccc@{}}
+    \toprule
+    \TH{测试套件} & \TH{运行环境与工具} & \TH{通过} & \TH{失败} & \TH{错误/跳过} & \TH{通过率} \\
+    \midrule
+    后端全量（53 个测试类） & OpenJDK 17.0.21、Maven Surefire、H2 & 340 & 0 & 0 & 100\% \\
+    前端全量（28 个测试文件） & Node.js 22.16.0、\code{node --test} & 235 & 0 & 0 & 100\% \\
+    \midrule
+    \textbf{合计} & \textbf{前后端自动化测试} & \textbf{575} & \textbf{0} & \textbf{0} & \textbf{100\%} \\
+    \bottomrule
+  \end{tabularx}
 \end{table}
 
-图~\ref{fig:test-terminal-placeholder} 摘录前后端测试日志，图~\ref{fig:test-domain-dist} 展示报告按业务域整理的用例分布。检查具体问题时，可在附录表~\ref{tab:all-backend-tests}、\ref{tab:all-frontend-tests} 查找代表性套件。\code{report/evidence/2026-11-16/} 保存完整前端输出、后端日志摘要和 53 份 Surefire XML 的统计，可据此\mbox{核对快照、环境和通过数}。
-
-\begin{figure}[!htbp]
+\begin{figure}[!htb]
   \centering
-  \begin{minipage}[c]{.74\linewidth}
+  \begin{minipage}[b]{.61\linewidth}
     \centering
-    \resizebox{\linewidth}{!}{%
-  \definecolor{barFrontend}{HTML}{25465D}
-  \definecolor{barBackend}{HTML}{287B78}
-  \definecolor{barInk}{HTML}{243348}
-  \begin{tikzpicture}[
-    x=1.55pt,y=16pt,
-    every node/.style={font=\fontsize{8.2bp}{10bp}\selectfont,text=barInk,inner sep=0pt},
-    value/.style={font=\fontsize{8.2bp}{10bp}\selectfont\bfseries}
-  ]
-    \foreach \tick in {0,20,40,60,80,100,120} {
-      \draw[draw=barInk!16,line width=.38pt] (\tick,0) -- (\tick,7.8);
-      \node[below=3pt] at (\tick,0) {\tick};
-    }
-    \draw[draw=barInk!80,line width=.55pt] (0,7.8) -- (0,0) -- (120,0);
-    \draw[draw=barInk!25,line width=.42pt,densely dashed] (0,4.51) -- (120,4.51);
-    \node[anchor=north east] at (120,-.75) {用例数};
-    \foreach \row/\labeltext/\countvalue/\barcolor in {
-      7.2/{前端导航与安全契约}/102/barFrontend,
-      6.2/{前端下单、定位与主题}/84/barFrontend,
-      5.2/{前端 AI 与商家看板逻辑}/49/barFrontend,
-      3.85/{后端交易、定价与快照}/106/barBackend,
-      2.85/{后端认证、权限与边界}/82/barBackend,
-      1.85/{后端骑手、管理与审核}/78/barBackend,
-      .85/{后端 AI 熔断与高德地图}/74/barBackend%
-    } {
-      \node[left=5pt] at (0,\row) {\labeltext};
-      \fill[\barcolor] (0,{\row-.27}) rectangle (\countvalue,{\row+.27});
-      \node[value,right=3pt] at (\countvalue,\row) {\countvalue};
-    }
-  \end{tikzpicture}}
+    \includegraphics[width=\linewidth]{charts/test-coverage-chart.pdf}
+    \par\vspace{4pt}{\subcapfont (a) 575 项自动化用例占比与工程域分布\par}
   \end{minipage}\hfill
-  \begin{minipage}[c]{.23\linewidth}
-    \raggedright\small
-    \textbf{覆盖范围}\par\smallskip
-    前端 235 项覆盖导航、下单设置与交互逻辑。后端 340 项覆盖交易、权限、配送、AI 与地图适配。
+  \begin{minipage}[b]{.36\linewidth}
+    \centering
+    \shot[\linewidth]{screenshots/test-terminal-results.png}
+    \par\vspace{4pt}{\subcapfont (b) 前后端实机测试日志摘录\par}
   \end{minipage}
-  \caption{前后端 575 项自动化测试用例按工程域分布统计图}\label{fig:test-domain-dist}
+  \caption{自动化测试的覆盖分布与运行日志}\label{fig:test-domain-dist}\label{fig:test-terminal-placeholder}
 \end{figure}
 
-例如返回路径出问题时，我们在 \code{navigation.test.mjs} 里找具体入口和返回目标。查历史订单则看快照回归的菜名断言。汇总数字里的一项通过，回到这里就能知道它究竟查了什么。
+前端 235 项覆盖导航、下单设置与交互逻辑，后端 340 项覆盖交易、权限、配送、AI 与地图适配（图~\ref{fig:test-domain-dist}）。检查具体问题时，可以在附录表~\ref{tab:all-backend-tests} 和表~\ref{tab:all-frontend-tests} 中查找代表性套件；\code{report/evidence/2026-11-16/} 保存了完整的前端输出、后端日志摘要和 53 份 Surefire XML 的统计，可据此核对快照、环境和通过数。汇总数字里的每一项“通过”，都能回到这里查清它究竟检查了什么。
 
-\reportfig[0.86\linewidth]{figures/screenshots/test-terminal-results.png}{前后端自动化测试日志摘录}{fig:test-terminal-placeholder}
+\subsection{从失败用例到回归保护}
 
-\subsubsection{从失败用例到回归保护}
+\paragraph{菜名快照}先下一笔单，再用商家账号修改菜名，回到原订单时接口返回成功，页面上的菜名却跟着变了。我们在 \code{OrderNameSnapshotJourneyTest} 中增加断言，直接核对订单明细里的名称；迁移 \code{003} 添加商品名快照，读取旧订单时改用成交时留存的名称。改完以后，\textbf{菜单显示新名字，旧账单保留付款时的菜名}。
 
-我们先下一笔单，再用商家账号修改菜名。回到原订单时，接口返回成功，页面上的菜名却跟着变了。我们在 \mbox{\code{OrderNameSnapshotJourneyTest}} 增加断言，直接核对订单明细里的名称。数据库迁移 \mbox{\code{003}} 添加商品名快照，读取旧订单时改用成交时留存的名称。改完以后，菜单显示新名字，旧账单仍保留付款时的菜名。
+\paragraph{页面返回}游客从店铺或 AI 页面返回时，各视图直接调用 \code{router.back()}，没有合适的上一页时，某些入口会反复回到原页面。我们先把两条实际入口写成失败用例，再把返回规则收拢到一处；\code{navigation.test.mjs} 的 42 项用例既检查正常返回，也检查缺少上一页时的去向。
 
-另一个问题出现在游客从店铺或 AI 页面返回时。各视图直接调用 \code{router.back()}，没有合适的上一页时，某些入口就会反复回到原来的页面。我们先把两条实际入口写进失败用例，再把返回规则收在同一个地方。\code{navigation.test.mjs} 的 42 项用例既会查正常返回，也会查缺少上一页时的去向。表~\ref{tab:tdd-trace} 记下了失败用例、修复和重构的三个提交。
+\Needspace{12\baselineskip}
+\begin{lstlisting}[language=JavaScript,caption={返回路径回归用例（elmclient/tests/navigation.test.mjs，节选）},label={lst:nav-test}]
+test('AI main -> tool -> return -> return exits to the original page', async () => {
+  const j = journey();                                     // 模拟浏览历史
+  const tool = await namedHandler('views/AiChat.vue', 'openTool', j);
+  const back = await namedHandler('views/AiChat.vue', 'goBack', j);
+  tool({ key: 'recommend', path: '/ai-chat/recommend' });  // 从 AI 主页打开工具页
+  back(); back();                                          // 连续返回两次
+  assert.equal(j.current(), '/index');                     // 应回到进入 AI 前的页面
+});
+\end{lstlisting}
 
-这两个问题的复测做法不同。库存和结算取决于库里的价格与状态，后端用固定的输入核对写入结果。前端测试能遍历多个入口，契约测试则锁定请求字段。我们还会在浏览器上重走那条路径，对照按钮、提示和真实的提交结果。这样一来，修复过的场景就成了以后改代码时可以再跑的检查。
+两类问题的复测方式不同：库存和结算取决于库中的价格与状态，后端用固定输入核对写入结果；前端测试可以遍历多个入口，契约测试锁定请求字段。此外还会在浏览器上重走那条路径，对照按钮、提示和真实的提交结果。这样，\textbf{每个修复过的场景都变成了以后可以再跑的检查}。
 
-\subsubsection{本组系统四端端到端实机验证与缺陷闭环}
+\subsection{接口级并发与回滚实测}
 
-我们用独立的 MySQL 8.0.46 演示库走查。演示账号走真实认证接口，前端请求也发给项目后端。每个角色从自己的首页开始，既走正常操作，也查边界输入和跨角色访问。附录表~\ref{tab:e2e-own-cases} 列了八项验收，第 2 章图~\ref{fig:def-ui-auth} 至图~\ref{fig:def-ui-amap} 保留了对应的页面。
+单元和集成测试运行在 H2 上，为了确认条件更新和事务在真实数据库中同样生效，我们在 MySQL 演示环境中直接调用接口，复现了三种最容易出问题的情形（代码~\ref{lst:live-api}）：同一幂等键的并发提交、第二件商品库存为 0 时的整单回滚，以及两个领取请求同时争抢一个配送任务。
 
-我们先用游客身份打开首页和商品详情。遇到未营业的店铺，页面要在提交订单前告诉顾客等待营业。登录后再从购物车查商品、备注和结算入口，随后用订单页面的菜名、单价和时间线对照刚下的单。从商家、骑手和管理员入口回看时，分别检查店铺订单、可接任务和治理列表。这里要看的是一个订单状态到了各端以后，系统给相应角色留了什么动作。
+\Needspace{12\baselineskip}
+\begin{lstlisting}[language={},numbers=none,caption={三类关键场景的接口实测输出（MySQL 演示库）},label={lst:live-api}]
+# A 同一幂等键并发提交两次  Idempotency-Key: demo-c3c1f166
+  请求1: HTTP 200  code=OK  data(订单号)=1034
+  请求2: HTTP 200  code=OK  data(订单号)=1034
+  orders 表中该键的记录数 = 1    菜品 3 库存: 100 -> 99
+# B 第二件商品库存为 0 时提交自取单（菜品 4 + 菜品 5）
+  HTTP 409  code=WITHOUT_ERROR_CODE  message=部分待结算商品已变化，请返回购物车重新选择
+  菜品 4 库存: 100 -> 100 （预占已回滚）  购物车剩余条目: 0
+# C 订单 1034 出餐后，对配送任务 4 并发发起两次领取
+  领取1: HTTP 200  code=OK
+  领取2: HTTP 409  code=WITHOUT_ERROR_CODE
+  任务状态/版本: task_status=ACCEPTED / version=1 / rider=4   订单状态: 4
+\end{lstlisting}
 
-有些结果只有刷新后才看得出来。演示账号初始有 100.00 元余额、1200 积分和 2 张红包。我们在这个账号上切换到薄荷青，再刷新页面，检查主题能否从已保存的设置恢复。高德配置缺失时，选址弹窗会提示继续填写地址。图~\ref{fig:def-ui-placeholders} 与图~\ref{fig:def-ui-amap} 分别记录了这两个结果，便于下一轮改动后对照。
+三组结果分别验证了第~\ref{chap:definition}~章的三条设计：\textbf{两次并发提交返回同一订单号、库存只扣一份}，说明幂等键唯一索引与查回原单生效；\textbf{库存不足时返回 409 且第一件商品库存未变}，说明预占在同一事务中被回滚；\textbf{两次并发领取一成一败、任务版本号为 1}，说明条件更新只允许一个请求取得任务。
 
-内部 WPS 台账和集成回归共留下 12 类核心缺陷的修复记录。到店自取曾被起送费和地址检查卡住，查的时候要把前端提示与后端选择的履约模式放到一起。管理员快速检索时，较早的请求偶尔最后才回来，页面便会显示旧结果。修复后，测试会检查页面是否保留最新一次查询。附录表~\ref{tab:bug-closure} 按现象、根因和验证方式记录这些问题，也能查到相应提交。
+\subsection{本组系统的端到端验证}
 
-实机走查给了我们一项自动化结果之外的证据。比如没有配置地图时，接口告知功能不可用，到了顾客端还得能找到手填地址的入口并继续下单。所以我们把页面截图和测试日志一起留在记录里，下一次复测从同一个场景入手。
+我们在独立的 MySQL 8.0.46 演示库上走查，演示账号走真实认证接口，前端请求发往项目后端。每个角色从自己的首页开始，既走正常操作，也检查边界输入和跨角色访问；八项验收的明细见附录表~\ref{tab:e2e-own-cases}，对应页面见第~\ref{chap:definition}~章图~\ref{fig:def-ui-customer} 至图~\ref{fig:def-ui-admin}。
 
-\clearpage
-\subsubsection{sep-elm 交叉验收}\label{app:cross-checks}
+\paragraph{沿订单检查各端动作}先以游客身份打开首页和商品详情，未营业的店铺要在提交前提示等待营业；登录后从购物车核对商品、备注和结算入口，再用订单页的菜名、单价和时间线对照刚下的单；最后从商家、骑手和管理员入口回看店铺订单、可接任务和治理列表。这里关注的是：\textbf{订单状态到达各端以后，系统给相应角色留下了什么动作}。
 
-2026 年 9 月 16 日，我们根据 \code{sep-elm} 的 \code{docs/SRS.md} 在本地执行交叉验收。用户 A 和 B 分别检查顾客功能，商家用户 C 检查店铺工作台。三类独立演示账号分别为 \code{13800000001}、\code{13800000002} 和 \code{13800000003}。验收时保留对应的需求编号，便于对方根据记录切换到同一个角色和页面。
+\paragraph{需要刷新才能确认的结果}演示账号初始有 100.00 元余额、1200 积分和 2 张红包。在该账号上切换到薄荷青主题后刷新页面，检查主题能否从已保存的设置恢复；高德配置缺失时，选址弹窗提示继续填写地址（图~\ref{fig:def-ui-customer}g、图~\ref{fig:def-ui-rider}c）。没有配置地图时，接口告知功能不可用只是第一步，顾客端还必须能找到手填地址的入口并继续下单——这是自动化结果之外的证据，所以页面截图和测试日志一起留档。
 
-我们先用顾客账号看首页和店铺详情，再把错误密码和不符合长度要求的输入分开试。登录失败后留在原页面、密码修改时给出边界提示，各有自己的记录。个人资料还多做一次刷新，看看刚才保存的内容能不能读回来。图~\ref{fig:cross-auth-shop}、\ref{fig:cross-profile-pwd} 并列保留了浏览结果和登录边界。
+内部台账和集成回归共留下 \textbf{12 类核心缺陷}的修复记录（附录表~\ref{tab:bug-closure}）。例如到店自取曾被起送费和地址检查卡住，排查时要把前端提示与后端选择的履约模式放在一起看；管理员快速检索时，较早的请求偶尔最后才返回，页面显示了旧结果，修复后测试会检查页面是否保留最新一次查询。
 
-图~\ref{fig:cross-auth-shop} 中，首页与详情页显示的是同一家验收店铺，起送价均为 10 元，配送费均为 2 元。详情页补充了营业状态、商品单价和库存。我们沿用图中的牛肉饭检查加购和订单明细，前后便可以用店名、商品名、单价和数量核对同一笔操作。
+\subsection{sep-elm 交叉验收}\label{app:cross-checks}
 
-\uitwofig{figures/cross/2026-9-16-sep-elm-SRS验收截图-01-用户首页.png}{（a）被测系统用户首页与店铺列表}{figures/cross/2026-9-16-sep-elm-SRS验收截图-02-店铺商品.png}{（b）被测系统店铺详情与商品展示}{跨组交叉测试的用户首页与店铺商品截图（\texttt{sep-elm}）}{fig:cross-auth-shop}
+2026 年 9 月 16 日，我们依据 \code{sep-elm} 小组的 \code{docs/SRS.md} 在本地执行交叉验收。用户 A 和 B 检查顾客功能，商家用户 C 检查店铺工作台，三个演示账号分别为 \code{13800000001}、\code{13800000002} 和 \code{13800000003}。验收时保留对应的需求编号，对方可以据此切换到同一个角色和页面复现，编号对照见附录表~\ref{tab:cross-cases}。
 
-错误密码用例中，登录弹窗仍显示在原页面上，顶部给出“手机号或密码错误”。密码修改在个人信息页内单独操作，验收记录核对了错误原密码及不符合格式的新密码。对昵称的检查则要多一步，用户 A 修改并保存后重新加载页面，首页右上角继续显示修改后的昵称。
+\begin{figure}[!htb]
+  \centering
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-01-用户首页.png}{(a) 用户首页与店铺列表}\hfill
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-02-店铺商品.png}{(b) 店铺详情与商品}\hfill
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-错误密码登录.png}{(c) 错误密码统一拒绝}\\[6pt]
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-密码边界.png}{(d) 密码格式边界拦截}\hfill
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-03-购物车.png}{(e) 加购与合计}\hfill
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-跨店购物车.png}{(f) 跨店加购后按店分组}\\[6pt]
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-04-新订单详情.png}{(g) 新订单明细}\hfill
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-05-取消订单.png}{(h) 取消后状态同步}\hfill
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-用户B订单隔离.png}{(i) 用户 B 的订单隔离}
+  \caption{跨组交叉验收：顾客侧（\texttt{sep-elm}）}\label{fig:cross-customer}\label{fig:cross-auth-shop}\label{fig:cross-profile-pwd}\label{fig:cross-cart}\label{fig:cross-order}\label{fig:cross-isolation}
+\end{figure}
 
-\uitwofig{figures/cross/2026-9-16-sep-elm-SRS验收截图-错误密码登录.png}{（a）错误密码登录拒绝提示}{figures/cross/2026-9-16-sep-elm-SRS验收截图-密码边界.png}{（b）注册/修改密码格式边界拦截}{跨组交叉测试的认证与密码边界截图（\texttt{sep-elm}）}{fig:cross-profile-pwd}
+\paragraph{浏览与认证}首页与详情页显示同一家验收店铺，起送价均为 10 元、配送费均为 2 元，详情页补充营业状态、商品单价和库存（图~\ref{fig:cross-customer}a、b）。我们沿用其中的牛肉饭检查加购和订单明细，前后用店名、商品名、单价和数量核对同一笔操作。错误密码与不合格式的输入分开测试：登录失败时弹窗留在原页面并提示“手机号或密码错误”，密码修改在个人信息页内单独校验；昵称修改保存后重新加载，首页右上角仍显示新昵称。
 
-\clearpage
-\paragraph{购物车与订单}
-我们先在同一家店加购，改动数量以后核对明细和总价，再加一家店的商品，看看能否分组后只清空指定店铺。提交正常订单以后，我们打开明细看状态，再从待处理订单上执行取消。状态更新时，原取消按钮随之消失。图~\ref{fig:cross-cart} 与图~\ref{fig:cross-order} 分别记录了提交前后的结果。
+\paragraph{购物车与订单}先在餐厅 X 加购牛肉饭，单价和小计均为 18 元；再加购餐厅 Y 的奶茶，购物车出现两个独立分组，分别显示 18 元和 12 元的提交入口（图~\ref{fig:cross-customer}e、f）。单独清空 X 后，Y 的奶茶仍然保留，说明列表、金额和清空操作都按店铺划分。提交订单后，详情中的下单时间、数量和合计在取消前后保持一致，“待处理”变为“已取消”，取消按钮随状态消失（图~\ref{fig:cross-customer}g、h）。
 
-回到订单列表，我们用同一个订单号对照详情，两处要显示相同的状态。超库存另做一次操作，这样就能从记录中分清是哪一个条件触发了提示。
+\paragraph{会话隔离}用户 A 的订单和购物车已有数据后，登录用户 B 打开同一组入口：订单页提示“还没有订单”，购物车也为空（图~\ref{fig:cross-customer}i、图~\ref{fig:cross-merchant}a）。入口相同、返回内容随账号变化，说明空列表来自当前账号的查询。这一轮证据来自页面列表；若要验收到订单详情接口，可以保留这两个测试账号，再记录服务端对另一账号订单详情请求的响应。
 
-图~\ref{fig:cross-cart} 左侧只有餐厅 X 的牛肉饭，单价和小计均为 18 元。加购餐厅 Y 的奶茶后，右侧出现两个独立的分组，分别显示 18 元和 12 元的提交入口。验收时单独清空 X，Y 的奶茶继续保留。结合两次显示结果，可以核对列表、金额和清空操作是否都按同一店铺划分。
+\begin{figure}[!htb]
+  \centering
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-用户B购物车隔离.png}{(a) 用户 B 的购物车隔离}\hfill
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-06-商家工作台.png}{(b) 商家工作台}\hfill
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-07-商家订单.png}{(c) 商家订单处理视图}\\[6pt]
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-店铺资料更新.png}{(d) 店铺公告单字段更新}\hfill
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-消费者侧休息状态.png}{(e) 商家休息后顾客侧标签}\hfill
+  \subshot{.32\linewidth}{cross/2026-9-16-sep-elm-SRS验收截图-超库存边界.png}{(f) 超库存输入后数量回退}
+  \caption{跨组交叉验收：会话隔离与商家侧（\texttt{sep-elm}）}\label{fig:cross-merchant}\label{fig:cross-rest-stock}
+\end{figure}
 
-\uitwofig{figures/cross/2026-9-16-sep-elm-SRS验收截图-03-购物车.png}{（a）购物车加购与合计状态}{figures/cross/2026-9-16-sep-elm-SRS验收截图-跨店购物车.png}{（b）跨店加购后按店铺分组}{跨组交叉测试的购物车加购与按店分组截图（\texttt{sep-elm}）}{fig:cross-cart}
+\paragraph{商家营业状态与库存边界}商家侧从工作台进入订单视图，订单管理可按订单号查看金额和状态，顾客侧取消后，商家视图也显示“已取消”（图~\ref{fig:cross-merchant}b、c）。店铺资料用单字段更新核对：商家 C 只修改公告，其余字段保持原值，顾客端详情同时显示新公告和原来的起送价与配送费。营业状态按“商家改动、顾客回看”两步验收：设置临时休息后，用户 A 刷新首页，店铺卡片显示“休息中”，恢复营业后重新显示“营业中”。库存检查单独进行：数量从 1 改到 2 时小计随之变化，输入超过库存的 7 后回退到 1（图~\ref{fig:cross-merchant}f）；SRS 约定的 HTTP 400 需另从接口日志核对。
 
-订单详情的两幅画面中，下单时间、牛肉饭数量及 18 元合计都一致。“待处理”改为“已取消”后，页面保留原来的成交明细，底部的取消按钮随状态消失。这几个位置一起核对，可以确认取消前后的页面指向同一笔订单。
-
-\uitwofig{figures/cross/2026-9-16-sep-elm-SRS验收截图-04-新订单详情.png}{（a）新订单提交与明细详情}{figures/cross/2026-9-16-sep-elm-SRS验收截图-05-取消订单.png}{（b）订单取消后状态同步与按钮隐藏}{跨组交叉测试的订单创建与取消截图（\texttt{sep-elm}）}{fig:cross-order}
-
-\clearpage
-\paragraph{用户会话隔离}
-用户 A 的订单和购物车已有数据，我们再登录用户 B，打开同一组入口。图~\ref{fig:cross-isolation} 记录了切换账号后两个页面的状态。两边都看过，才能知道空列表来自当前账号的查询结果。
-
-\uitwofig{figures/cross/2026-9-16-sep-elm-SRS验收截图-用户B订单隔离.png}{（a）用户 B 登录后订单列表隔离验证}{figures/cross/2026-9-16-sep-elm-SRS验收截图-用户B购物车隔离.png}{（b）用户 B 购物车数据隔离验证}{跨组交叉测试的用户数据隔离截图（\texttt{sep-elm}）}{fig:cross-isolation}
-
-两幅截图右上角都是用户 B。订单页提示“还没有订单”，购物车也为空。与用户 A 的详情和购物车对照，页面入口一样，返回内容随登录账号变化。这一轮证据来自页面列表查询。后续若要验收到订单详情接口，可以保留这两个测试账号，再记录服务端对另一账号订单详情请求的响应。
-
-我们把这轮检查与对方 SRS 的需求编号对在一起，见表~\ref{tab:cross-cases}。对方拿到记录，可以按账号角色和页面状态回到当时操作的地方。
-
-\begin{table}[!htbp]
-\centering
-\caption{跨组交叉验收与需求编号对照}\label{tab:cross-cases}
-\reporttablesize
-\begin{tabular}{L{.196\linewidth}L{.183\linewidth}L{.316\linewidth}L{.248\linewidth}}
-\toprule
-\textbf{需求编号} & \textbf{模块与账号} & \textbf{验收操作} & \textbf{结果与证据} \\
-\midrule
-FR-USER-01/03/04 & 用户注册、登录与资料（用户 A） & 验证注册防重、错误密码统一拒绝提示、密码长度边界校验与个人资料持久化保存。 & 主流程通过，见\mbox{图~\ref{fig:cross-auth-shop}、图~\ref{fig:cross-profile-pwd}} \\
-FR-BIZ/FOOD & 店铺浏览、营业状态与商家端（用户 C） & 验证首页店铺展示与休息状态标签、商家工作台与\mbox{店铺资料更新。} & 通过，见图~\ref{fig:cross-merchant}、图~\ref{fig:cross-rest-stock} \\
-\mbox{FR-CART-01 至 04} & 购物车增删、分组与隔离 & 验证正常加购、按店分组、指定店铺清空、超库存数量回退及用户 B 的购物车数据隔离。 & 页面主流程通过，见图~\ref{fig:cross-cart}、\ref{fig:cross-isolation}、\ref{fig:cross-rest-stock} \\
-FR-ORDER-01/04/05 & 订单创建、\mbox{取消与查询} & 验证生成新订单、待处理订单自助取消及用户 B 的\mbox{订单数据隔离。} & 通过，见图~\ref{fig:cross-order}、图~\ref{fig:cross-isolation} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\clearpage
-\paragraph{商家营业状态与库存边界}
-商家侧从工作台进入订单视图，检查订单入口和店铺资料保存。图~\ref{fig:cross-merchant} 左侧保留了店铺、商品及库存的对应关系，右侧的订单管理可以按订单号查看金额和状态。顾客侧完成取消后，商家视图也能看到“已取消”，因此订单状态在两端都有可供对照的记录。
-
-店铺资料采用单字段更新来核对。商家 C 只修改公告，工作台提示更新成功，其余字段保留原值。顾客端详情图也保留了更新后的公告文本，旁边仍显示原来的起送价与配送费。把保存结果和顾客可读的字段一起看，可以查出修改是否超出了操作范围。
-
-\uitwofig{figures/cross/2026-9-16-sep-elm-SRS验收截图-06-商家工作台.png}{（a）被测系统商家工作台界面}{figures/cross/2026-9-16-sep-elm-SRS验收截图-07-商家订单.png}{（b）被测系统商家订单处理视图}{跨组交叉测试的商家工作台与订单截图（\texttt{sep-elm}）}{fig:cross-merchant}
-
-营业状态按商家改动、顾客回看两个步骤验收。商家 C 设置临时休息后，用户 A 刷新首页，原店铺卡片显示“休息中”。商家恢复营业后，页面重新显示“营业中”。店铺在两种状态下仍保留在列表中，顾客可以先看标签再决定是否进入详情。
-
-我们把库存检查分开做。购物车里，数量从 1 改到 2 时小计随之变化，输入超过库存的 7 后回到 1。图~\ref{fig:cross-rest-stock} 右图就是回退后的样子。SRS 约定的 HTTP 400 要从接口日志另行核对。
-
-\uitwofig{figures/cross/2026-9-16-sep-elm-SRS验收截图-消费者侧休息状态.png}{（a）商家设置休息后顾客首页的店铺标签}{figures/cross/2026-9-16-sep-elm-SRS验收截图-超库存边界.png}{（b）超库存输入后购物车数量回退}{跨组交叉测试的营业状态与超库存边界截图（\texttt{sep-elm}）}{fig:cross-rest-stock}
-
-\clearpage
-\section{项目部署文档}
+\section{项目部署文档}\label{sec:deliv-deploy}
 
 \subsection{部署架构与环境要求}
 
-项目交付时保留了两种启动方式，Docker Compose 用于一套环境一起启动，手动启动用于无法使用 Docker 的主机。Compose 将 Vue 3 前端、Spring Boot 后端和 MySQL 8 放在同一网络。用户打开前端地址，静态资源由 Nginx 提供，\code{/api} 则转到后端。后端用容器内的地址访问数据库，上传的媒体放在挂载的 \code{runtime-uploads/} 里。图~\ref{fig:deploy-arch} 把这些连接画在一起，也标出了 \code{cloudflared} 演示隧道和 Cloudflare Pages 等可选访问方式。
+项目保留两种启动方式：\textbf{Docker Compose} 用于一次启动整套环境，\textbf{手动启动}用于无法使用 Docker 的主机。Compose 把 Vue 3 前端、Spring Boot 后端和 MySQL 8 放在同一网络中：静态资源由 Nginx 提供，\code{/api} 转发到后端，后端用容器内地址访问数据库，上传的媒体存放在挂载目录 \code{runtime-uploads/}。图~\ref{fig:deploy-arch} 画出了这些连接，并标出 \code{cloudflared} 演示隧道和 Cloudflare Pages 等可选访问方式。
 
-页面和 API 共用访问地址，四种角色用同一个入口登录。数据库端口主要留给本机调试。如果浏览器里接口报错，我们沿图先查 Nginx 有没有正确转发，再看后端返回和认证状态。
-
-排查时我们先打开一个前端业务路由，确认页面资源和路由回退可用，再用登录或商品列表试 \code{/api}。如果能读到业务数据，图片却打不开，下一步就查 \code{/uploads/} 转发和后端挂载目录。图里的每条连接都有一个实际请求可对照，也让接手的人知道应该从哪里开始查。
-
-\begin{figure}[!htbp]
+\begin{figure}[!htb]
   \centering
-  \resizebox{.95\linewidth}{!}{\input{figures/uml/system-deployment}}
-  \caption{系统容器化部署架构、反向代理与本地/云端交付拓扑图}\label{fig:deploy-arch}
+  \includegraphics[width=.94\linewidth]{generated/fig-deploy-topo.jpg}
+  \caption{容器化部署架构、反向代理与本地 / 云端交付拓扑}\label{fig:deploy-arch}
 \end{figure}
 
-\clearpage
+页面和 API 共用一个访问地址，四种角色从同一入口登录，数据库端口主要留给本机调试。排查时沿图逐段检查：先打开一个前端业务路由，确认页面资源和路由回退可用；再用登录或商品列表测试 \code{/api}；若能读到业务数据而图片打不开，就检查 \code{/uploads/} 转发和后端挂载目录。\textbf{图中每条连接都有一个实际请求可以对照}，接手者因此知道从哪里查起。
+
 \subsection{部署步骤与运行配置}
 
-\subsubsection{Docker Compose 一键部署流程}
-
-\begin{lstlisting}[language=bash,caption={Docker Compose 一键演示环境初始化与启动命令}]
+\begin{lstlisting}[float=!htb,language=bash,caption={Docker Compose 演示环境的初始化与启动},label={lst:compose}]
 # 1. 克隆仓库并进入根目录
 git clone --branch main https://github.com/Fwlyii/lightweight-takeout-platform.git
 cd lightweight-takeout-platform
-
 # 2. 生成本地 .env，取 64 字节随机值作为 JWT_SECRET（需 zsh 与 OpenSSL）
 zsh scripts/ensure-demo-env.sh
-
-# 3. 构建镜像并启动 mysql、migrate、backend、frontend 服务
+# 3. 构建镜像并启动 mysql、migrate、backend、frontend 四个服务
 docker compose -f docker-compose.demo.yml up -d --build
 docker compose -f docker-compose.demo.yml ps -a
 \end{lstlisting}
 
-第一次启动时，\mbox{\code{mysql}} 创建 \mbox{\code{elm_v2}}，导入 \mbox{\code{elm_v2.sql}} 和 3 份演示种子脚本。数据库健康检查通过后，\mbox{\code{migrate}} 才执行两份脚本 \mbox{\code{003_order_name_snapshot.sql}} 和 \mbox{\code{005_cart_order_remarks.sql}}。迁移成功会显示 \mbox{\code{Exited (0)}}，前端和后端继续运行。查看 \mbox{\code{ps -a}} 时，我们按这个顺序确认启动进度。
+\paragraph{启动顺序}首次启动时，\code{mysql} 创建 \code{elm_v2} 库，导入 \code{elm_v2.sql} 和 3 份演示种子脚本；数据库健康检查通过后，\code{migrate} 才执行 \code{003_order_name_snapshot.sql} 和 \code{005_cart_order_remarks.sql}，成功后显示 \code{Exited (0)}，前后端继续运行（代码~\ref{lst:compose}）。容器就绪后，用演示账号登录并打开菜单或订单详情，确认页面真正读到了这套库里的数据；若使用已有数据库启动，还要回看旧订单的菜名以及购物车和订单的备注，若只有这些字段异常，先查迁移记录，再查对应的查询代码。
 
-容器就绪后，我们再用演示账号登录，打开菜单或订单详情，确认页面真正读到了这套库里的数据。用已有数据库启动时，还会回看旧订单的菜名与购物车、订单的备注。前者取自快照列，后两处要有备注列。如果只是这些字段异常，就先查迁移记录，然后再查对应的查询代码。
+\paragraph{入口与配置}店铺、骑手和管理员入口共用同一前端，测试权限和数据隔离时为各角色单独开会话，避免上一次登录的令牌混入本次验收。默认映射端口只绑定本机：前端的 \code{/api} 由 Nginx 转发到 \code{backend:8080}，后端映射端口可访问 Swagger。若在 Compose 环境启用高德选址，需要把三项 \code{AMAP_*} 配置传给后端容器。默认端口、演示账号与环境变量见附录表~\ref{tab:deploy-endpoints} 和表~\ref{tab:deploy-env}。
 
-\subsubsection{端口映射、访问入口与演示账号}
+\paragraph{停机与恢复}MySQL 只在第一次以空目录启动时执行建表和种子脚本，已有目录会继续使用之前的数据。临时停用可以用 \code{stop}，再用 \code{start} 启动原容器；重新创建容器前，应先备份数据库和 \code{runtime-uploads/}，恢复后回看以前的订单和图片，验证两处都已接回。
 
-店铺、骑手和管理员入口共用同一前端。我们测权限和数据隔离时为各角色单独开会话，免得前一次登录的令牌混进这次验收。默认访问入口与演示账号见附录表~\ref{tab:deploy-endpoints}，外部服务配置见表~\ref{tab:deploy-env}。
+\subsection{手动部署与运行复核}
 
-默认映射端口只绑定本机。前端的 \code{/api} 由 Nginx 转发到 \code{backend:8080}。后端映射端口可访问 Swagger，数据库端口用于本机调试。并行运行多个实例时，先核对前端地址、后端端口和所连数据库，再记录页面和订单号。若在 Compose 环境启用高德选址，须把附录表~\ref{tab:deploy-env} 所列的三项 \code{AMAP_*} 配置传给后端容器。
+2026 年 11 月 16 日实机截图时，我们在无法启动 Docker 的主机上手动搭建了隔离环境：先启动用户态 MySQL 8.0，导入基表、迁移脚本和演示种子；后端由 OpenJDK 17 运行 \code{elm_bk-0.0.1-SNAPSHOT.jar}，用 \code{SPRING_DATASOURCE_URL} 指定数据库，配置 \code{JWT_SECRET} 并打开 \code{APP_DEMO_ENABLED}；前端设好 \code{VUE_APP_API_BASE_URL} 后以 \code{npm run serve} 启动。截图访问的是本机 18381 端口的前端和 18380 端口的后端，浏览器走查连接 MySQL 8.0.46，后端自动化测试仍使用 H2。后端端口调整后，要同步更新 \code{VUE_APP_API_BASE_URL} 并重启前端。
 
-我们在启动说明里把停机恢复也写了进去。MySQL 第一次用空目录启动时才会执行建表和种子脚本，已有目录会继续使用之前的数据。临时停用时可用 \code{stop}，再用 \code{start} 启动原容器。重新创建容器前则保留数据库和 \code{runtime-uploads/} 的备份，恢复时回看以前的订单和图片，验证两个位置都接回来了。
-
-\clearpage
-\subsubsection{手动部署与运行复核}
-
-2026 年 11 月 16 日做实机截图时，我们在无法启动 Docker 的主机上手动搭了隔离环境。先启动用户态 MySQL 8.0，再导入基表、迁移脚本和演示种子。后端由 OpenJDK 17 运行 \code{elm_bk-0.0.1-SNAPSHOT.jar}，用 \code{SPRING_DATASOURCE_URL} 指定数据库，配置 \code{JWT_SECRET} 并打开 \code{APP_DEMO_ENABLED}。前端设好 \code{VUE_APP_API_BASE_URL} 后，再用 \code{npm run serve} 启动。
-
-这次截图访问的是本机 18381 端口的前端和 18380 端口的后端，浏览器走查连接独立的 MySQL 8.0.46，后端自动化测试仍用 H2。回看截图时，我们从前端入口操作，核对真实服务的返回。复跑自动化则直接执行测试命令，看日志里的失败、错误和跳过。认证、反代和初始化中可能碰到的问题列在表~\ref{tab:deploy-troubleshoot}。
-
-前端开发服务启动时读取 \mbox{\code{VUE_APP_API_BASE_URL}}。后端端口调整后，同步更新这个变量并重启前端。我们先从浏览器请求确认实际地址，再用本轮演示账号登录，核对店铺和订单是否来自预期的演示库。
-
-部署异常按出现的环节排查，以保留演示数据并缩小检查范围。
-
+部署异常按出现的环节排查，既能保留演示数据，也能缩小检查范围（完整对照见附录表~\ref{tab:deploy-troubleshoot}）：
 \begin{reportpoints}
-  \item \textbf{启动阶段}读不到签名密钥时，核对配置脚本及环境变量向后端的传递过程。
-  \item \textbf{访问阶段}出现请求错误时，先核对代理路径和访问地址，再检查浏览器是否留有旧令牌。
-  \item \textbf{数据阶段}若浏览和登录正常、个别订单字段为空，则核对旧库迁移与查询依赖。
+  \item \textbf{启动阶段}\quad 后端读不到签名密钥时，核对配置脚本以及环境变量向后端的传递。
+  \item \textbf{访问阶段}\quad 出现请求错误时，先核对代理路径和访问地址，再检查浏览器是否留有旧令牌。
+  \item \textbf{数据阶段}\quad 浏览和登录正常、个别订单字段为空时，核对旧库迁移与查询依赖。
 \end{reportpoints}
-
-\begin{table}[!htbp]
-\centering
-
-\caption{部署运行中的故障诊断}\label{tab:deploy-troubleshoot}
-\reporttablesize
-\begin{tabular}{L{.235\linewidth}L{.307\linewidth}L{.423\linewidth}}
-\toprule
-\textbf{异常现象} & \textbf{常见根因分析} & \textbf{标准排查与处置步骤} \\
-\midrule
-后端启动报错 \mbox{\code{JWT_SECRET} 缺失} & 未执行 \code{ensure-demo-env.sh} 或环境变量未透传至容器 & 重新运行环境脚本生成 \code{.env}，检查 \code{docker compose config} 注入结果。 \\
-前端接口报 401 或 CORS 拦截 & \code{VUE_APP_API_BASE_URL} 跨端口未走同源反代或\mbox{密钥变化} & 确认 Nginx \code{/api} 代理指向或统一前端环境变量，清理浏览器旧 \code{localStorage}。 \\
-订单页面显示\mbox{菜名或备注为空} & 旧库缺少快照或备注字段 & 核对字段后执行对应迁移。菜名快照用 \code{003}，备注用 \code{005}。 \\
-选址或识菜不可用 & 缺少地图配置或识菜凭证 & 手填地址或使用智能筛选。启用服务时，按附录表~\ref{tab:deploy-env} 配置后端并重启。 \\
-\bottomrule
-\end{tabular}
-\end{table}

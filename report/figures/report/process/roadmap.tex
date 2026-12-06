@@ -1,0 +1,17 @@
+\begin{tikzpicture}[
+  x=1pt,y=1pt,
+  chev/.style={signal,signal to=east,signal from=west,draw=tjublue,line width=.6pt,minimum height=34pt,minimum width=104pt,
+    inner sep=2pt,align=center,font=\fontsize{9.3bp}{11.4bp}\selectfont},
+  first/.style={signal,signal to=east,draw=tjublue,line width=.6pt,minimum height=34pt,minimum width=104pt,
+    inner sep=2pt,align=center,font=\fontsize{9.3bp}{11.4bp}\selectfont},
+  note/.style={text width=100pt,align=left,font=\fontsize{8.4bp}{10.6bp}\selectfont,text=black!72,inner sep=0pt},
+]
+  \node[first,fill=tjublue,text=white] (a) at (0,0) {\textbf{1\enspace 统一状态命名}};
+  \node[chev,fill=tjublue!70,text=white] (b) at (111,0) {\textbf{2\enspace 外部服务补测}};
+  \node[chev,fill=tjublue!40] (c) at (222,0) {\textbf{3\enspace 并发负载测试}};
+  \node[chev,fill=tjutint] (d) at (333,0) {\textbf{4\enspace 真实支付对账}};
+  \node[note,anchor=north] at ([yshift=-6pt]a.south) {需求、接口与页面使用同一套订单状态名称，复跑既有用例};
+  \node[note,anchor=north] at ([yshift=-6pt]b.south) {接入有效密钥后补测高德与多模态成功路径，继续回归离线降级};
+  \node[note,anchor=north] at ([yshift=-6pt]c.south) {并发下单前补测负载、库存争用与 Token 预算};
+  \node[note,anchor=north] at ([yshift=-6pt]d.south) {真实支付上线前补测支付回调、退款与对账流水};
+\end{tikzpicture}

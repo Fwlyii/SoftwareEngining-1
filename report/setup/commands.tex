@@ -1,79 +1,205 @@
 \usepackage{listings,tikz,needspace}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc,shapes.multipart,decorations.pathreplacing,shapes.symbols}
+\lstdefinelanguage{JavaScript}{
+  keywords={const,let,var,function,return,if,else,for,of,in,while,async,await,try,catch,new,true,false,null,undefined,export,import,from,default,throw},
+  sensitive=true, comment=[l]{//}, morecomment=[s]{/*}{*/}, morestring=[b]', morestring=[b]", morestring=[b]`}
+\lstset{
+  basicstyle=\linespread{1}\ttfamily\fontsize{8.6bp}{10.9bp}\selectfont,
+  numbers=left, numberstyle=\tiny\color[RGB]{150,150,150}, numbersep=6pt,
+  breaklines=true, breakatwhitespace=false,
+  frame=single, framerule=0.4pt, rulecolor=\color[RGB]{205,205,205},
+  backgroundcolor=\color[RGB]{248,248,248},
+  framesep=3pt, xleftmargin=1.4em, framexleftmargin=.7em, xrightmargin=4pt, framexrightmargin=0pt,
+  aboveskip=6pt, belowskip=6pt,
+  keywordstyle=\bfseries\color{black}, commentstyle=\color{black!62}, stringstyle=\color{black},
+  columns=fullflexible, keepspaces=true, showstringspaces=false, extendedchars=false,
+  captionpos=t, abovecaptionskip=4pt, belowcaptionskip=3pt, tabsize=2
+}
+\renewcommand{\lstlistingname}{代码}
+% ---------------------------------------------------------------- 报告配色
+% 以天大蓝 (#00558C) 为核心主色，辅以克制的青绿、暖琥珀与中性灰，与《知微》式出版级配色纪律一致
 \definecolor{tjublue}{HTML}{00558C}
-\definecolor{lightblue}{HTML}{F1F5F8}
-\definecolor{accentorange}{HTML}{D97706}
-\definecolor{accentgreen}{HTML}{15803D}
-\definecolor{accentred}{HTML}{B91C1C}
-\definecolor{mutedgray}{HTML}{64748B}
+\definecolor{tjutint}{HTML}{F1F6FA}
+\definecolor{tjuborder}{HTML}{C7D8E5}
+\definecolor{lightblue}{HTML}{F2F6FA}
+\definecolor{cardtint}{HTML}{F7F8FA}
+\definecolor{cardborder}{HTML}{DDE3E9}
+\definecolor{accentorange}{HTML}{C47B2B}
+\definecolor{accentgreen}{HTML}{1E7A56}
+\definecolor{accentred}{HTML}{B84242}
+\definecolor{mutedgray}{HTML}{5E6E7E}
+\definecolor{researchBlue}{HTML}{1E4E73}
+\definecolor{researchTeal}{HTML}{1F7A7A}
+\definecolor{researchBronze}{HTML}{B87B32}
+\definecolor{researchInk}{HTML}{1E293B}
+% 扩展语义色（供自定义矢量图表统一调用）
+\definecolor{seInk}{HTML}{1E293B}
+\definecolor{seMuted}{HTML}{5A6A7A}
+\definecolor{seBlue}{HTML}{00558C}
+\definecolor{seBlueMid}{HTML}{2B74A6}
+\definecolor{seBlueSoft}{HTML}{EBF3F9}
+\definecolor{seTeal}{HTML}{1F7A7A}
+\definecolor{seTealSoft}{HTML}{EAF5F5}
+\definecolor{seAmber}{HTML}{C47B2B}
+\definecolor{seAmberSoft}{HTML}{FDF5EA}
+\definecolor{seRose}{HTML}{B84242}
+\definecolor{seRoseSoft}{HTML}{FBEFEF}
+\definecolor{sePurple}{HTML}{5A4B8A}
+\definecolor{sePurpleSoft}{HTML}{F3F1FA}
+\definecolor{seSlate}{HTML}{3B5368}
+\definecolor{seBorder}{HTML}{CBD8E3}
+\definecolor{seGrid}{HTML}{E3EAF0}
 
-\DeclareRobustCommand{\code}[1]{{\small\def\UrlBreaks{\do a\do b\do c\do d\do e\do f\do g\do h\do i\do j\do k\do l\do m\do n\do o\do p\do q\do r\do s\do t\do u\do v\do w\do x\do y\do z\do A\do B\do C\do D\do E\do F\do G\do H\do I\do J\do K\do L\do M\do N\do O\do P\do Q\do R\do S\do T\do U\do V\do W\do X\do Y\do Z\do 0\do 1\do 2\do 3\do 4\do 5\do 6\do 7\do 8\do 9\do\/\do\.\do\-\do\_\do\:\do\{\do\}}\nolinkurl{#1}}}
-\newcommand{\note}[1]{\begin{quote}\wuhao #1\end{quote}}
-\newcommand{\ReportTriangle}{\raisebox{0.08ex}{\scalebox{1.48}{\ensuremath{\triangleright}}}}
+% ---------------------------------------------------------------- 行内代码与列表
+% 行内代码：只在路径分隔符、点号、下划线和驼峰边界处断行，避免把 BigDecimal 拆成 Bi-gDecimal
+\ExplSyntaxOn
+\str_new:N \l__tju_code_str
+\tl_new:N \l__tju_code_tl
+\bool_new:N \l__tju_prevlow_bool
+\cs_new_protected:Npn \tju_code:n #1
+  {
+    \str_set:Nn \l__tju_code_str {#1}
+    \str_replace_all:Nnn \l__tju_code_str { \_ } { _ }
+    \tl_clear:N \l__tju_code_tl
+    \bool_set_false:N \l__tju_prevlow_bool
+    \str_map_inline:Nn \l__tju_code_str
+      {
+        \str_if_in:nnTF { ABCDEFGHIJKLMNOPQRSTUVWXYZ } {##1}
+          {
+            \bool_if:NT \l__tju_prevlow_bool
+              { \tl_put_right:Nn \l__tju_code_tl { \penalty 200 \relax } }
+            \bool_set_false:N \l__tju_prevlow_bool
+          }
+          {
+            \str_if_in:nnTF { abcdefghijklmnopqrstuvwxyz0123456789 } {##1}
+              { \bool_set_true:N \l__tju_prevlow_bool }
+              { \bool_set_false:N \l__tju_prevlow_bool }
+          }
+        \tl_put_right:Nn \l__tju_code_tl {##1}
+        \str_if_in:nnT { /._:,-<= } {##1}
+          { \tl_put_right:Nn \l__tju_code_tl { \penalty 60 \relax } }
+      }
+    \tl_use:N \l__tju_code_tl
+  }
+\DeclareRobustCommand{\code}[1]{{\small\ttfamily\tju_code:n {#1}}}
+\ExplSyntaxOff
+\newcommand{\ReportTriangle}{\raisebox{0.08ex}{\scalebox{1.25}{\ensuremath{\triangleright}}}}
 \newlist{reportpoints}{itemize}{1}
-\setlist[reportpoints]{%
-  label=\ReportTriangle,
-  leftmargin=3em,labelsep=.55em,topsep=0pt,itemsep=0pt,parsep=0pt,partopsep=0pt,
-  before=\ReportTriangleListFont
-}
-\newcommand{\fullfig}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{figures/srs/#1}\caption{#2}\label{#3}\end{figure}}
+\setlist[reportpoints]{label=\ReportTriangle,leftmargin=2.6em,labelsep=.55em,topsep=.2em,itemsep=.15em,parsep=0pt,partopsep=0pt,
+  before=\setlength{\parfillskip}{0pt plus 0.80\linewidth}}
 
-% 通用插图命令
-\newcommand{\reportfig}[4][0.88\linewidth]{%
-  \begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=#1,height=0.58\textheight,keepaspectratio]{#2}%
-    \caption{#3}
-    \label{#4}
-  \end{figure}%
+% ---------------------------------------------------------------- 表格（CVPR 风格三线表，与《知微》一致）
+\newcommand{\ReportTableStyle}{%
+  \renewcommand{\baselinestretch}{1}\fontsize{10.5bp}{13.6bp}\selectfont
+  \renewcommand{\arraystretch}{1.36}%
+  \setlength{\tabcolsep}{5.5pt}}
+\newcommand{\ReportTableStyleCompact}{%
+  \renewcommand{\baselinestretch}{1}\fontsize{10.2bp}{12.6bp}\selectfont
+  \renewcommand{\arraystretch}{1.12}%
+  \setlength{\tabcolsep}{4.5pt}}
+\let\reporttablesize\ReportTableStyle
+\providecommand{\TH}{}\renewcommand{\TH}[1]{{\sffamily\bfseries #1}}
+
+% ---------------------------------------------------------------- 截图与子图
+\newcommand{\subcapfont}{\fontsize{9.5bp}{12bp}\selectfont}
+\newcommand{\shot}[2][\linewidth]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.45pt}\fcolorbox{black!25}{white}{\includegraphics[width=\dimexpr#1-0.9pt\relax]{#2}}}}
+% 并排子图：\subshot{宽度}{文件}{子图说明}（底边对齐，字色纯黑）
+\newcommand{\subshot}[3]{\begin{minipage}[b]{#1}\centering\shot[\linewidth]{#2}\par\vspace{3pt}{\subcapfont #3\par}\end{minipage}}
+% 无边框子图（示意图、用例图）
+\newcommand{\subdiag}[3]{\begin{minipage}[b]{#1}\centering\includegraphics[width=\linewidth]{#2}\par\vspace{3pt}{\subcapfont #3\par}\end{minipage}}
+
+% ---------------------------------------------------------------- 要点框与案例卡（与《知微》FormalBox / CaseCard 尺寸严格对齐）
+% 要点框：天大蓝作唯一克制强调色
+\newcommand{\KeyBox}[2]{%
+  \par\smallskip\noindent
+  \begin{tikzpicture}
+    \node[inner xsep=10pt, inner ysep=7pt, text width=\dimexpr\linewidth-22pt\relax,
+          fill=tjutint, draw=tjuborder, line width=0.5pt, rounded corners=2pt, align=justify] (kbox) {%
+      {\setlength{\parfillskip}{0pt plus 0.78\linewidth}\setlength{\parindent}{0pt}%
+       \fontsize{10.8bp}{15.2bp}\selectfont{\color{tjublue}\bfseries #1}\par\vspace{2.5pt}#2}%
+    };
+    \draw[tjublue, line width=2.4pt] (kbox.north west) -- (kbox.south west);
+  \end{tikzpicture}\par\smallskip
+}
+% 案例卡：纯中性灰底衬 + 灰黑左边条
+\newcommand{\CaseCard}[2]{%
+  \par\smallskip\noindent
+  \begin{tikzpicture}
+    \node[inner xsep=9pt, inner ysep=6.5pt, text width=\dimexpr\linewidth-20pt\relax,
+          fill=cardtint, draw=cardborder, line width=0.45pt, rounded corners=1.5pt, align=justify] (cbox) {%
+      {\setlength{\parfillskip}{0pt plus 0.75\linewidth}\setlength{\parindent}{0pt}%
+       \fontsize{10.5bp}{13.8bp}\selectfont\textbf{#1}\par\vspace{2.5pt}#2}%
+    };
+    \draw[black!55, line width=2pt] (cbox.north west) -- (cbox.south west);
+  \end{tikzpicture}\par\smallskip
 }
 
-% 高清大图（SRS/架构/流程单页展示）
-\newcommand{\srsfig}[4][0.96\linewidth]{%
-  \begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=#1,height=0.60\textheight,keepaspectratio]{#2}%
-    \caption{#3}%
-    \label{#4}%
-  \end{figure}%
-}
+% ---------------------------------------------------------------- 指标条
+% \begin{StatRow}{列数} \Stat{数字}{单位}{说明} ... \end{StatRow}
+\newlength{\StatW}
+\newlength{\StatGap}\setlength{\StatGap}{6pt}
+\newif\ifStatFirst
+\newenvironment{StatRow}[1]{%
+  \par\smallskip\noindent\setlength{\StatW}{\dimexpr(\linewidth-#1\StatGap+\StatGap)/#1-1.2pt\relax}%
+  \StatFirsttrue\begingroup\setlength{\tabcolsep}{0pt}\ignorespaces}{\endgroup\par\smallskip}
+\newcommand{\Stat}[3]{%
+  \ifStatFirst\global\StatFirstfalse\else\hspace{\StatGap}\fi
+  \begin{tikzpicture}[baseline=(s.north)]
+    \node[fill=tjutint, draw=tjuborder, line width=.45pt, rounded corners=2pt,
+          minimum width=\StatW, text width=\dimexpr\StatW-10pt\relax, minimum height=15mm, align=center, inner sep=4pt,
+          outer sep=0pt] (s) {%
+      {\color{tjublue}\fontsize{19bp}{21bp}\selectfont\bfseries #1}{\fontsize{10bp}{12bp}\selectfont\,#2}\\[1pt]
+      {\fontsize{9bp}{11.2bp}\selectfont\color{black!72}#3}};
+  \end{tikzpicture}\ignorespaces}
 
-% 单幅高清运行界面截图
-\newcommand{\uifig}[4][0.56\linewidth]{%
-  \begin{figure}[!htbp]
-    \centering
-    \fbox{\includegraphics[width=#1,height=0.58\textheight,keepaspectratio]{#2}}%
-    \caption{#3}%
-    \label{#4}%
-  \end{figure}%
-}
-
-% 双栏高清界面对比截图
+% 旧版插图命令（附录中仍有使用）
 \newcommand{\uitwofig}[6]{%
   \begin{figure}[!htbp]
     \centering
-    \begin{minipage}[t]{.48\linewidth}
-      \centering
-      \fbox{\includegraphics[width=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax,height=0.56\textheight,keepaspectratio]{#1}}\\[-2pt]
-      \small #2
-    \end{minipage}\hfill
-    \begin{minipage}[t]{.48\linewidth}
-      \centering
-      \fbox{\includegraphics[width=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax,height=0.56\textheight,keepaspectratio]{#3}}\\[-2pt]
-      \small #4
-    \end{minipage}
-    \caption{#5}
-    \label{#6}
-  \end{figure}%
-}
+    \subshot{.485\linewidth}{#1}{#2}\hfill\subshot{.485\linewidth}{#3}{#4}
+    \caption{#5}\label{#6}
+  \end{figure}}
 
-\lstset{
-  basicstyle=\linespread{1}\ttfamily\fontsize{9bp}{11.3bp}\selectfont,
-  breaklines=true,
-  frame=single,
-  rulecolor=\color{black!20},
-  backgroundcolor=\color{lightblue},
-  columns=fullflexible,
-  keepspaces=true,
-  showstringspaces=false
+% 在位图上覆盖修订后的文字标注（坐标为图片的相对位置）
+\newcommand{\diagramlabels}[3]{%
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0,outer sep=0] (art) at (0,0) {\includegraphics[#1]{#2}};
+    \begin{scope}[x={(art.south east)},y={(art.north west)}]
+      #3
+    \end{scope}
+  \end{tikzpicture}%
 }
+% TQCS 目标卡片
+\newcommand{\GoalCard}[4]{%
+  \begin{tikzpicture}
+    \node[draw=tjuborder,fill=white,line width=.5pt,rounded corners=2pt,text width=\dimexpr\linewidth-14pt\relax,
+          minimum height=29mm,inner xsep=7pt,inner ysep=6pt,align=left,anchor=north west] (g) at (0,0) {%
+      {\setlength{\parfillskip}{0pt plus 0.7\linewidth}%
+      {\fontsize{11bp}{14bp}\selectfont\bfseries\color{tjublue}#1\quad\color{black}#2}\par\vspace{3pt}
+      {\fontsize{9.8bp}{13.6bp}\selectfont #3}\par\vspace{3pt}
+      {\fontsize{9.8bp}{13.6bp}\selectfont\color{black!70}#4}}};
+    \fill[tjublue] (g.north west) rectangle ([yshift=-2.2pt]g.north east);
+  \end{tikzpicture}}
+
+% 章首题记：斜体楷书加引号 + 右对齐出处（与《知微》完全对齐）
+\newcommand{\ChapterEpigraph}[2]{%
+  \vspace{-4pt}%
+  \begin{list}{}{\setlength{\leftmargin}{2.2em}\setlength{\rightmargin}{2.0em}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}}%
+    \item\relax
+    {\centering\CJKfamily{epigraph}\fontsize{11.2bp}{15.8bp}\selectfont\color{black!82}“#1”\par}\vspace{2pt}%
+    {\raggedleft\song\fontsize{10.0bp}{13.4bp}\selectfont\color{black!64}——\,#2\par}%
+  \end{list}%
+  \vspace{4pt}%
+}
+% 算法框：ruled 风格浮动体
+\floatstyle{ruled}
+\newfloat{algorithm}{htbp}{loa}
+\floatname{algorithm}{算法}
+\newcommand{\algkw}[1]{\textbf{#1}}
+\newcommand{\algcmt}[1]{\hfill{\color{black!55}$\triangleright$\ #1}}
+\newenvironment{algolines}{%
+  \renewcommand{\baselinestretch}{1.1}\fontsize{10.2bp}{13.4bp}\selectfont
+  \begin{enumerate}[label={\fontsize{8bp}{10bp}\selectfont\color{black!55}\arabic*:},leftmargin=2.3em,labelsep=0.7em,itemsep=0.6pt,topsep=2pt,parsep=0pt,before={}]%
+}{\end{enumerate}}
+\renewcommand{\thealgorithm}{\arabic{chapter}-\arabic{algorithm}}
+\makeatletter\@addtoreset{algorithm}{chapter}\makeatother

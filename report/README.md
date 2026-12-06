@@ -6,29 +6,33 @@
 
 ```text
 report/
-  tjumain.tex                 # 报告主入口文件
-  tjumain.pdf                 # 编译后的报告
-  build.sh                    # 更新目录与引用并生成 PDF
+  tjumain.tex                 # 报告主入口文件（111 页学术单/双色排版）
+  tjumain.pdf                 # 最新编译版课程设计报告
+  build.sh                    # 三遍 XeLaTeX 编译并输出 PDF
   evidence/                   # 测试日志、运行信息与截图来源记录
-  setup/                      # 封面、页眉页脚、宏包与自定义命令配置
+  tools/make_charts.py        # 12 幅天大蓝+暖赭双色矢量统计图生成脚本
+  setup/                      # 封面、页眉页脚、宏包、纯黑标题与 Fandol 字体
   body/
-    ch1_team.tex              # 团队建立与培训
-    ch2_definition.tex        # 项目范围、架构与功能设计
-    ch3_process.tex           # 过程管理与三轮 Sprint
-    ch4_management.tex        # 计划、工时、进度与风险
-    ch5_delivery.tex          # 测试、交叉验收与部署
-    ch6_ai_empowerment.tex    # 研发协作与运行时 AI
-    ch7_retrospective.tex     # 交付回顾与成员体会
-    appendix_*.tex            # 附录分组及各章移入的查阅材料
-    ch2_db_specs.tex          # 附录 B 的 23 张数据库表和关键字段索引
-    ch2_api_specs.tex         # 附录 C 的 135 个接口索引
-    ch5_test_tables.tex       # 附录 D 的自动化用例索引，完整输出见 evidence/
+    ch1_team.tex              # 第一章 团队建立（含 1.5 报告结构与 1.6 课程要求对照）
+    ch2_definition.tex        # 第二章 定义项目（愿景、范围、架构与数据库）
+    ch2b_design.tex           # 第二章 详细功能、接口契约与四端界面辅助
+    ch3_process.tex           # 第三章 过程管理（Scrum × CMM3、立会与 TDD 闭环）
+    ch4_management.tex        # 第四章 项目管理（WBS、PERT、EVM、风险与度量）
+    ch5_delivery.tex          # 第五章 项目交付（制品清单、575 项测试与部署）
+    ch6_ai.tex                # 第六章 AI 赋能专题（研发协同、多模态安全护栏与算法）
+    ch7_retrospective.tex     # 第七章 总结回顾（量化贡献、成员体会、知识点与致谢）
+    references.tex            # 参考文献（GB/T 7714 格式，12 条）
+    appendix.tex              # 附录总入口
+    app_a.tex ~ app_g.tex     # 附录 A–G 分类查阅明细
   figures/
     template/cover-background.pdf  # 天津大学矢量封面底版
-    srs/                      # 复用的SRS系统建模图（上下文、用例、类图、状态机、时序图、部署图）
-    report/                   # 复用的四端实景截图与过程协作截图
-    cross/                    # 复用的跨组交叉验收与边界测试截图
-    screenshots/              # 本服务器实际运行项目后的浏览器截图
+    generated/                # 13 幅天大蓝+暖赭双色概念信息图（去图标化几何构型）
+    charts/                   # 11 幅矢量统计 PDF（另含 report/git-daily.pdf）
+    uml/                      # 标准黑白矢量 UML 图（组件图、类图、活动图、状态机、时序图）
+    srs/                      # 系统建模与原型图
+    report/                   # 过程协作与项目总览 Teaser 图
+    cross/                    # 跨组交叉验收与边界测试截图（25 张）
+    screenshots/              # 独立 MySQL 8.0.46 实机运行截图
 ```
 
 ## 本地编译

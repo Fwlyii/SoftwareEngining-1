@@ -2,11 +2,13 @@
 \usepackage{eso-pic}
 \usepackage[a4paper,margin=2.6cm,head=6mm,headsep=6.5mm,footskip=1.1cm]{geometry}
 \usepackage{titlesec}
+\usepackage{titletoc}
 \usepackage{fancyhdr}
 \usepackage{color}
+\usepackage{framed}
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage[noOT1]{newtxmath}
+\usepackage{newtxmath}
 \usepackage[below]{placeins}
 \usepackage{multirow}
 \usepackage{booktabs}
@@ -21,6 +23,8 @@
 \usepackage{xcolor}
 \usepackage{array}
 \usepackage{float}
+\usepackage{wrapfig}
+\usepackage[export]{adjustbox}
 \usepackage{ifthen}
 \usepackage{url}
 \usepackage{etoolbox}
@@ -37,13 +41,13 @@
   \fontsize{10.5bp}{12.6bp}\selectfont%
   \renewcommand{\arraystretch}{1.08}%
 }
-\setlength{\heavyrulewidth}{0.65pt}
-\setlength{\lightrulewidth}{0.35pt}
-\setlength{\cmidrulewidth}{0.30pt}
-\setlength{\aboverulesep}{0.45ex}
-\setlength{\belowrulesep}{0.65ex}
-\setlength{\defaultaddspace}{0.45ex}
-\AtBeginEnvironment{longtable}{\reporttablesize}
+\setlength{\heavyrulewidth}{1.0pt}
+\setlength{\lightrulewidth}{0.5pt}
+\setlength{\cmidrulewidth}{0.4pt}
+\setlength{\aboverulesep}{0.6ex}
+\setlength{\belowrulesep}{0.75ex}
+\setlength{\defaultaddspace}{0.6ex}
+\AtBeginEnvironment{longtable}{\ReportTableStyleCompact\setlength{\tabcolsep}{2.8pt}}
 \setlength{\LTpre}{5pt}
 \setlength{\LTpost}{6pt}
 \DeclareCaptionFont{reportcaption}{\renewcommand{\baselinestretch}{1}\fontsize{10.5bp}{12.6bp}\selectfont}
@@ -58,5 +62,21 @@
     bookmarksdepth=2,
     pdfborder={0 0 0},
 }
+\usepackage[amsmath,thmmarks,hyperref]{ntheorem}
+% 形式化定义环境（仿《知微》zwdef 风格，纯黑粗体标题 + 直立正文）
+\makeatletter
+\newtheoremstyle{sedef}%
+  {\item[\hskip\labelsep \theorem@headerfont ##1\ ##2\theorem@separator]}%
+  {\item[\hskip\labelsep \theorem@headerfont ##1\ ##2（##3）\theorem@separator]}
+\makeatother
+\theoremstyle{sedef}
+\theoremheaderfont{\bfseries}
+\theorembodyfont{\normalfont}
+\theoremseparator{\hspace{0.6em}}
+\theoremsymbol{}
+\theorempreskip{5pt plus 1pt minus 1pt}
+\theorempostskip{4pt plus 1pt minus 1pt}
+\newtheorem{definition}{定义}[chapter]
+\renewcommand{\thedefinition}{\arabic{chapter}-\arabic{definition}}
 
 \pdfstringdefDisableCommands{\def\code#1{#1}}

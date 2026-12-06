@@ -1,0 +1,15 @@
+\begin{tikzpicture}[
+  x=1pt,y=1pt,
+  tddstep/.style={rounded corners=2pt,line width=.6pt,minimum width=118pt,minimum height=24pt,align=center,inner sep=3pt,
+    font=\fontsize{9.5bp}{11.5bp}\selectfont},
+  note/.style={text width=128pt,align=left,font=\fontsize{8.6bp}{10.8bp}\selectfont,text=black!75,inner sep=0pt},
+  flow/.style={-{Latex[length=4.2pt,width=3.4pt]},line width=.6pt,draw=black!60},
+]
+  \node[tddstep,draw=accentred,fill=accentred!7] (r) at (0,0) {\textbf{\color{accentred}RED}\quad\texttt{06780ac}};
+  \node[tddstep,draw=accentgreen,fill=accentgreen!7] (g) at (155,0) {\textbf{\color{accentgreen}GREEN}\quad\texttt{12c3d6e}};
+  \node[tddstep,draw=tjublue,fill=tjutint] (f) at (310,0) {\textbf{\color{tjublue}REFACTOR}\quad\texttt{d319c5e}};
+  \draw[flow] (r) -- (g); \draw[flow] (g) -- (f);
+  \node[note,anchor=north] at ([yshift=-5pt]r.south) {先用回归用例复现返回循环：连续返回两次应回到原页面。};
+  \node[note,anchor=north] at ([yshift=-5pt]g.south) {调整 AI 工具切换逻辑，工具页切换复用历史记录，连续返回可以退出。};
+  \node[note,anchor=north] at ([yshift=-5pt]f.south) {整理共用导航规则，继续执行全部路由回归。};
+\end{tikzpicture}

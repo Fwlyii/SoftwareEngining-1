@@ -1,87 +1,93 @@
 \def\usewhat{xelatex}
 \PassOptionsToPackage{no-math}{fontspec}
 \documentclass[12pt,openany,oneside,fontset=none]{ctexbook}
-% 正文采用《论文_关键词修订版》的宋体和 Times New Roman。
-\setmainfont[BoldFont={Times New Roman Bold}]{Times New Roman}
-\setsansfont[BoldFont={Times New Roman Bold}]{Times New Roman}
-\setmonofont[BoldFont={Times New Roman Bold}]{Times New Roman}
-\setCJKmainfont[AutoFakeBold=2.5]{FandolSong-Regular.otf}
-\setCJKsansfont[AutoFakeBold=2.5]{FandolSong-Regular.otf}
-\setCJKmonofont[AutoFakeBold=2.5,ItalicFont=FandolSong-Regular.otf]{FandolSong-Regular.otf}
-\setCJKfamilyfont{zhsong}[AutoFakeBold=2.5]{FandolSong-Regular.otf}
-\setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}
-\setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}
-\setCJKfamilyfont{coversong}[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
-\newCJKfontfamily\ReportTriangleListFont[BoldFont={Songti SC Bold},BoldFeatures={FakeBold=1.25}]{Songti SC}
-\AtBeginDocument{{\setbox0=\hbox{\ReportTriangleListFont 字}}}
+% 字体：中文用 setup/report-fonts/ 内置的 Fandol 全套 TrueType 字体，开箱即可编译；
+% 西文优先 Times New Roman，本机没有时自动换成度量一致的 TeX Gyre Termes。
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont[Renderer=HarfBuzz,BoldFont={Times New Roman Bold},ItalicFont={Times New Roman Italic}]{Times New Roman}
+  \setsansfont[Renderer=HarfBuzz,BoldFont={Times New Roman Bold}]{Times New Roman}
+}{%
+  \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+  \setsansfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf]
+}
+\IfFontExistsTF{Liberation Mono}{%
+  \setmonofont[BoldFont={Liberation Mono Bold},Scale=0.90]{Liberation Mono}
+}{%
+  \setmonofont{lmmono10-regular.otf}[Scale=0.92]
+}
+\setCJKmainfont{FandolSong-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolSong-Bold.ttf,ItalicFont=FandolKai-Regular.ttf]
+\setCJKsansfont{FandolHei-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolHei-Bold.ttf]
+\setCJKmonofont{FandolSong-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolSong-Bold.ttf,ItalicFont=FandolKai-Regular.ttf]
+\setCJKfamilyfont{zhsong}{FandolSong-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolSong-Bold.ttf]
+\setCJKfamilyfont{zhkai}{FandolKai-Regular.ttf}[Path=setup/report-fonts/,AutoFakeBold=2]
+\setCJKfamilyfont{zhfs}{FandolFang-Regular.ttf}[Path=setup/report-fonts/,AutoFakeBold=2]
+\setCJKfamilyfont{zhhei}{FandolHei-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolHei-Bold.ttf]
+\setCJKfamilyfont{epigraph}{FandolKai-Regular.otf}[Path=setup/report-fonts/,FakeSlant=0.18]
+\setCJKfamilyfont{coversong}{FandolSong-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolSong-Bold.ttf]
+\newcommand{\ReportTriangleListFont}{}
 \xeCJKsetup{CheckSingle=true,WidowPenalty=10000}
+% Fandol 宋体缺字时（如“啰”）回退到系统宋体
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKfallbackfamilyfont{\CJKrmdefault}{Noto Serif CJK SC}%
+  \setCJKfallbackfamilyfont{zhsong}{Noto Serif CJK SC}%
+  \xeCJKsetup{AutoFallBack=true}%
+}{\IfFontExistsTF{Songti SC}{%
+  \setCJKfallbackfamilyfont{\CJKrmdefault}{Songti SC}%
+  \setCJKfallbackfamilyfont{zhsong}{Songti SC}%
+  \xeCJKsetup{AutoFallBack=true}%
+}{}}
 \input{setup/package}
-\DeclareSymbolFont{operators}{TU}{\rmdefault}{m}{n}
-\SetSymbolFont{operators}{bold}{TU}{\rmdefault}{b}{n}
-\DeclareMathAlphabet{\mathrm}{TU}{\rmdefault}{m}{n}
-\DeclareMathAlphabet{\mathsf}{TU}{\sfdefault}{m}{n}
-\SetMathAlphabet{\mathsf}{bold}{TU}{\sfdefault}{b}{n}
+% 与《知微》保持一致：保留 newtxmath 数学算符字体，避免 macOS XeTeX 下 TU 原生 TTF 的 map_char_to_glyph 报错
+% \DeclareSymbolFont{operators}{TU}{\rmdefault}{m}{n}
+% \SetSymbolFont{operators}{bold}{TU}{\rmdefault}{b}{n}
+% \DeclareMathAlphabet{\mathrm}{TU}{\rmdefault}{m}{n}
+% \DeclareMathAlphabet{\mathsf}{TU}{\sfdefault}{m}{n}
+% \SetMathAlphabet{\mathsf}{bold}{TU}{\sfdefault}{b}{n}
 \input{setup/commands}
-\graphicspath{{figures/}{figures/srs/}{figures/report/}{figures/cross/}{figures/screenshots/}}
+\input{setup/format}
+\graphicspath{{figures/}}
+\hypersetup{pdftitle={轻量级外卖服务平台课程设计报告},pdfsubject={天津大学《软件工程 1》课程设计报告},pdfauthor={李承文、范文丽、赵紫怡、仲禹潼}}
 
 \begin{document}
-  \input{setup/format}
   \input{setup/info}
-  \frontmatter
-  \hypersetup{pageanchor=false}
-  \fancypagestyle{plain}{
-    \fancyhf{}
-    \renewcommand{\headrulewidth}{0pt}
-    \fancyfoot[C]{\song\xiaowu~\thepage~}
-  }
-
+  \pagenumbering{arabic}
+  \hypersetup{pageanchor=true}
   \begingroup
     \renewcommand{\song}{\CJKfamily{coversong}}
     \makecover
   \endgroup
-  \input{setup/toc}
 
-  \mainmatter\hypersetup{pageanchor=true}\defaultfont\raggedbottom
-  \tolerance=2000 \emergencystretch=2em
   \makeatletter
-  \fancypagestyle{plain}{
-    \fancyhf{}
-    \fancyhead[C]{\song\wuhao \@cheading}
-    \fancyfoot[C]{\song\xiaowu ~\thepage~}
-    \renewcommand{\headrulewidth}{0.5pt}
-    \renewcommand{\footrulewidth}{0pt}
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyhead[C]{\song\wuhao \@cheading}%
+    \fancyfoot[C]{\song\xiaowu ~\thepage~}%
+    \renewcommand{\headrulewidth}{0.5pt}%
+    \renewcommand{\footrulewidth}{0pt}%
   }
   \makeatother
-  \setcounter{page}{3}
+  \pagestyle{fancy}
+  \input{setup/toc}
+
+  \defaultfont\raggedbottom
+  \tolerance=1800 \emergencystretch=1.8em
+  \setlength{\parfillskip}{0pt plus 0.78\linewidth}
+  \renewcommand{\thelstlisting}{\arabic{chapter}-\arabic{lstlisting}}
+  % 各章连续排版，标题前预留空间与《知微》一致，避免标题孤悬页底也避免过早分页
+  \let\ReportChapter\chapter
+  \renewcommand{\chapter}{\Needspace{10\baselineskip}\ReportChapter}
+  \let\ReportSection\section
+  \renewcommand{\section}{\Needspace{6\baselineskip}\ReportSection}
+  \let\ReportSubsection\subsection
+  \renewcommand{\subsection}{\Needspace{5\baselineskip}\ReportSubsection}
 
   \input{body/ch1_team}
   \input{body/ch2_definition}
   \input{body/ch3_process}
   \input{body/ch4_management}
   \input{body/ch5_delivery}
-  \input{body/ch6_ai_empowerment}
+  \input{body/ch6_ai}
   \input{body/ch7_retrospective}
-  \appendix
-  \titleformat{\chapter}{\centering\hei\bfseries\fontsize{18bp}{21.6bp}\selectfont}{附录\ \thechapter}{1em}{}
-  \renewcommand{\thetable}{\thechapter-\arabic{table}}
-  \renewcommand{\thefigure}{\thechapter-\arabic{figure}}
-  \renewcommand{\theequation}{\thechapter-\arabic{equation}}
-
-  \chapter{项目范围与工程基线}\label{app:project}
-  \input{body/appendix_a_project}
-  \chapter{数据库表结构与迁移}\label{app:db}
-  \input{body/ch2_db_specs}
-  \input{body/appendix_b_design}
-  \chapter{接口契约与验证用例}\label{app:api}
-  \input{body/appendix_c_status}
-  \input{body/ch2_api_specs}
-  \chapter{质量验证与部署配置}\label{app:tests}
-  \input{body/ch5_test_tables}
-  \input{body/appendix_d_delivery}
-  \chapter{界面路由与视觉规范}\label{app:ui}
-  \input{body/appendix_e_ui}
-  \chapter{团队协作与迭代记录}\label{app:process}
-  \input{body/appendix_f_process}
-  \chapter{AI 人工复核与演进事项}\label{app:ai}
-  \input{body/appendix_g_ai}
+  \input{body/references}
+  \input{body/appendix}
 \end{document}

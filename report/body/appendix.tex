@@ -1,0 +1,53 @@
+% ---------------------------------------------------------------- 附录
+\appendix
+\let\reporttablesize\ReportTableStyleCompact
+\ctexset{chapter/number=\Alph{chapter}}
+\titleformat{\chapter}{\centering\bfseries\fontsize{18bp}{21.6bp}\selectfont}{附录\thechapter}{0.8em}{}
+\renewcommand{\thefigure}{\Alph{chapter}-\arabic{figure}}
+\renewcommand{\thetable}{\Alph{chapter}-\arabic{table}}
+\renewcommand{\theequation}{\Alph{chapter}-\arabic{equation}}
+\renewcommand{\thelstlisting}{\Alph{chapter}-\arabic{lstlisting}}
+% 附录在目录中只列到附录标题
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+
+\chapter{项目范围与工程基线}\label{app:project}
+
+本附录是第~\ref{chap:definition}~章的补充，收录项目目标与范围边界、迭代就绪与完成准则、22 项用户故事、技术选型与架构风险、订单状态编码以及下单链路的数据交接。
+
+\input{body/app_a}
+
+\chapter{数据库表结构与迁移}\label{app:db}
+
+本附录列出 23 张数据表与关键字段、6 个增量迁移脚本的执行条件、订单查询的数据来源，以及资产与偏好领域模型。
+
+\input{body/app_b}
+
+\chapter{接口契约与联调记录}\label{app:api}
+
+本附录汇总 HTTP 状态与业务错误码、典型联调用例、第~\ref{chap:definition}~章各段联调的检查记录，以及 24 个控制器 135 个映射的完整接口索引。
+
+\input{body/app_c}
+
+\chapter{质量验证与部署配置}\label{app:tests}
+
+本附录是第~\ref{chap:delivery}~章的补充，依次给出代表性测试套件、TDD 提交追溯、端到端验收用例、缺陷闭环记录、部署入口与环境变量，以及交叉验收对照和部署故障诊断。
+
+\input{body/app_d}
+
+\chapter{界面路由与视觉规范}\label{app:ui}
+
+本附录列出四端页面与路由、四套主题的配色，并补充正文未展示的运行界面。
+
+\input{body/app_e}
+
+\chapter{团队协作与迭代记录}\label{app:process}
+
+本附录是第~\ref{sec:report-team}~至~\ref{chap:management}~章的补充，收录成员制品归属、培训安排与实操演练、过程域映射、会议纪要、三轮 Sprint 的任务与站会记录、评审与里程碑、三级任务拆解以及风险台账。
+
+\input{body/app_f}
+
+\chapter{AI 服务配置与演进事项}\label{app:ai}
+
+本附录是第~\ref{chap:ai}~章的补充，列出运行时 AI 接口、模型与降级方式，以及需求基线与当前实现的差异和后续演进清单。
+
+\input{body/app_g}

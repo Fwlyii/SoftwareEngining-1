@@ -1,0 +1,29 @@
+\definecolor{barFrontend}{HTML}{25465D}
+\definecolor{barBackend}{HTML}{287B78}
+\definecolor{barInk}{HTML}{243348}
+\begin{tikzpicture}[
+    x=1.55pt,y=16pt,
+    every node/.style={font=\fontsize{8.2bp}{10bp}\selectfont,text=barInk,inner sep=0pt},
+    value/.style={font=\fontsize{8.2bp}{10bp}\selectfont\bfseries}
+  ]
+    \foreach \tick in {0,20,40,60,80,100,120} {
+      \draw[draw=barInk!16,line width=.38pt] (\tick,0) -- (\tick,7.8);
+      \node[below=3pt] at (\tick,0) {\tick};
+    }
+    \draw[draw=barInk!80,line width=.55pt] (0,7.8) -- (0,0) -- (120,0);
+    \draw[draw=barInk!25,line width=.42pt,densely dashed] (0,4.51) -- (120,4.51);
+    \node[anchor=north east] at (120,-.75) {用例数};
+    \foreach \row/\labeltext/\countvalue/\barcolor in {
+      7.2/{前端导航与安全契约}/102/barFrontend,
+      6.2/{前端下单、定位与主题}/84/barFrontend,
+      5.2/{前端 AI 与商家看板逻辑}/49/barFrontend,
+      3.85/{后端交易、定价与快照}/106/barBackend,
+      2.85/{后端认证、权限与边界}/82/barBackend,
+      1.85/{后端骑手、管理与审核}/78/barBackend,
+      .85/{后端 AI 熔断与高德地图}/74/barBackend%
+    } {
+      \node[left=5pt] at (0,\row) {\labeltext};
+      \fill[\barcolor] (0,{\row-.27}) rectangle (\countvalue,{\row+.27});
+      \node[value,right=3pt] at (\countvalue,\row) {\countvalue};
+    }
+  \end{tikzpicture}

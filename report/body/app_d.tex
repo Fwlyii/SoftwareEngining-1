@@ -1,3 +1,48 @@
+\section{自动化测试结果索引}
+2026 年 11 月 16 日的回归在快照 \code{6ddb219} 上运行。后端 53 类共 340 项，前端 28 个文件共 235 项，全部通过。下面列出正文涉及的代表性测试，完整执行明细见 \code{report/evidence/2026-11-16/} 中的 \code{backend-testsuites.json}、\code{backend-tests-summary.txt} 与 \code{frontend-tests.txt}。
+
+\begin{table}[!htbp]
+\centering
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\caption{代表性后端测试}\label{tab:all-backend-tests}
+\reporttablesize
+\begin{tabular}{@{}L{.77\linewidth}R{.15\linewidth}@{}}
+\toprule
+\textbf{测试类} & \textbf{项数} \\
+\midrule
+\code{AuthenticationJourneyTest} & 46 \\
+\code{OrderNameSnapshotJourneyTest} & 39 \\
+\code{ProfileAddressJourneyTest} & 29 \\
+\code{AiChatJourneyTest} & 18 \\
+\code{AssetServiceTest} & 9 \\
+\code{AssistantIntegrationTest} & 8 \\
+\code{OrderPricingTrustBoundaryTest} & 1 \\
+\code{DeepSeekDeadlineTest} & 1 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\caption{代表性前端测试}\label{tab:all-frontend-tests}
+\reporttablesize
+\begin{tabular}{@{}L{.77\linewidth}R{.15\linewidth}@{}}
+\toprule
+\textbf{测试文件} & \textbf{项数} \\
+\midrule
+\code{navigation.test.mjs} & 42 \\
+\code{checkout.test.mjs} & 28 \\
+\code{authentication.test.mjs} & 19 \\
+\code{assistant-page.test.mjs} & 16 \\
+\code{location-picker.test.mjs} & 12 \\
+\code{rider-dashboard.test.mjs} & 9 \\
+\code{assistant-drawer.test.mjs} & 9 \\
+\code{adminAccountApi.test.mjs} & 2 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
 \begingroup
 \renewcommand{\reporttablesize}{\linespread{1}\fontsize{10.5bp}{12.5bp}\selectfont\renewcommand{\arraystretch}{1.03}}
 \setlength{\LTpre}{3pt}
@@ -34,12 +79,12 @@ AI 与页面返回规则 & \code{06780ac} & \code{12c3d6e} & \code{d319c5e} & �
 \bottomrule
 \endfoot
 E2E-01 & 四端登录与路由隔离 & 分别使用 \code{demo_user}/\code{demo_merchant}/\code{demo_rider}/\code{demo_admin} 登录。跨端访问受保护路由时\mbox{自动重定向。} & 通过 & 图~\ref{fig:def-ui-auth} \\
-E2E-02 & 游客浏览与店铺休息拦截 & 未登录访问 \code{/index} 与 \code{/businessInfo}。查看在售库存，休息状态店铺禁用下单按钮。 & 通过 & 图~\ref{fig:def-ui-cust-browse} \\
-E2E-03 & 购物车加购与订单快照 & 加购菜品进入 \code{/cart} 结算。查看 \code{/listDetail} 验证下单菜名快照、单价与状态时间线。 & 通过 & 图~\ref{fig:def-ui-cust-cart-orders} \\
-E2E-04 & 钱包资产与主题持久化 & 查看余额 \yen 100.00、1200 积分与 2 张红包。切换“薄荷青”主题后刷新，主题仍生效。 & 通过 & 图~\ref{fig:def-ui-placeholders} \\
-E2E-05 & 商家工作台、菜品与接单 & 登录 \code{demo_merchant} 查看店铺列表、菜品库存分类管理、订单面板及顾客评价回复。 & 通过 & 图~\ref{fig:def-ui-merchant-biz}--\ref{fig:def-ui-merchant-orders} \\
+E2E-02 & 游客浏览与店铺休息拦截 & 未登录访问 \code{/index} 与 \code{/businessInfo}。查看在售库存，休息状态店铺禁用下单按钮。 & 通过 & 图~\ref{fig:def-ui-customer} \\
+E2E-03 & 购物车加购与订单快照 & 加购菜品进入 \code{/cart} 结算。查看 \code{/listDetail} 验证下单菜名快照、单价与状态时间线。 & 通过 & 图~\ref{fig:def-ui-customer} \\
+E2E-04 & 钱包资产与主题持久化 & 查看余额 \yen 100.00、1200 积分与 2 张红包。切换“薄荷青”主题后刷新，主题仍生效。 & 通过 & 图~\ref{fig:def-ui-customer} \\
+E2E-05 & 商家工作台、菜品与接单 & 登录 \code{demo_merchant} 查看店铺列表、菜品库存分类管理、订单面板及顾客评价回复。 & 通过 & 图~\ref{fig:def-ui-merchant} \\
 E2E-06 & 骑手工作台与任务抢单 & 登录 \code{demo_rider} 查看在线开关、可接任务、收益里程及\mbox{高德导航入口。} & 通过 & 图~\ref{fig:def-ui-rider} \\
-E2E-07 & 管理员看板与三方治理 & 登录 \code{demo_admin} 查看趋势看板、CSV 导出、用户启停、商家审核与骑手/异常仲裁。 & 通过 & 图~\ref{fig:def-ui-admin-home}--\ref{fig:def-ui-admin-users-riders} \\
+E2E-07 & 管理员看板与三方治理 & 登录 \code{demo_admin} 查看趋势看板、CSV 导出、用户启停、商家审核与骑手/异常仲裁。 & 通过 & 图~\ref{fig:def-ui-admin} \\
 E2E-08 & 无密钥外部服务优雅降级 & 服务端未配置高德/DeepSeek/DashScope 密钥时，选址展示降级提示，AI 筛选走本地菜单，识菜\mbox{禁用提示明确。} & 通过 & \mbox{图~\ref{fig:def-ui-amap}、图~\ref{fig:ai-runtime-placeholder}} \\
 \end{longtable}
 
@@ -93,7 +138,7 @@ MySQL 8 数据库 & \code{127.0.0.1:13306}（库 \code{elm_v2}） & 持久化存
 \bottomrule
 \end{longtable}
 
-\begin{longtable}{L{.30\linewidth}L{.266\linewidth}L{.395\linewidth}}
+\begin{longtable}{L{.295\linewidth}L{.26\linewidth}L{.38\linewidth}}
 \caption{关键变量与外部服务配置}\label{tab:deploy-env}\\
 \toprule
 \textbf{环境变量} & \textbf{默认值 / 示例} & \textbf{作用域与缺失降级说明} \\
@@ -108,3 +153,41 @@ MySQL 8 数据库 & \code{127.0.0.1:13306}（库 \code{elm_v2}） & 持久化存
 
 
 \endgroup
+
+
+\section{交叉验收与部署诊断}
+
+表~\ref{tab:cross-cases} 把 9 月 16 日的跨组验收与 \code{sep-elm} 的需求编号对应，表~\ref{tab:deploy-troubleshoot} 汇总部署运行中的常见故障与处理办法。
+
+\begin{table}[H]
+\centering
+\caption{跨组交叉验收与需求编号对照}\label{tab:cross-cases}
+\ReportTableStyleCompact\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{.195\linewidth}L{.182\linewidth}L{.315\linewidth}L{.248\linewidth}@{}}
+\toprule
+\textbf{需求编号} & \textbf{模块与账号} & \textbf{验收操作} & \textbf{结果与证据} \\
+\midrule
+FR-USER-01/03/04 & 用户注册、登录与资料（用户 A） & 验证注册防重、错误密码统一拒绝提示、密码长度边界校验与个人资料持久化保存。 & 主流程通过，见图~\ref{fig:cross-customer} \\
+FR-BIZ/FOOD & 营业状态与商家端（用户 C） & 验证首页店铺展示与休息状态标签、商家工作台与\mbox{店铺资料更新。} & 通过，见图~\ref{fig:cross-merchant} \\
+\mbox{FR-CART-01 至 04} & 购物车增删、分组与隔离 & 验证正常加购、按店分组、指定店铺清空、超库存数量回退及用户 B 的购物车数据隔离。 & 页面主流程通过，见图~\ref{fig:cross-customer}、\ref{fig:cross-merchant} \\
+FR-ORDER-01/04/05 & 订单创建、\mbox{取消与查询} & 验证生成新订单、待处理订单自助取消及用户 B 的\mbox{订单数据隔离。} & 通过，见图~\ref{fig:cross-customer} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+
+\caption{部署运行中的故障诊断}\label{tab:deploy-troubleshoot}
+\ReportTableStyleCompact\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{.235\linewidth}L{.305\linewidth}L{.415\linewidth}@{}}
+\toprule
+\textbf{异常现象} & \textbf{常见根因分析} & \textbf{标准排查与处置步骤} \\
+\midrule
+后端启动报错 \mbox{\code{JWT_SECRET} 缺失} & 未执行 \code{ensure-demo-env.sh} 或环境变量未透传至容器 & 重新运行环境脚本生成 \code{.env}，检查 \code{docker compose config} 注入结果。 \\
+前端接口报 401 或 CORS 拦截 & \code{VUE_APP_API_BASE_URL} 跨端口未走同源反代或\mbox{密钥变化} & 确认 Nginx \code{/api} 代理指向或统一前端环境变量，清理浏览器旧 \code{localStorage}。 \\
+订单页面显示\mbox{菜名或备注为空} & 旧库缺少快照或备注字段 & 核对字段后执行对应迁移。菜名快照用 \code{003}，备注用 \code{005}。 \\
+选址或识菜不可用 & 缺少地图配置或识菜凭证 & 手填地址或使用智能筛选。启用服务时，按附录表~\ref{tab:deploy-env} 配置后端并重启。 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,380 @@
+\section{详细功能设计}\label{sec:def-func}
+
+
+\begin{figure}[!htb]
+  \centering
+  \diagramlabels{width=.68\linewidth}{srs/10-system-use-case.png}{%
+    \fill[white] (.617,.180) rectangle (.778,.203);
+    \fill[white] (.631,.112) rectangle (.764,.135);
+    \node[inner sep=0,font=\fontsize{6.2bp}{7.2bp}\selectfont] at (.697,.192) {支撑 UC-AI-01\textasciitilde 02};
+    \node[inner sep=0,font=\fontsize{6.2bp}{7.2bp}\selectfont] at (.697,.124) {支撑 UC-RID-04};
+  }
+  \caption{系统顶层总用例图（四端角色与智能助手边界）}\label{fig:def-usecase-all}
+\end{figure}
+
+总用例图把顾客、商家、骑手、管理员和智能助手涉及的动作摆在一起（图~\ref{fig:def-usecase-all}）。单看某一端，只能知道这个角色要办什么；遇到“出餐后谁接手”“取消后怎么退款”之类的问题，还要把用例放回一笔订单，核对活动图里的交接、状态转换和时序。
+
+总用例图也是组员验收的共同起点。例如“配送任务管理”从商家出餐开始：先看任务有没有生成，再从骑手、商家和顾客三端查看同一笔订单；“平台审核”则从申请人提交资料开始，接着看管理员如何处理，最后回到申请入口检查资格是否更新。四个角色的详细用例见图~\ref{fig:def-uc-roles}，下面逐端说明。
+
+\paragraph{顾客端}游客和登录顾客都能浏览 10 类美食，按关键字找到店铺或菜品，再按销量、评分或起送价排序（UC-CUS-01）；有收货坐标时，列表还显示直线距离和预计送达时长。购物车按店铺分块，同一菜品数量合并，可以单独删除、按店清空或\textbf{只勾选一部分结算}（UC-CUS-02），口味和餐具备注随订单保存。结算时可在外送与自取之间切换（UC-CUS-03/04），页面依次展示原价、满减、会员 95 折、优惠券和积分抵扣。订单列表按状态展示，详情页可对照成交时的菜名、单价和配送时间线（UC-CUS-05）；商家接单前顾客可以取消并退回已核销资产，送达后确认收货、累计积分并开放评价。个人中心还提供钱包、模拟充值、新人券、30 天体验会员、流水明细和月度、年度消费统计（UC-CUS-06 / MKT-01 / PER-01）。
+
+\paragraph{商家端}商家从 \code{/merchant/apply} 提交入驻申请，获得 \code{BUSINESS} 权限后进入工作台（UC-MER-01）。一个商家可以经营多家店：新店需申请开店，已有店铺可以修改店名、地址、起送费、配送费和满减，并随时切换营业状态。店内可自定义菜品分类、上传图片，维护单价、库存、单笔限购和上下架（UC-MER-02）。支付后的订单经 WebSocket 通知和订单列表送到工作台（UC-MER-03）：商家可以接单制作（状态 1→2），也可以拒单并自动退回已付资产（1→8）；确认出餐后，外送单转入待骑手接单（2→3），自取单转入待取餐（2→4）。评价回复、经营看板和对账报表导出属于 UC-MER-04。
+
+\begin{figure}[!htbp]
+  \centering
+  \subdiag{.46\linewidth}{srs/11-customer-use-case.png}{(a) 顾客端：检索、结算、订单与评价}\hfill
+  \subdiag{.46\linewidth}{srs/12-merchant-use-case.png}{(b) 商家端：店铺、库存、接单与看板}\\[6pt]
+  \subdiag{.46\linewidth}{srs/13-rider-use-case.png}{(c) 骑手端：入驻、抢单、履约与异常}\hfill
+  \begin{minipage}[b]{.46\linewidth}\centering
+    \diagramlabels{width=.80\linewidth}{srs/14-admin-use-case.png}{%
+      \fill[white] (.706,.322) rectangle (.904,.352);
+      \node[inner sep=0,font=\fontsize{4.4bp}{5.2bp}\selectfont] at (.805,.337) {14.3 处置配送异常};
+    }\par\vspace{4pt}
+    {\subcapfont (d) 管理员端：准入审核与异常仲裁\par}
+  \end{minipage}
+  \caption{四端详细用例图}\label{fig:def-uc-roles}
+\end{figure}
+
+\paragraph{骑手端}骑手入驻时提交实名、手机号和配送工具（电动车、自行车或步行，UC-RID-01），审核通过后可以自行上下线，查看完成单数、里程和预估收益。在线骑手进入接单大厅，查看待抢任务的店铺、取餐地址、送达地址和配送费（UC-RID-02），抢单由后端以任务状态与归属为条件原子更新。接单后依次确认到店、取餐和送达，系统记录每一步的时间（UC-RID-03/04）；界面可以跳转高德地图，缺少坐标时保留文字地址和楼栋号。遇到顾客失联、地址错误或天气交通受阻，骑手选择异常类型并说明情况，任务挂起后进入管理员的待处理列表。
+
+\paragraph{管理员端}管理员集中处理成为商家、商家开店和骑手入驻三类申请（UC-ADM-01），审核结果记录状态并以站内通知告知申请人。日常治理包括按状态检索、启停账号（停用账号会被后端阻断访问）、隐藏违规评价，以及从待处理列表进入异常配送任务（UC-ADM-02）：按情况恢复配送、放回接单大厅重新派送，或终止订单并退款。平台看板汇集用户数、在营店铺数、累计成交额和商家营收排行，可以按日或周查看订单趋势并导出 CSV（UC-ADM-03）。改变订单和账号结果的动作与看板查询分开，查阅数据时无需进入审核页面。
+
+\subsection{核心业务流程与状态}
+
+拆到每一端之后，我们再把一笔订单合起来看。履约活动图（图~\ref{fig:def-activity}）说明每一步由谁接手；结算时序图（图~\ref{fig:def-settlement-seq}）把算价、建单和付款放在不同请求里；订单与配送任务的状态机（图~\ref{fig:def-states}）用来核对每个操作的前置条件。为统一四端状态口径并消除历史改价歧义，我们先形式化约定订单状态转移与快照不变式。
+
+\begin{definition}[订单状态转移与成交快照不变式]\label{def:order-invariant}
+设订单状态集合为 $\mathcal{S}=\{0,1,\dots,9\}$，合法转移关系 $\mathcal{T}\subseteq \mathcal{S}\times \mathcal{R}\times \mathcal{S}$（$\mathcal{R}=\{\text{顾客},\text{商家},\text{骑手},\text{管理员}\}$）。一次状态写操作 $(o, r, s_{\mathrm{old}}\!\to\! s_{\mathrm{new}})$ 仅当 $(s_{\mathrm{old}},r,s_{\mathrm{new}})\in\mathcal{T}$ 且数据库当前状态恰为 $s_{\mathrm{old}}$ 时生效；订单明细一经创建即固化成交快照 $\langle \text{food\_name}, \text{food\_price}, \text{address}\rangle$，不随后续菜单或地址变更而改写。
+\end{definition}
+
+\begin{figure}[!htb]
+  \centering
+  \scalebox{.80}{\input{figures/uml/fulfillment-activity}}
+  \caption{跨角色订单创建、履约与结算泳道活动图}\label{fig:def-activity}
+\end{figure}
+
+\paragraph{两个关键交接}顾客付款后，商家才看到待接单订单；商家确认出餐后，骑手才在接单大厅看到任务。联调时用同一订单号查找对应记录：若商家点了出餐、骑手端却没有出现任务，就先查这次状态变化和任务生成。外送和自取\textbf{只在出餐处分流}——复核时各准备一笔订单，商家都按确认出餐，外送单进入待骑手接单，自取单进入待取餐，由顾客到店取餐后在订单列表确认完成。
+
+\subsubsection{一笔订单怎样算到实付金额}
+
+下单时，\code{OrderPricingService} 先按商品小计校验起送金额，再依次计算满减、会员折扣和外送费；付款时，\code{OrderSettlementService} 以订单已保存的金额为基础校验优惠券和积分。全部金额用 \code{BigDecimal} 计算，按 \code{HALF_UP} 保留两位小数。设 $p$ 为顾客选用的积分，须为 100 的整数倍，且不超过可用积分和券后金额允许的上限：
+\begin{align}
+  \text{提交金额} &= (\text{商品小计} - \text{商家满减}) \times \text{会员折扣} + \text{外送费（自取为 0）} \\
+  \text{商品可抵金额} &= \max(0,\; \text{提交金额} - \text{外送费}) \\
+  \text{券后金额} &= \text{提交金额} - \min(\text{商品可抵金额},\; \text{可用优惠券面额}) \\
+  \text{实际应付} &= \text{券后金额} - p/100,\qquad p/100 \leq \text{券后金额}\times 20\%
+\end{align}
+
+\begin{figure}[!htb]
+  \centering
+  \scalebox{.9}{\input{figures/uml/settlement-sequence}}
+  \caption{下单试算、幂等提交与混合资产结算时序图}\label{fig:def-settlement-seq}
+\end{figure}
+
+计价逻辑集中在 \code{OrderPricingService.quote}（代码~\ref{lst:quote}）：外送时先校验起送价，再依次扣除商家满减、乘以会员折扣、加上配送费，所有金额最终按 \code{HALF_UP} 保留两位小数。客户端传来的任何价格都不参与计算。
+
+\Needspace{12\baselineskip}
+\begin{lstlisting}[language=Java,caption={服务端计价的核心步骤（OrderPricingService.quote，节选）},label={lst:quote}]
+BigDecimal subtotal = calculateSubtotal(items);            // 按数据库单价重算小计
+if (mode == FulfillmentMode.DELIVERY) validateStartPrice(business, subtotal);
+BigDecimal merchantDiscount = businessPricingPolicy.merchantDiscount(subtotal,
+        business.getPromotionThreshold(), business.getPromotionDiscount());
+BigDecimal afterMerchantPromotion = subtotal.subtract(merchantDiscount).max(BigDecimal.ZERO);
+BigDecimal afterMembership = member
+        ? afterMerchantPromotion.multiply(MEMBER_RATE)       // 会员 95 折
+        : afterMerchantPromotion;
+BigDecimal deliveryFee = mode.chargesDeliveryFee()           // 自取不收配送费
+        ? zeroIfNull(business.getDeliveryPrice()) : BigDecimal.ZERO;
+BigDecimal total = afterMembership.add(deliveryFee).max(BigDecimal.ZERO);
+return new OrderQuote(money(subtotal), money(merchantDiscount),
+        money(afterMerchantPromotion.subtract(afterMembership)), money(deliveryFee), money(total));
+\end{lstlisting}
+
+\CaseCard{算例：一笔外送订单的实付金额}{商品小计 60 元，店铺满 50 减 8，顾客为会员，持有 5 元优惠券和不少于 900 积分，外送费 3 元。下单时先扣满减再乘会员折扣，商品部分为 $52\times 0.95=49.40$ 元，加外送费后订单记录的提交金额为 \textbf{52.40 元}。支付时按 49.40 元的商品金额判断券门槛，券后金额 47.40 元；积分抵扣上限为 $47.40\times 20\%=9.48$ 元，按 100 积分一档最多可用 900 积分。若顾客选择 800 积分，\textbf{实际支付 39.40 元}。改为自取时，提交金额从 49.40 元开始，不加外送费，券门槛仍按商品金额判断。}
+
+商品优惠、外送费和积分各有数据来源，检查页面试算时可以逐步核对。若顾客下单后改用另一张券，付款请求会按新选择校验券的归属、状态、有效期和门槛；选择钱包支付时，服务同时检查余额，确保订单推进到待接单时，扣款和资产记录一起保存。
+
+\subsubsection{两种履约方式的交接}
+
+\begin{figure}[!htb]
+  \centering
+  \scalebox{.92}{\input{figures/uml/order-main-state}}\par\vspace{4pt}
+  {\subcapfont (a) 订单主状态机（0--9 状态编码与合法跃迁条件）\par}\vspace{10pt}
+  \resizebox{.94\linewidth}{!}{\input{figures/uml/delivery-task-state}}\par\vspace{4pt}
+  {\subcapfont (b) 骑手配送任务状态机与异常挂起仲裁\par}
+  \caption{订单与配送任务的状态机}\label{fig:def-states}
+\end{figure}
+
+商家接单后，外送和自取都先进入制作阶段，直到确认出餐才分开。外送过程中存在\textbf{两份相关记录}：订单决定顾客和商家看到的交易阶段，配送任务保存骑手归属、各节点时间和现场处理状态。接单、取餐、送达等动作在服务端同时检查订单和任务，因此顾客能在同一个详情页查到当前进度和历史时间线，商家也能据此判断餐品已交给谁。读图时，先在图~\ref{fig:def-states}(a) 按交易阶段找到订单的位置，再到 (b) 查看任务目前由谁处理；源码中 0--9 编码与各端口径的对应见附录表~\ref{tab:state-mapping}。
+
+骑手上报异常时，系统保存异常前的任务状态，管理员据此选择处理动作：
+\begin{reportpoints}
+  \item \textbf{恢复}\quad 任务回到异常前的节点，由原骑手继续配送。
+  \item \textbf{改派}\quad 清除原骑手归属，任务重新进入接单大厅。
+  \item \textbf{取消}\quad 关闭配送与订单，并按原订单回退库存、优惠券、积分和余额。
+\end{reportpoints}
+
+\subsubsection{智能助手的交互时序}
+
+引入智能助手后，我们按同样的办法画出交互时序（图~\ref{fig:def-ai-seq}），以查清推荐从哪里来、选中以后如何进入购物车。
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{.96\linewidth}{!}{\input{figures/uml/ai-assistant-sequence}}
+  \caption{AI 客服与多模态点餐交互时序（UML 时序图）}\label{fig:def-ai-seq}
+\end{figure}
+
+语音和图片先经各自的识别路径转成文字或候选菜名，文本输入则直接进入意图解析。解析结果只用于\textbf{查询平台自己的菜单}，返回给顾客的卡片是当前可售的菜品。顾客点选加购以后，购物车再按菜品编号处理数量和库存，完成从推荐到加购的交接。
+
+这条边界有两层含义：一是助手不会“凭空推荐”平台上不存在或已售罄的菜；二是金额始终由购物车和结算接口计算，推荐卡片上的价格只作参考。外部模型不可用时，同一入口回退到本地规则筛选，顾客仍能按菜名和预算找到可买的菜。运行时的分流、护栏与降级设计在第~\ref{chap:ai}~章展开。
+
+\FloatBarrier
+\section{接口设计}\label{sec:def-api}
+
+\subsection{接口统一规范}
+
+在既有系统上增加功能时，原本能点餐的页面也要继续工作。资产、偏好、骑手、配送、评价和结构化 AI 助手的接口大多放在 \code{/api/v1/...} 下，订单、购物车和店铺保留原有的 \code{/api/...} 路径，由同一处服务处理。这样，旧入口查到的订单可以直接用原编号办理新增的履约动作，前端也不必为同一笔交易记录多个编号。
+
+前后端约定以 \code{HttpResult<T>} 传回常规业务结果（代码~\ref{lst:httpresult}）。页面先看 HTTP 状态，成功则读取 \code{data}，失败按 \code{code} 和 \code{message} 处理。受保护接口从 \code{Authorization} 请求头读取 Bearer JWT，后端以认证上下文中的用户与角色检查店铺、订单和配送资源的归属。\code{GlobalExceptionHandler} 再把业务错误映射为 HTTP 状态，客户端据此区分“需要重新登录”“需要更正输入”和“需要刷新状态”三类情况（表~\ref{tab:def-http-brief}）。
+
+\begin{figure}[!htb]
+  \begin{minipage}[t]{.46\linewidth}\vspace{0pt}
+\Needspace{12\baselineskip}
+\begin{lstlisting}[language=Java,caption={统一响应结构 HttpResult<T>},label={lst:httpresult}]
+{
+  "success": true,   // 业务是否成功
+  "code": "OK",      // ResultCodeEnum
+  "data": { ... },   // DTO / VO / List
+  "message": null    // 失败时的提示
+}
+\end{lstlisting}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.51\linewidth}\vspace{0pt}
+    \centering
+    \captionsetup{type=table}
+    \caption{主要 HTTP 状态与客户端处理}\label{tab:def-http-brief}
+    \ReportTableStyleCompact
+    \renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4.5pt}
+    \begin{tabularx}{\linewidth}{@{}lX@{}}
+      \toprule
+      \TH{状态} & \TH{含义与客户端处理} \\
+      \midrule
+      401 & 凭证缺失或无效，引导重新登录 \\
+      403 & 角色不符、资源不归属或账号停用 \\
+      409 & 状态冲突（如已被抢单），刷新后重试 \\
+      422 & 数量不合规、购物车为空等业务校验失败 \\
+      503 & 识菜、语音服务未配置，提示功能不可用 \\
+      \bottomrule
+    \end{tabularx}
+  \end{minipage}
+\end{figure}
+
+登录、下单和履约三段最容易牵连多个入口一起出错。下面沿这三段说明页面之间怎样传递数据、收到什么结果才算进入下一步。单个接口的访问条件、主要入参和响应类型，可在附录~\ref{app:api} 查阅 24 个控制器的 135 个映射，完整的错误码映射见附录表~\ref{tab:http-error-map}。
+
+\subsection{登录、角色与资源归属}\label{sec:def-api-auth}
+
+\paragraph{统一认证与角色切换}统一登录把用户名、密码、所选角色和“是否记住会话”传入 \code{POST /api/auth}。\code{AuthenticationRestController} 先认证账号，再由 \code{LoginRolePolicy} 检查所选入口是否向该账号开放。响应包含 \code{id_token}、实际进入的角色和申请阶段标记 \code{application_only}，并在响应头写入 Bearer JWT 凭证~\cite{openapi2025}；页面据此跳转到对应工作台，入驻申请中的用户继续相应的申请流程。
+
+\paragraph{资源归属双层校验}同一账号可能拥有多个业务身份，但\textbf{当前会话只携带所选入口的权限}。前端守卫负责给出正确的入口和界面状态，服务端则在每次请求时检查凭证和动作权限，即使从历史链接进入页面，也按当前会话处理。资源归属同样需要逐层检查：两位顾客的订单各归各的账号；商家接单、拒单和出餐前要确认订单属于本店；骑手确认到店、取餐和送达时要确认任务当前绑定的就是自己。联调时把\textbf{未登录、角色选错、同角色访问他人数据}三种情形分开检查，典型用例见附录表~\ref{tab:def-api-access}。
+
+这些检查对应不同的测试层次。\code{SecurityHardeningTest} 检查管理员接口和各角色入口的授权声明，并构造角色绑定凭证，确认解析出的权限只对应所选入口；订单归属依赖真实数据，快照测试准备两位顾客和两位商家，分别以各自身份调用订单查询。\textbf{凭证识别请求者，资源记录决定其可读取的订单。}
+
+\subsection{从加购到付款的接口组合}\label{sec:def-api-order}
+
+购物车是可修改的选择，订单是需要保存的交易记录。前端先通过 \code{POST /api/carts/items} 加购，再按店铺查询商品、数量与备注；结算页从勾选项生成 \code{foodIds}，以 \code{businessId} 确认店铺，选择外送时一并提交 \code{addressId}，履约方式通过 \code{serviceMode} 传入。
+
+\paragraph{建单}真正建单的请求是 \code{POST /api/orders/submit}，幂等键通过 \code{Idempotency-Key} 请求头发送（兼容客户端也可用 \code{requestId} 查询参数）。首次提交成功后返回订单号，页面用它进入待支付详情。网络抖动导致客户端没收到响应时，同一次提交沿用原键；若用户改了商品、地址或履约方式，则按新提交处理，避免把更改后的选择与原订单混在一起。
+
+\paragraph{付款与取消}顾客确认付款后请求 \code{PUT /api/orders/status}，传入订单号和目标状态 1，支付方式、优惠券和积分随同提交。订单必须仍处于待支付状态，资金处理与状态更新在\textbf{同一事务}中完成。顾客提前取消时调用同一入口并传入目标状态 8，由当前状态决定是否允许。商家后续的接单和出餐走独立接口，按角色和合法前置状态推进。购物车与订单联调的主要请求见附录表~\ref{tab:def-api-submit}。
+
+\begin{figure}[!htb]
+  \centering
+  \scalebox{.9}{\input{figures/uml/customer-cancel-sequence}}
+  \caption{顾客取消订单与事务回退（UML 时序图）}\label{fig:def-cancel-sequence-uml}
+\end{figure}
+
+\paragraph{取消后的回退}顾客在待支付或待商家接单时可以取消（图~\ref{fig:def-cancel-sequence-uml}）。服务先检查订单与店铺，再核对当前账号和订单状态；状态更新\textbf{以原状态为条件}，成功后才写入状态历史并进入结算服务。两端同时修改一笔订单时，晚到的操作会在回退库存与资产之前停下。结算服务随后恢复库存、释放该订单关联的券，并按原状态标记支付结果；用过钱包或积分的订单再进入资产冲正。\code{OrderSettlementServiceTest} 分别检查付款后与付款前取消，断言覆盖库存恢复、券释放、支付状态和资产服务调用。
+
+\subsection{下单失败与网络重试}
+
+回归从顾客会遇到的真实情况开始。\code{OrderNameSnapshotJourneyTest} 用 MockMvc 调用真实接口，对外送、自取和历史订单分别准备数据，完成加购、建单后再读取详情并查询数据库。两组关键场景的检查记录见附录表~\ref{tab:def-check-rollback} 与表~\ref{tab:def-check-retry}。
+
+\CaseCard{场景一：库存不足时整单回滚}{购物车里有两种商品，商家已把第二种的库存改为零，此时提交自取单。测试检查接口返回 HTTP 409，再查库确认\textbf{第一种商品已扣的库存被撤销}，两项购物车内容都还在。把失败时应留下的数据写成断言，以后改建单逻辑仍能用同一用例检查。}
+
+\CaseCard{场景二：同一幂等键重试}{顾客先拿到订单号，商家随后修改商品名称与价格，顾客再用同一个幂等键提交。测试核对返回的订单号和表内记录，确认重试\textbf{沿用原订单、只预占一次库存}，明细中的菜名与单价仍是成交快照。}
+
+两组用例都要查看订单表之外的数据：库存反映资源有没有被误扣，状态历史和快照反映交易有没有被误写。计价信任边界测试则从另一角度检查兼容入口，确认旧格式请求中携带的报价无法覆盖数据库中的商品价和配送费。
+
+\subsection{配送进度与消息提醒}\label{sec:def-api-delivery}
+
+订单履约与配送任务接口分列于附录表~\ref{tab:api-index-5} 和表~\ref{tab:api-index-6}。商家确认出餐时使用订单编号，骑手领取后使用任务编号，顾客打开订单详情时仍用订单编号，经配送查询接口找到对应任务；自取单则由页面按订单状态显示待取餐。
+
+\paragraph{三端顺序联调}商家接单后，顾客看到制作进度，骑手端此时还没有该任务；商家确认出餐后，任务进入待接列表；骑手领取后，任务从大厅移到其工作台，顾客才看到“骑手已接单”。随后依次测试到店、取餐和送达，每个动作都应在任务详情中写下时间；顾客最终确认收货，订单完成，评价入口和资产结算随之更新。两位骑手同时抢单时，接口按受影响行数判定，一人得到任务，另一人收到冲突提示并刷新列表（图~\ref{fig:def-rider-grab-seq}）。
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{.96\linewidth}{!}{\input{figures/uml/rider-grab-sequence}}
+  \caption{商家出餐、消息推送与骑手并发抢单履约时序（UML 时序图）}\label{fig:def-rider-grab-seq}
+\end{figure}
+
+\paragraph{时间线与通知}状态变化后，顾客通常先注意到通知，再打开订单详情确认，服务端为这两种行为保存了不同记录。订单历史由 \code{OrderStateTransitionService} 写入，记录编号、前后状态、操作者和变更原因；状态更新带当前状态作为条件，只有更新成功才插入历史，因此重复点击“出餐”时间线也只保留一次。配送通知由 \code{DeliveryNotificationService} 选定接收者，既保存为站内消息，又经 WebSocket 推送带订单编号的更新；商家出餐时还向骑手角色广播“有待接任务”，任务详情仍从任务接口获取。
+
+地图导航只是配送任务的辅助入口。缺少坐标或地图配置时，配送页面仍展示文字地址，骑手确认到店、取餐和送达照常调用原任务接口，地址服务的故障被限制在导航环节。
+
+\FloatBarrier
+\section{用户界面设计}\label{sec:def-ui}
+
+\subsection{用户角色与界面映射}
+
+作为项目定义与业务闭环的\textbf{辅助可视化载体}，前端共 33 个页面视图，通过 \code{elmclient/src/router/index.js} 中的路由元信息 \code{meta.role} 与 \code{meta.public} 实现四端访问隔离。除首页、分类列表、店铺详情、搜索与登录注册页允许游客访问外，其余页面都受路由守卫保护，切换身份时清理上一角色的私有状态。四端导航围绕各自最常用的对象安排入口（图~\ref{fig:def-page-ia}）：顾客从店铺或商品进入购物车与订单，商家先选店再处理菜单和订单，骑手在可接任务与当前、历史配送之间切换，管理员从平台概览转入各审核页。全量路由见附录表~\ref{tab:ui-mapping}。
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=.94\linewidth]{srs/15-page-information-architecture.png}
+  \caption{四端页面信息架构与核心导航路径}\label{fig:def-page-ia}
+\end{figure}
+
+\subsection{页面风格与布局}
+
+平台内置\textbf{清爽蓝白、深海夜色、薄荷青和暖阳橙}四套主题，用 CSS 变量统一主色、背景、边框和文字对比度；切换立即生效，登录用户的选择随偏好保存，各主题的配色见附录表~\ref{tab:theme-tokens}。页面同时适配桌面宽屏与 375~px 移动窄屏，登录表单、底部导航和交互控件遵循同一套布局规则。加载、无数据、提交和校验失败都以文字、图标与按钮状态给出反馈。进入店铺详情时用 View Transitions 做共享元素过渡；系统偏好 \code{prefers-reduced-motion} 时减少动效，图标按钮和地图弹窗均有键盘焦点和文字标签。
+
+\subsection{页面间保留结算选择}
+
+顺着图~\ref{fig:def-page-ia} 从顾客首页走到结算，有一步容易遗漏：选择外送却没有收货地址时，顾客要中途去新增地址，保存后还应回到刚选好的店铺和商品。我们把这两份信息分开处理——\textbf{前端记住本次结算的选择，地址服务保存收货地址和默认项}。
+
+\code{checkoutContext} 从路由参数取出店铺、履约方式和勾选商品，检查编号格式并去重；打开地址编辑页时只携带这几项信息，保存返回后再向购物车读取当前数据。若商品已被移除，页面说明具体情况并引导重新选择；其他店铺或未勾选的商品原样留在购物车里。页面提交时把请求与幂等键一并记下：连续点击确认会复用正在发送的请求，拿到订单号后直接使用已有结果。\code{checkout.test.mjs} 专门核对地址新增或编辑后的返回参数，以及网络失败后重试是否沿用原键。
+前端的防重提交由 \code{createOrderSubmitter} 实现（代码~\ref{lst:submitter}）：一次结算只生成一个幂等键，请求进行中重复点击直接复用同一个 Promise，拿到订单号后再点击则返回已有结果。前端减少了重复请求，后端唯一索引兜底，两层配合保证“点多少次都只有一笔订单”。
+
+\begin{lstlisting}[float=!htb,language=JavaScript,caption={结算页的幂等提交器（elmclient/src/utils/checkout.js，节选）},label={lst:submitter}]
+export function createOrderSubmitter(request, makeKey = () => crypto.randomUUID()) {
+  const requestId = makeKey();          // 一次结算只生成一个幂等键
+  let pending = null;
+  let orderId = null;
+  return (context, addressId) => {
+    if (orderId) return Promise.resolve(orderId);   // 已成功：直接返回原订单号
+    if (pending) return pending;                    // 请求中：复用同一个 Promise
+    pending = request.post('/api/orders/submit', null, {
+      headers: { 'Idempotency-Key': requestId },
+      params: { businessId: context.businessId, serviceMode: context.serviceMode }
+    }).then(response => (orderId = Number(response.data)))
+      .finally(() => { pending = null; });
+    return pending;
+  };
+}
+\end{lstlisting}
+
+
+\subsection{原型与运行界面}
+
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=.72\linewidth]{srs/16-key-page-wireframes.png}
+  \caption{需求阶段核心页面线框原型}\label{fig:def-wireframe}
+\end{figure}
+
+需求阶段先画线框（图~\ref{fig:def-wireframe}），确定每个角色从哪里进入、下一步做什么。画线框时\textbf{先排能看到的信息，再排能做的动作}：顾客打开详情，首先看到餐送到了哪一步，然后才是联系信息和可用按钮；骑手围绕手头任务查看取送地址；商家围绕所选店铺查找订单。图中顶部的订单号和任务号，后来也成了各端排查时使用的编号。
+
+交付时，我们用独立的 MySQL 8.0.46 演示库启动平台，在 Chrome 中逐端截取实际界面（图~\ref{fig:def-ui-customer} 至图~\ref{fig:def-ui-admin}）。与原型相比，入口位置有所调整，但每个角色办事时要看的订单、任务和申请信息都保留了下来。
+
+\paragraph{顾客端}从首页的分类与推荐进入店铺，配送与自取的切换留在顶部，底栏显示已选金额和当前结算条件（图~\ref{fig:def-ui-customer}）。购物车按店分组，只勾选部分商品时生成的订单只包含这些商品，其余商品留在原店分组中；取消全部勾选后，“去结算”按钮随之禁用。订单详情分区展示状态、收货信息、商家和价格，截图中的历史明细显示“名称未留存”，正对应旧订单缺少菜名快照的情形。钱包页分开陈列余额、积分、优惠券和会员状态，偏好页把主题与口味、忌口、辣度放在同一入口，保存后重新进入仍能恢复。
+
+\begin{figure}[!htb]
+  \centering
+  \subshot{.235\linewidth}{screenshots/ui-customer-home.png}{(a) 首页与 AI 入口}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-customer-shop.png}{(b) 店铺详情与菜单}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-customer-cart.png}{(c) 购物车（空车态）}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-customer-orders.png}{(d) 订单列表}\\[8pt]
+  \subshot{.235\linewidth}{screenshots/ui-customer-order-detail.png}{(e) 订单详情与时间线}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-customer-wallet.png}{(f) 钱包与资产流水}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-customer-preferences.png}{(g) 主题与口味偏好}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-login.png}{(h) 四端统一登录}
+  \caption{顾客端运行界面（\code{demo\_user} 演示数据）}\label{fig:def-ui-customer}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \subshot{.235\linewidth}{screenshots/ui-merchant-workbench.png}{(a) 经营工作台}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-merchant-foods.png}{(b) 菜品分类与库存}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-merchant-orders.png}{(c) 接单、拒单与出餐}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-merchant-reviews.png}{(d) 评价与回复}
+  \caption{商家端运行界面（\code{demo\_merchant} 演示数据）}\label{fig:def-ui-merchant}
+\end{figure}
+
+\paragraph{商家端}工作台先按审核状态归类店铺，商家选定店铺后再编辑菜单和营业设置（图~\ref{fig:def-ui-merchant}）。\textbf{下架一道菜与暂停整家店是两个入口}：前者只影响该菜品，同店其他菜照常可点；后者使顾客看到“店铺休息”。订单页先按店铺缩小范围，再按待接单、待骑手、配送中等阶段筛选，待接单时提供接单和拒单，接单后才出现“确认出餐”。评价页展示评分、内容和已发布的回复，未回复的记录留有输入框。
+
+
+\begin{figure}[!htb]
+  \centering
+  \subshot{.49\linewidth}{screenshots/ui-admin-home.png}{(a) 平台统计看板（时间区间检索与 CSV 导出）}\hfill
+  \subshot{.49\linewidth}{screenshots/ui-admin-businesses.png}{(b) 商铺入驻审批与营业状态治理}\\[8pt]
+  \subshot{.49\linewidth}{screenshots/ui-admin-users.png}{(c) 用户账号启停与角色治理}\hfill
+  \subshot{.49\linewidth}{screenshots/ui-admin-riders.png}{(d) 骑手入驻审核与配送异常仲裁}
+  \caption{管理员端桌面运行界面}\label{fig:def-ui-admin}
+\end{figure}
+
+
+\begin{figure}[!htb]
+  \centering
+  \subshot{.235\linewidth}{screenshots/ui-rider-dashboard.png}{(a) 骑手配送工作台}\hspace{1.2em}
+  \subshot{.235\linewidth}{live/x-rider-history.png}{(b) 骑手历史配送}\hspace{1.2em}
+  \subshot{.235\linewidth}{screenshots/ui-amap-picker.png}{(c) 选址服务未配置}
+  \caption{骑手工作台与地图降级提示}\label{fig:def-ui-rider}\label{fig:def-ui-amap}
+\end{figure}
+
+\paragraph{骑手端与地图}骑手在配送工作台上线，查看待抢任务、里程和收益，历史配送单独成页（图~\ref{fig:def-ui-rider}a、b）。接单前的任务卡片只提供取送地点和预估收入，联系人信息在领取后才显示。地址一侧始终保留地点文字：本次部署未配置 \code{AMAP_WEB_KEY}、\code{AMAP_JS_KEY} 和 \code{AMAP_SECURITY_CODE}，打开选址弹窗后页面提示“地图服务尚未配置，仍可填写地址”（图~\ref{fig:def-ui-rider}c），顾客可以继续手工录入楼栋和门牌。
+
+复查这条降级路径时，先以文字录入收货地址并提交一笔外送订单，商家出餐后切到骑手端，核对任务仍能查到取餐地点和文字送达地址；确认取餐与送达依次在任务页完成后，顾客端按订单号即可查到进度。\textbf{地图服务的缺席只影响选址和导航，不影响下单与履约。}
+
+\paragraph{管理员端}管理员在首页查看交易概览，再从导航进入用户、商铺或骑手治理（图~\ref{fig:def-ui-admin}）。看板顶部的用户总数、店铺总数和累计营业额来自三个汇总接口，趋势图与区间明细使用同一组起止日期；开始日期晚于结束日期时页面提示调整，复核导出时可对照文件名中的日期与当前范围。治理页按操作对象划分：店铺列表按营业、待审核或停业筛选，用户页在检索到账号后提供启停入口，骑手页把资格申请和配送异常分列在两个列表中。
+
+\subsection{一笔订单的四端旅程}\label{sec:order-journey}
+
+为了检验四端能否真正接得上，我们在部署好的演示环境中，用 \code{demo_user}、\code{demo_merchant} 和 \code{demo_rider} 三个账号从头到尾走了一笔真实的外送订单（订单号 1033），并在每个关键节点截图（图~\ref{fig:journey-customer} 至图~\ref{fig:journey-notify}）。
+
+\paragraph{顾客下单}顾客在“北洋食堂·现炒”选了照烧鸡腿饭和番茄滑蛋牛肉饭各一份，购物车按店铺分组，底栏显示商品合计 40.80 元，并提示另需配送费 2 元。结算时确认收货地址后提交订单，进入在线支付页：页面逐项列出配送费、\textbf{商家及会员优惠 4.89 元}和校园午餐红包 3.00 元，应付 \textbf{34.91 元}，与上文计价公式的推算完全一致。
+
+\begin{figure}[!htb]
+  \centering
+  \subshot{.235\linewidth}{live/c1-shop.png}{(a) 选餐与实时合计}\hfill
+  \subshot{.235\linewidth}{live/c2-cart.png}{(b) 购物车：按店分组}\hfill
+  \subshot{.235\linewidth}{live/c3-address.png}{(c) 确认收货地址}\hfill
+  \subshot{.235\linewidth}{live/c4-payment.png}{(d) 在线支付}
+  \caption{四端旅程之一：顾客从选餐到支付（订单 1033）}\label{fig:journey-customer}
+\end{figure}
+
+\paragraph{商家接单与出餐}支付成功后，订单出现在商家工作台的“待接单”页签。商家点击“接单”时，系统先弹出确认框，列出订单号、履约方式和顾客备注，提醒“请确认可正常备餐后接单”，避免误触；确认后订单进入制作中，商家再点击“确认出餐”，订单转入“待骑手”，同时生成待抢的配送任务。
+
+\begin{figure}[!htb]
+  \centering
+  \subshot{.235\linewidth}{live/m1-pending.png}{(a) 商家：待接单}\hfill
+  \subshot{.235\linewidth}{live/m2-accept.png}{(b) 接单确认弹窗}\hfill
+  \subshot{.235\linewidth}{live/m3-cooking.png}{(c) 制作中待出餐}\hfill
+  \subshot{.235\linewidth}{live/r1-hall.png}{(d) 骑手接单大厅}
+  \caption{四端旅程之二：商家接单出餐，任务进入接单大厅}\label{fig:journey-merchant}
+\end{figure}
+
+\paragraph{骑手配送与顾客回看}骑手在接单大厅看到这笔任务的取送地址和配送费，领取后任务移到“进行中”，页面以进度条依次推进“前往商家、到店取餐、送达顾客”，每一步只开放一个主按钮（我已到店、确认取餐、确认送达），并保留“导航去商家/顾客”和“上报异常”入口。送达后，顾客在订单详情看到“已送达·待确认”，通知中心按时间倒序列出了这笔订单从商家接单、出餐、骑手接单到送达的全部提醒。
+
+\begin{figure}[!htb]
+  \centering
+  \subshot{.235\linewidth}{live/r2-arrive.png}{(a) 前往商家}\hfill
+  \subshot{.235\linewidth}{live/r3-pickup.png}{(b) 到店取餐}\hfill
+  \subshot{.235\linewidth}{live/r4-deliver.png}{(c) 配送与送达}\hfill
+  \subshot{.235\linewidth}{live/c6-detail.png}{(d) 顾客：已送达}
+  \caption{四端旅程之三：骑手逐步推进，顾客实时回看}\label{fig:journey-delivery}
+\end{figure}
+
+\KeyBox{旅程复盘：同一订单号贯穿四端}{整笔订单经历了“0 待支付 → 1 待商家接单 → 2 制作中 → 3 待骑手接单 → 4 待取餐 → 5 配送中 → 6 已送达”七个状态，四个账号只通过订单号 1033 和任务号相互衔接。每个页面只展示当前状态允许的动作，误操作（如未接单就出餐、未取餐就送达）在界面上根本无从发起，服务端的条件更新再兜住并发和重复请求。图~\ref{fig:journey-notify}(b) 的通知中心按时间完整记录了这一过程，顾客最后在订单列表中确认收货，订单进入“7 已完成”。}
+
+\begin{figure}[!htb]
+  \centering
+  \subshot{.235\linewidth}{live/c5-paid.png}{(a) 支付回执}\hspace{1.2em}
+  \subshot{.235\linewidth}{live/c7-notify.png}{(b) 通知时间线}\hspace{1.2em}
+  \subshot{.235\linewidth}{live/x-orderlist.png}{(c) 确认收货}
+  \caption{四端旅程之四：回执、通知与收货确认}\label{fig:journey-notify}
+\end{figure}
+
+\paragraph{通知与订单历史的分工}通知中心里的每一条消息都带订单编号，点击即可回到原订单。它与订单详情的时间线由两套记录支撑：站内通知由 \code{DeliveryNotificationService} 按接收者保存并经 WebSocket 推送，订单历史由 \code{OrderStateTransitionService} 在状态更新成功后写入。前者负责“提醒到人”，后者负责“记录事实”，即便推送因网络中断而丢失，重新打开订单仍能看到完整的时间线。
+
+这次走查也顺带检验了几项非功能需求：页面在 405~px 宽的手机视口下没有横向溢出；每次状态推进后，其余三端刷新即可看到新状态；整个过程没有出现需要手工改库才能继续的情况。我们把这套操作顺序写进了验收清单，作为每次版本封板前的冒烟测试。

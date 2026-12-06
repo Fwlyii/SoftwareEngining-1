@@ -1,0 +1,38 @@
+% 图 1-3：四人小组圆形沟通弦图（天大蓝 + 中性灰单色学术风格）
+\begin{tikzpicture}[
+  x=1pt,y=1pt,
+  member/.style={circle,draw=#1,fill=white,line width=1.35pt,minimum size=44pt,inner sep=0pt,align=center},
+  outerarc/.style={draw=black!20,line width=.9pt,densely dotted},
+  chord/.style={line width=1.0pt,draw=seBlue!50},
+  tag/.style={fill=white,draw=black!22,line width=.45pt,rounded corners=4pt,inner xsep=4pt,inner ysep=1.4pt,
+    font=\fontsize{7.0bp}{8.4bp}\selectfont,text=seInk,align=center}
+]
+  \definecolor{cgDark}{HTML}{3B78A8}
+  \definecolor{cgWarm}{HTML}{B87333}
+  \definecolor{cgWarmSoft}{HTML}{FAF3EB}
+  \definecolor{cgSlate}{HTML}{6E5239}
+  % 外层轨道圆环
+  \draw[outerarc] (0,0) circle[radius=96pt];
+  \fill[seBlueSoft!70] (0,0) circle[radius=23pt];
+  \draw[seBlue!50,line width=.6pt] (0,0) circle[radius=23pt];
+  \node[align=center,font=\fontsize{8.0bp}{9.5bp}\selectfont\bfseries,text=seBlue] at (0,0) {$C=6$\\[-1pt]{\fontsize{6.6bp}{7.5bp}\selectfont\mdseries 沟通路径}};
+
+  % 四个节点放在正圆 45/135/225/315 度位置（两冷两暖平衡对照）
+  \node[member=seBlue]  (L) at (135:96) {\textbf{\color{seBlue}李承文}\\[1pt]{\fontsize{6.8bp}{7.8bp}\selectfont\color{seMuted}SM · 后端}};
+  \node[member=cgWarm]  (F) at (45:96)  {\textbf{\color{cgWarm}范文丽}\\[1pt]{\fontsize{6.8bp}{7.8bp}\selectfont\color{seMuted}前端 · 看板}};
+  \node[member=cgDark]  (Z) at (225:96) {\textbf{\color{cgDark}赵紫怡}\\[1pt]{\fontsize{6.8bp}{7.8bp}\selectfont\color{seMuted}PO · 数据}};
+  \node[member=cgSlate] (Y) at (315:96) {\textbf{\color{cgSlate}仲禹潼}\\[1pt]{\fontsize{6.8bp}{7.8bp}\selectfont\color{seMuted}QA · 地图}};
+
+  % 四条外围边
+  \draw[chord,draw=seBlue!60]  (L) to[bend left=22]  node[tag,pos=.5] {响应字段 · 状态} (F);
+  \draw[chord,draw=cgWarm!65]  (Z) to[bend right=22] node[tag,pos=.5] {SRS · 验收条件} (Y);
+  \draw[chord,draw=cgDark!60]  (L) to[bend right=22] node[tag,pos=.5] {表结构\\迁移} (Z);
+  \draw[chord,draw=cgWarm!65]  (F) to[bend left=22]  node[tag,pos=.5] {地图\\窄屏} (Y);
+
+  % 两条对角弦：绕开中心徽章，上下分离零碰撞
+  \draw[chord,draw=seBlue!70] (L.south east) .. controls (-18,38) and (30,22) .. (Y.north west);
+  \node[tag,draw=seBlue!45,fill=seBlueSoft!80] at (10,42) {回归与部署};
+
+  \draw[chord,draw=cgWarm!70] (Z.north east) .. controls (-30,-22) and (18,-38) .. (F.south west);
+  \node[tag,draw=cgWarm!45,fill=cgWarmSoft] at (-10,-42) {AI 点餐联调};
+\end{tikzpicture}

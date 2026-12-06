@@ -1,0 +1,67 @@
+% 图 1-2：小组角色协同链与三大基础设施底座（纯矢量重绘，替代模糊位图）
+\begin{tikzpicture}[
+  x=1pt,y=1pt,
+  card/.style={draw=#1!65,fill=white,line width=.75pt,rounded corners=3.5pt,
+    minimum width=96pt,minimum height=58pt,inner sep=0pt},
+  badge/.style={circle,fill=#1,text=white,minimum size=20pt,inner sep=0pt,
+    font=\fontsize{8.8bp}{9bp}\selectfont\bfseries},
+  infra/.style={draw=seBorder,fill=seBlueSoft!55,line width=.6pt,rounded corners=3pt,
+    minimum width=136pt,minimum height=36pt,align=center,inner sep=3pt},
+  handoff/.style={-{Stealth[length=4.5pt,width=3.6pt]},line width=.85pt,draw=seSlate!78},
+  gate/.style={-{Stealth[length=4.2pt,width=3.4pt]},line width=.75pt,draw=seTeal!85},
+  pill/.style={fill=white,draw=seBorder,line width=.45pt,rounded corners=6pt,inner xsep=5pt,inner ysep=1.8pt,
+    font=\fontsize{7.4bp}{8.8bp}\selectfont,text=seInk},
+  tag/.style={fill=white,inner sep=1.5pt,font=\fontsize{7.2bp}{8.6bp}\selectfont,text=seMuted,align=center}
+]
+  % 顶部验收反馈双弧（替代生硬直角折线）
+  \draw[gate,rounded corners=6pt] (406,118) -- (406,158) -- (48,158) -- (48,118);
+  \node[pill,draw=seTeal!65,fill=seTealSoft,text=seTeal!90!black] at (227,158)
+    {\textbf{验收闭环}\enspace 测试用例与 SRS 需求基线对照验收};
+
+  \draw[gate,densely dashed,rounded corners=5pt,draw=seBlue!75] (390,118) -- (390,138) -- (167,138) -- (167,118);
+  \node[pill,draw=seBlue!55,fill=seBlueSoft,text=seBlue] at (278.5,138)
+    {575 项自动化测试门禁 · PR 复核};
+
+  % 四位成员角色卡片
+  \foreach \x/\col/\chr/\name/\role/\desc in {
+    48/seTeal/PO/赵紫怡/产品 · 数据库/{SRS 2.0 与 UML 建模\\23 张表 · 多模态 AI},
+    167/seBlue/SM/李承文/组长 · 后端/{交易/资产/配送服务\\Docker 运维 · PR 门禁},
+    286/seAmber/FE/范文丽/前端 · 看板/{Vue 3 四端壳层 · 主题\\AI 界面 · 经营看板},
+    405/sePurple/QA/仲禹潼/测试 · 地图/{575 项回归 · 交叉验收\\WPS 台账 · 高德适配}
+  }{
+    \node[card=\col] (c\chr) at (\x,88) {};
+    % 顶部色条
+    \fill[\col,rounded corners=2.5pt] (\x-48,108) rectangle (\x+48,117);
+    \fill[\col] (\x-48,108) rectangle (\x+48,112);
+    \node[anchor=west,text=white,font=\fontsize{8.3bp}{9.2bp}\selectfont\bfseries] at (\x-43,112.5) {\name};
+    \node[anchor=east,text=white!88,font=\fontsize{7.1bp}{8bp}\selectfont] at (\x+43,112.5) {\role};
+    % 主体内容
+    \node[badge=\col!88] at (\x-31,85) {\chr};
+    \node[anchor=west,align=left,font=\fontsize{7.4bp}{10.5bp}\selectfont,text=seInk!88] at (\x-17,85) {\desc};
+  }
+
+  % 横向主交接箭头
+  \draw[handoff] (cPO.east) -- (cSM.west);
+  \node[tag] at (107.5,73) {需求基线\\表结构};
+  \draw[handoff] (cSM.east) -- (cFE.west);
+  \node[tag] at (226.5,73) {REST API\\JWT 鉴权};
+  \draw[handoff] (cFE.east) -- (cQA.west);
+  \node[tag] at (345.5,73) {页面走查\\定位弹窗};
+
+  % 共享基础设施底座连接虚线
+  \draw[seBorder,line width=.65pt,densely dotted] (48,59) -- (48,46) (167,59) -- (167,46) (286,59) -- (286,46) (405,59) -- (405,46);
+  \draw[seBorder,line width=.75pt] (48,46) -- (405,46);
+  \foreach \bx in {72,226.5,381} \draw[seBorder,line width=.75pt] (\bx,46) -- (\bx,38);
+
+  % 三大协作底座卡片
+  \foreach \bx/\col/\ttl/\sub in {
+    72/seBlue/{GitHub 主仓}/{265 次提交 · 34 个 PR · 基线快照},
+    226.5/seTeal/{飞书共享空间}/{SRS 纪要 · 任务看板 · 差异清单},
+    381/seAmber/{WPS 台账 / 腾讯会议}/{12 类缺陷闭环 · 9 次专题例会}
+  }{
+    \node[infra,draw=\col!45,fill=\col!5] at (\bx,20) {};
+    \fill[\col] (\bx-68,2) rectangle (\bx-64.5,38);
+    \node[anchor=west,font=\fontsize{8.6bp}{10bp}\selectfont\bfseries,text=\col] at (\bx-58,26) {\ttl};
+    \node[anchor=west,font=\fontsize{7.4bp}{9bp}\selectfont,text=seMuted] at (\bx-58,12) {\sub};
+  }
+\end{tikzpicture}

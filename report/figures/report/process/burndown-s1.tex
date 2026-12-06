@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1.52cm,y=0.059cm]
+    \definecolor{proctrend}{HTML}{25465D}
+    \definecolor{procaxes}{HTML}{3F505E}
+    \definecolor{procgrid}{HTML}{DFE5E9}
+    \foreach \y in {0,20,40,60,80} {
+      \draw[procgrid,line width=.4pt] (0,\y) -- (6.72,\y);
+      \node[left,font=\scriptsize,text=procaxes] at (0,\y) {\y};
+    }
+    \draw[procaxes,line width=.52pt] (0,90) -- (0,0) -- (6.72,0);
+    \foreach \d/\lbl in {0/9.1,1/9.2,2/9.3,3/9.4,4/9.5,5/9.6,6/9.7} {
+      \draw[procaxes,line width=.45pt] (\d,0) -- ++(0,-2.5pt);
+      \node[below=3pt,font=\scriptsize,text=procaxes] at (\d,0) {\lbl};
+    }
+    \node[anchor=south west,inner sep=1pt,font=\scriptsize,text=procaxes] at (0,90) {剩余工时 (h)};
+    \node[anchor=north east,inner sep=0pt,font=\scriptsize,text=procaxes] at (6.72,-15pt) {日期 (9月)};
+
+    \draw[procaxes,dash pattern=on 3pt off 2.6pt,line width=.62pt] (0,80) -- (6,0);
+    \draw[proctrend,line width=.92pt] plot[mark=*,mark size=1.6pt,mark options={solid,fill=white,line width=.72pt}]
+      coordinates { (0,80) (1,70) (2,54) (3,45) (4,42) (5,22) (6,0) };
+
+    \draw[procaxes,dash pattern=on 3pt off 2.6pt,line width=.62pt]
+      (4.05,78) -- ++(16pt,0) node[right=3pt,font=\scriptsize,text=procaxes] {理想基准线};
+    \draw[proctrend,line width=.92pt] (4.05,69)
+      -- ++(16pt,0) node[right=3pt,font=\scriptsize,text=procaxes] {实际剩余工时};
+    \draw[proctrend,fill=white,line width=.72pt] (4.235,69) circle[radius=1.6pt];
+  \end{tikzpicture}

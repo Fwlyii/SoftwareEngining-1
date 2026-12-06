@@ -1,0 +1,10 @@
+\colorlet{stgray}{black!50}
+\begin{tikzpicture}[x=1pt,y=1pt,
+  st/.style={draw=#1,fill=#1!8,line width=.6pt,rounded corners=2pt,minimum width=128pt,minimum height=40pt,align=center,font=\fontsize{8.4bp}{10.4bp}\selectfont},
+  ar/.style={-{Latex[length=4pt]},line width=.7pt,draw=black!45}]
+  \node[st=stgray] (a) at (0,0) {\textbf{人工主导}\\AI 只做查询与问答};
+  \node[st=tjublue,line width=1.4pt] (b) at (150,0) {\textbf{人机结对}\\AI 起草，人工审查与测试};
+  \node[st=stgray] (c) at (300,0) {\textbf{Agent 自主}\\AI 自行规划并执行任务};
+  \draw[ar] (a) -- (b); \draw[ar] (b) -- (c);
+  \node[fill=tjublue,text=white,rounded corners=2pt,inner sep=2.5pt,font=\fontsize{7.6bp}{9bp}\selectfont\bfseries] at (150,30) {本项目所处阶段};
+\end{tikzpicture}

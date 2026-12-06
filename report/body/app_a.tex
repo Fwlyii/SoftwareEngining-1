@@ -1,3 +1,46 @@
+\section{项目目标与范围边界}
+
+第~\ref{chap:definition}~章图~\ref{fig:tqcs} 概括了 TQCS 目标，表~\ref{tab:tqcs-goals} 给出完整的验收依据；表~\ref{tab:scope-boundary} 按业务域列出本期纳入与显式排除的内容。
+
+\begin{longtable}{L{.175\linewidth}L{.245\linewidth}L{.54\linewidth}}
+\caption{项目 TQCS 目标与验收依据}\label{tab:tqcs-goals}\\
+\toprule
+\textbf{TQCS 维度} & \textbf{核心管理目标} & \textbf{量化验收标准} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{c}{{\tablename\ \thetable{} 续表}}\\
+\toprule
+\textbf{TQCS 维度} & \textbf{核心管理目标} & \textbf{量化验收标准} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Time（进度） & 三大 Scrum 短周期迭代按期收敛 & 9 月 1 日至 9 月 19 日完成全部 P0/P1 主流程与扩展功能，核心演示版本准时封板。 \\
+\mbox{Quality（质量）} & 覆盖交易、权限和并发的自动化回归 & 后端 53 个测试类共 340 项、前端 28 个测试文件共 235 项均通过，覆盖认证、越权与并发回归。 \\
+Cost（成本） & 4 人协作与外部服务不可用时的处理 & 计划 230~h，实际 238~h，偏差 +3.48\%。缺少 AI 或地图配置时，可手填地址并使用本地筛选。 \\
+Scope（范围） & 聚焦四端闭环与特色\mbox{增值能力} & 严格执行 MoSCoW 分级，将真实支付清算与高频 GPS 轨迹明确划出本期基线，防止范围蔓延。 \\
+\end{longtable}
+
+\begin{longtable}{L{.16\linewidth}L{.38\linewidth}L{.37\linewidth}}
+\caption{系统建设范围（In-Scope）与显式排除项（Out-of-Scope）清单}\label{tab:scope-boundary}\\
+\toprule
+\textbf{范围分类} & \textbf{本期纳入建设范围（In-Scope）} & \textbf{显式排除项与理由（Out-of-Scope）} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{c}{{\tablename\ \thetable{} 续表}}\\
+\toprule
+\textbf{范围分类} & \textbf{本期纳入建设范围（In-Scope）} & \textbf{显式排除项与理由（Out-of-Scope）} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+认证与权限域 & 统一账号注册与登录、BCrypt 密码散列、JWT 无状态鉴权、商家和骑手入驻审批与角色路由隔离 & 第三方微信或 QQ OAuth 登录、短信验证码渠道 \\
+顾客点餐域 & 分类搜索、店铺详情、限购与库存校验、跨店购物车、外送/自取双模结算、订单跟踪与评价 & 跨商家合并拆单支付、拼单外卖、复杂预售定时排期 \\
+资金与资产域 & 服务端权威算价、模拟钱包充值、模拟支付、新人/领券核销、积分累计与抵扣、只增不改流水账本 & 真实微信支付/支付宝商户号清算、银行卡提现打款与发票税控 \\
+配送与地图域 & 骑手入驻审核、在线接单池、并发抢单的条件更新、到店/取餐/送达、异常仲裁、高德选址与距离估算 & 智能路径派单调度、骑手实时高频 WebSocket GPS \mbox{轨迹推流} \\
+智能与管理域 & 结构化菜单筛选、DeepSeek 问答、DashScope 识菜与语音草稿（含未配置降级）、四端看板与导出 & 大规模向量知识库 RAG 集群、单用户精细化商业计费配额系统 \\
+\end{longtable}
+
 \section{迭代就绪与完成准则}
 
 \begin{table}[H]
@@ -9,7 +52,7 @@
 \toprule
 \textbf{进入迭代（DoR）} \\
 \midrule
-故事写清角色、使用目标、业务价值及 MoSCoW 优先级。 \\
+故事写清角色、目标、业务价值与优先级。 \\
 表结构有变更时，先确定迁移方案。 \\
 前后端对齐请求路径、DTO 字段与状态码。 \\
 \midrule
@@ -140,3 +183,24 @@ US022 & UC-ADM-03 / CUS-06 & 管理员查看平台趋势，顾客查看消费统
 8 & 已取消 & 终止闭环 & 取消或拒单触发。恢复库存并在 \code{user_asset_ledger} 写入反向资产/优惠券流水。 \\
 9 & 配送异常 & 挂起仲裁 & 骑手上报异常触发。等待管理员决定恢复原状态、改派骑手或终止取消。 \\
 \end{longtable}
+
+
+\section{下单链路的数据交接}
+
+表~\ref{tab:def-order-layer-handoff} 对应第~\ref{chap:definition}~章“订单提交的分层协作”，列出选餐、下单与支付三步中各层交接的数据。
+
+\begin{table}[H]
+  \centering
+  \caption{选餐、下单与支付的数据交接}\label{tab:def-order-layer-handoff}
+  \reporttablesize
+  \begin{tabularx}{\linewidth}{@{}L{.19\linewidth}YY@{}}
+  \toprule
+  环节 & 交给下一层的信息 & 可核对的结果 \\
+  \midrule
+  页面与请求层 & 店铺、勾选商品、履约方式、\mbox{地址及幂等键} & 页面保留当前选项，并用返回结果更新订单入口 \\
+  订单接口与服务 & 经认证的顾客身份及已解析的\mbox{请求参数} & 商品、地址和订单分别按归属校验 \\
+  建单事务 & 库存预占、订单、明细与初始状态 & 返回唯一订单号，明细保留\mbox{成交名称与单价} \\
+  支付事务 & 订单号、支付方式、优惠券和积分 & 相应资产扣减、流水与待商家接单状态一起提交 \\
+  \bottomrule
+  \end{tabularx}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1pt,y=1pt,font=\fontsize{7.4bp}{8.6bp}\selectfont]
+  \def\ys{.46}
+  \foreach \v in {0,60,120,180,240} {
+    \draw[black!12,line width=.4pt] (0,\v*\ys) -- (186,\v*\ys);
+    \node[left,text=black!65] at (0,\v*\ys) {\v};
+  }
+  \draw[black!60,line width=.55pt] (0,0) -- (0,240*\ys+6) (0,0) -- (186,0);
+  \foreach \x/\l in {0/9.1,60/S1 末,120/S2 末,180/S3 末} {
+    \draw[black!60,line width=.4pt] (\x,0) -- ++(0,-2.5);
+    \node[below=2pt,text=black!70] at (\x,0) {\l};
+  }
+  \node[anchor=south west,text=black!65] at (-4,240*\ys+7) {累计工时 (h)};
+  \draw[black!55,densely dashed,line width=.9pt] (0,0) -- (60,80*\ys) -- (120,148*\ys) -- (180,230*\ys);
+  \draw[tjublue,line width=1.3pt] (0,0) -- (60,81.9*\ys) -- (120,159.8*\ys) -- (180,230*\ys);
+  \draw[accentorange,line width=1.3pt] (0,0) -- (60,82.5*\ys) -- (120,152.5*\ys) -- (180,238*\ys);
+  \foreach \x/\y in {60/81.9,120/159.8,180/230} \fill[tjublue] (\x,\y*\ys) circle (2pt);
+  \foreach \x/\y in {60/82.5,120/152.5,180/238} \fill[accentorange] (\x,\y*\ys) circle (2pt);
+  \begin{scope}[shift={(10,232*\ys)}]
+    \draw[black!55,densely dashed,line width=.9pt] (0,0) -- (14,0) node[right,text=black!75] {PV 计划值};
+    \draw[tjublue,line width=1.3pt] (0,-11) -- (14,-11) node[right,text=black!75] {EV 挣值};
+    \draw[accentorange,line width=1.3pt] (0,-22) -- (14,-22) node[right,text=black!75] {AC 实际成本};
+  \end{scope}
+\end{tikzpicture}

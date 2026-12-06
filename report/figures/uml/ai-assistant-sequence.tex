@@ -1,0 +1,62 @@
+% 重绘标准黑白 UML 时序图：AI 客服与多模态点餐交互时序（宽松行距、零文字碰撞）
+\begin{tikzpicture}[
+  x=1pt,y=1pt,
+  actor/.style={draw=black!85,fill=black!4,line width=.65pt,minimum width=58pt,minimum height=20pt,align=center,
+    font=\fontsize{7.3bp}{8.5bp}\selectfont\bfseries},
+  life/.style={dashed,draw=black!55,line width=.55pt},
+  act/.style={draw=black!80,fill=white,line width=.6pt},
+  msg/.style={-{Stealth[length=4pt,width=2.8pt]},draw=black!85,line width=.6pt},
+  ret/.style={-{Stealth[length=4pt,width=2.8pt]},dashed,draw=black!72,line width=.55pt},
+  mlbl/.style={font=\fontsize{6.8bp}{7.9bp}\selectfont,fill=white,inner sep=1.2pt},
+  frag/.style={draw=black!72,line width=.6pt},
+  ftag/.style={draw=black!72,fill=black!6,line width=.55pt,anchor=north west,font=\fontsize{6.8bp}{7.8bp}\selectfont\bfseries,inner xsep=4pt,inner ysep=1.5pt}
+]
+  \def\xa{30}\def\xb{116}\def\xc{206}\def\xd{296}\def\xe{384}\def\xf{452}
+
+  \node[actor] (A) at (\xa,298) {顾客端};
+  \node[actor] (B) at (\xb,298) {助手路由服务};
+  \node[actor] (C) at (\xc,298) {推荐与规则引擎};
+  \node[actor] (D) at (\xd,298) {外部多模态模型};
+  \node[actor] (E) at (\xe,298) {商品与订单库};
+  \node[actor] (F) at (\xf,298) {购物车服务};
+
+  \foreach \x in {\xa,\xb,\xc,\xd,\xe,\xf} {
+    \draw[life] (\x,288) -- (\x,4);
+  }
+
+  % 激活条（精确对齐消息起止，不越界侵入 opt 框）
+  \draw[act] (\xb-2.5,274) rectangle (\xb+2.5,96);
+  \draw[act] (\xc-2.5,232) rectangle (\xc+2.5,194);
+  \draw[act] (\xd-2.5,164) rectangle (\xd+2.5,134);
+  \draw[act] (\xf-2.5,58)  rectangle (\xf+2.5,20);
+
+  % 1. 发起请求
+  \draw[msg] (\xa,272) -- node[mlbl,above=2pt]{发送文字 / 图片 / 语音 + JWT} (\xb-2.5,272);
+
+  % 2. alt 意图分流（充足垂直间距，守卫条件独立成行零遮挡）
+  \draw[frag] (94,110) rectangle (418,262);
+  \node[ftag] at (94,262) {alt 输入类型与密钥可用性分流};
+
+  % 分支 1：文字推荐或本地降级
+  \node[anchor=west,font=\fontsize{6.6bp}{7.6bp}\selectfont\itshape,fill=white,inner sep=1.2pt,text=black!70] at (124,244) {[文字问答 / 预算选餐 / 外部模型未配置]};
+  \draw[msg] (\xb+2.5,228) -- node[mlbl,above=1.5pt]{解析预算与关键词} (\xc-2.5,228);
+  \draw[msg] (\xc+2.5,212) -- node[mlbl,above=1.5pt]{仅查在营店铺真实库存与本人订单} (\xe,212);
+  \draw[ret] (\xc-2.5,196) -- node[mlbl,above=1.5pt]{返回真实候选与答复} (\xb+2.5,196);
+
+  % 分支 2：多模态外调（脱事务）
+  \draw[dashed,black!55,line width=.5pt] (94,185) -- (418,185);
+  \node[anchor=west,font=\fontsize{6.6bp}{7.6bp}\selectfont\itshape,fill=white,inner sep=1.2pt,text=black!70] at (124,174) {[图片识菜 / 语音转写（脱事务外调，10s 超时）]};
+  \draw[msg] (\xb+2.5,158) -- node[mlbl,above=1.5pt]{调用 DashScope / DeepSeek 识别} (\xd-2.5,158);
+  \draw[ret] (\xd-2.5,140) -- node[mlbl,above=1.5pt]{菜名关键词 / 失败返 503 提示} (\xb+2.5,140);
+  \draw[msg] (\xb+2.5,122) -- node[mlbl,above=1.5pt,pos=0.62]{按关键词回查真实在售菜品} (\xe,122);
+
+  % 3. 返回卡片并人工确认加购
+  \draw[ret] (\xb-2.5,96) -- node[mlbl,above=2pt]{返回候选商品卡片（不自动改购物车）} (\xa,96);
+
+  % 4. opt 顾客确认加购
+  \draw[frag] (8,10) rectangle (474,80);
+  \node[ftag] at (8,80) {opt 顾客主动点击“加入购物车”};
+  \draw[msg] (\xa,56) -- node[mlbl,above=1.5pt,pos=0.52]{POST /api/carts（携带 foodId 与数量）} (\xf-2.5,56);
+  \draw[msg] (\xf-2.5,39) -- node[mlbl,above=1.5pt,pos=0.5]{复核上架、库存与单价} (\xe,39);
+  \draw[ret] (\xf-2.5,22) -- node[mlbl,above=1.5pt,pos=0.52]{200 OK（写入购物车，返回最新金额）} (\xa,22);
+\end{tikzpicture}

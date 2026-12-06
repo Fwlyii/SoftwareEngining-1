@@ -1,0 +1,33 @@
+\begin{tikzpicture}[
+    x=1pt,y=1pt,
+    blk/.style={rectangle,rounded corners=2pt,align=center,minimum width=76pt,
+      minimum height=39pt,inner xsep=2pt,inner ysep=3pt,line width=.55pt,
+      draw=researchBlue!66,fill=researchBlue!7,text=researchInk,
+      font=\fontsize{8.6bp}{11.2bp}\selectfont},
+    dec/.style={diamond,aspect=1.27,align=center,inner sep=1pt,line width=.55pt,
+      draw=researchBronze!86,fill=researchBronze!9,text=researchInk,
+      font=\fontsize{8.4bp}{11bp}\selectfont},
+    branch/.style={blk,minimum width=112pt,minimum height=38pt},
+    arr/.style={-{Stealth[length=3.6pt,width=3.2pt]},line width=.62pt,draw=researchInk!84},
+    signal/.style={text=researchInk,fill=white,inner sep=1.5pt,
+      font=\fontsize{8.3bp}{10bp}\selectfont}
+  ]
+    \node[blk] (in) at (38,0) {\textbf{用户多模态输入}\\文本 / 图片 / 语音};
+    \node[blk] (ctx) at (127,0) {\textbf{JWT 身份注入}\\剥离伪造 userId};
+    \node[dec] (intent) at (215,0) {意图分流\\与密钥检查};
+    \node[branch,draw=researchTeal!75,fill=researchTeal!8] (local) at (309,38)
+      {\textbf{本地规则 / 订单查询}\\查库真实菜单与本人订单};
+    \node[branch,draw=researchBronze!78,fill=researchBronze!8] (ext) at (309,-38)
+      {\textbf{脱事务外部调用}\\超时控制 + \texttt{AiCircuitBreaker}};
+    \node[blk,draw=researchTeal!75,fill=researchTeal!8] (out) at (416,0)
+      {\textbf{结构化候选输出}\\卡片一键加购\\/ 503 降级};
+
+    \draw[arr] (in.east) -- (ctx.west);
+    \draw[arr] (ctx.east) -- (intent.west);
+    \draw[arr,draw=researchTeal] (intent.north) |- (local.west);
+    \node[signal,above right] at (186,38) {本地意图/无Key};
+    \draw[arr,draw=researchBronze] (intent.south) |- (ext.west);
+    \node[signal,below right] at (186,-38) {外部增强意图};
+    \draw[arr,draw=researchTeal] (local.east) -| (out.north);
+    \draw[arr,draw=researchBronze] (ext.east) -| (out.south);
+  \end{tikzpicture}
