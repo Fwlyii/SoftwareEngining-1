@@ -7,8 +7,9 @@
 \renewcommand{\thetable}{\Alph{chapter}-\arabic{table}}
 \renewcommand{\theequation}{\Alph{chapter}-\arabic{equation}}
 \renewcommand{\thelstlisting}{\Alph{chapter}-\arabic{lstlisting}}
-% 附录在目录中只列到附录标题
+% 附录在目录中只列到附录标题，并用细线与正文分隔
 \addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\addtocontents{toc}{\protect\vspace{3.5pt}\protect\noindent\protect\rule{\linewidth}{0.4pt}\protect\vspace{1.5pt}}
 
 \chapter{项目范围与工程基线}\label{app:project}
 

@@ -2,12 +2,12 @@
 
 \ChapterEpigraph{三人行，必有我师焉。择其善者而从之，其不善者而改之。}{《论语·述而》}
 
-我们是天津大学软件学院 2024 级的四名本科生，以“轻量级外卖服务平台”为题，共同完成了需求分析、设计、开发、测试和部署。小组按模块分工，联调时沿\textbf{同一笔外送订单}核对顾客、商家、骑手和管理员四端的衔接，代码托管在 GitHub 仓库 \code{lightweight-takeout-platform}。本章依次说明团队成员（\ref{sec:team-members} 节）、角色与任务分配（\ref{sec:team-roles} 节）、组织与沟通机制（\ref{sec:team-comm} 节）、培训大纲（\ref{sec:team-training} 节）和报告结构（\ref{sec:outline} 节），最后对照课程大作业要求给出各考察项在报告中的位置（\ref{sec:course-req} 节）。图~\ref{fig:teaser} 是整个项目的总览：左翼展示四端角色、需求双环与四层架构金字塔，中枢汇聚燃尽曲线、挣值绩效、\textbf{一笔订单八态主线}与双维 AI 信任边界，右翼呈现五幅实机界面与 575 项自动化回归闭环。
+我们是天津大学软件学院 2024 级的四名本科生，以“轻量级外卖服务平台”为题，共同完成了需求分析、设计、开发、测试和部署。小组按模块分工，联调时沿\textbf{同一笔外送订单}核对顾客、商家、骑手和管理员四端的衔接，代码托管在 GitHub 仓库 \code{lightweight-takeout-platform}。本章依次说明团队成员（\ref{sec:team-members} 节）、角色与任务分配（\ref{sec:team-roles} 节）、组织与沟通机制（\ref{sec:team-comm} 节）、培训大纲（\ref{sec:team-training} 节）和报告结构（\ref{sec:outline} 节），最后对照课程大作业要求给出各考察项在报告中的位置（\ref{sec:course-req} 节）。图~\ref{fig:teaser} 是整个项目的总览：左翼展示 4P 团队协同、Product Backlog 双环与四层架构金字塔，中枢汇聚 Scrum 燃尽、EVM 挣值、风险显露度与 CI 节拍四幅定量图、\textbf{一笔订单八态主线}及 AI 协同边界，右翼呈现五幅实机界面与 V 模型四级验证闭环。
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.99\linewidth]{report/teaser.pdf}
-  \caption{项目总览：四端定义与架构金字塔、三轮 Scrum 过程与订单主线、实机界面与质量闭环}\label{fig:teaser}
+  \includegraphics[width=.99\linewidth]{report/teaser.jpg}
+  \caption{项目总览：4P 团队建模、CMM 3 敏捷过程与定量度量、四端实机与 V 模型验证闭环}\label{fig:teaser}
 \end{figure}
 
 \section{团队成员}\label{sec:team-members}
@@ -65,15 +65,15 @@
 \paragraph{沟通链路}团队的沟通路径数为 $C = N(N-1)/2$，四人小组共有 $C = 4\times 3/2 = 6$ 条路径。每条路径都对应着一类具体的接口话题（图~\ref{fig:comm-graph}），例如前端与后端核对响应字段和页面状态，测试与产品负责人核对 SRS 用例和验收条件。我们按课程讲的四类沟通方式安排这些交流（表~\ref{tab:comm-types}）：可追溯的内容走正式渠道，需要快速澄清的问题走即时渠道。
 
 \begin{figure}[!htb]
-  \begin{minipage}[c]{.44\linewidth}\centering
+  \begin{minipage}[c]{.45\linewidth}\centering
     \resizebox{\linewidth}{!}{\input{figures/report/process/comm-graph}}
     \caption{四人小组的 6 条沟通路径}\label{fig:comm-graph}
   \end{minipage}\hfill
-  \begin{minipage}[c]{.53\linewidth}\centering
+  \begin{minipage}[c]{.525\linewidth}\centering
     \captionsetup{type=table}
     \caption{四类沟通方式与项目载体}\label{tab:comm-types}
     \ReportTableStyleCompact\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4.5pt}
-    \begin{tabularx}{\linewidth}{@{}p{6.6em}X@{}}
+    \begin{tabularx}{\linewidth}{@{}p{6.0em}X@{}}
       \toprule
       \TH{类型} & \TH{本项目的载体与用途} \\
       \midrule

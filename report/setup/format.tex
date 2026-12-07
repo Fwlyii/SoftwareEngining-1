@@ -46,11 +46,11 @@
 \ExplSyntaxOff
 \renewcommand{\contentsname}{目\qquad 录}
 \setcounter{tocdepth}{1}
-\titlecontents{chapter}[0pt]{\vspace{7pt}\song\bfseries\fontsize{12bp}{18bp}\selectfont}
+\titlecontents{chapter}[0pt]{\vspace{2.4pt}\song\bfseries\fontsize{11.2bp}{13.6bp}\selectfont}
              {\FormatTocChap{\thecontentslabel}}{}
              {\titlerule*[6pt]{.}\contentspage}
-\titlecontents{section}[2.2em]{\song\fontsize{11bp}{17.2bp}\selectfont}
-             {\thecontentslabel\hspace{0.7em}}{}
+\titlecontents{section}[2.0em]{\song\fontsize{10.2bp}{12.1bp}\selectfont}
+             {\thecontentslabel\hspace{0.65em}}{}
              {\titlerule*[6pt]{.}\contentspage}
 
 %%%%%%%%%%%%%%%%% 章节标题（纯黑严肃学术版式，与《知微》《架构》一致） %%%%%%%%%%%%%%%%%
@@ -133,13 +133,13 @@
   \fancyhf{}
   \fancyhead[C]{\song\wuhao \@cheading}  % 页眉显示天津大学 20XX 届本科生毕业论文
   \fancyfoot[C]{\song\xiaowu ~\thepage~}
-% 各字段坐标与课程报告模板的五列表格一致，单位为 PDF bp。
+% 封面成员行：严格以 A4 水平中心 x = 297.64 bp 对齐（表宽 440 bp，范围 77.64..517.64）
 \newcommand{\covermember}[3]{%
-  \put(143.06,\numexpr 242-32*#1\relax){\makebox(0,0)[b]{\song\fontsize{13pt}{16pt}\selectfont #2}}%
-  \put(231.71,\numexpr 242-32*#1\relax){\makebox(0,0)[b]{\song\fontsize{13pt}{16pt}\selectfont #3}}%
-  \put(306.23,\numexpr 242-32*#1\relax){\makebox(0,0)[b]{\song\fontsize{13pt}{16pt}\selectfont\@csubject}}%
-  \put(405.13,\numexpr 242-32*#1\relax){\makebox(0,0)[b]{\song\fontsize{13pt}{16pt}\selectfont\@caffil}}%
-  \put(501.16,\numexpr 242-32*#1\relax){\makebox(0,0)[b]{\song\fontsize{12pt}{16pt}\selectfont\@cgrade}}%
+  \put(126.64,\numexpr 241-32*#1\relax){\makebox(0,0)[b]{\song\fontsize{12.5pt}{15pt}\selectfont #2}}%
+  \put(218.64,\numexpr 241-32*#1\relax){\makebox(0,0)[b]{\song\fontsize{12.5pt}{15pt}\selectfont #3}}%
+  \put(306.64,\numexpr 241-32*#1\relax){\makebox(0,0)[b]{\song\fontsize{12.5pt}{15pt}\selectfont\@csubject}}%
+  \put(400.64,\numexpr 241-32*#1\relax){\makebox(0,0)[b]{\song\fontsize{12.5pt}{15pt}\selectfont\@caffil}}%
+  \put(483.64,\numexpr 241-32*#1\relax){\makebox(0,0)[b]{\song\fontsize{12pt}{15pt}\selectfont\@cgrade}}%
 }
 \def\makecover{%
   {\setbox0=\hbox{\song\fontsize{13pt}{16pt}\selectfont 字}}%
@@ -150,13 +150,30 @@
     \thispagestyle{empty}
     \AddToShipoutPictureFG*{\AtPageLowerLeft{%
       \setlength{\unitlength}{1bp}%
-      \put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{figures/template/cover-background.pdf}}%
-      \put(309.82,647){\makebox(0,0)[b]{\song\bfseries\fontsize{21bp}{25bp}\selectfont\@ccovertitle}}%
-      \put(309.82,610){\makebox(0,0)[b]{\song\fontsize{15bp}{21bp}\selectfont\@cproject}}%
-      \put(192.62,338){\makebox(0,0)[b]{\song\fontsize{14bp}{18bp}\selectfont\@ctitle}}%
+      % 纯矢量天津大学书法校名与校徽（严格居中于 x = 297.64 bp）
+      \put(297.64,706){\makebox(0,0)[b]{\includegraphics[width=194bp]{figures/template/wordmark.pdf}}}%
+      \put(297.64,648){\makebox(0,0)[b]{\song\bfseries\fontsize{22bp}{26bp}\selectfont\@ccovertitle}}%
+      \put(297.64,610){\makebox(0,0)[b]{\song\fontsize{14.5bp}{20bp}\selectfont\@cproject}}%
+      \put(297.64,420){\makebox(0,0)[b]{\includegraphics[width=156bp]{figures/template/emblem.pdf}}}%
+      % 严格居中的小组成员五列表格（x = 77.64..517.64，宽 440 bp，顶底线加粗、表头浅灰微衬）
+      \put(297.64,310){\makebox(0,0)[b]{\song\bfseries\fontsize{15bp}{18bp}\selectfont 小组成员}}%
+      \put(77.64,135){\begin{tikzpicture}[x=1bp,y=1bp]
+        \fill[black!4] (0,128) rectangle (440,160);
+        \draw[line width=0.95pt,black!85] (0,160) -- (440,160);
+        \draw[line width=0.95pt,black!85] (0,0) -- (440,0);
+        \draw[line width=0.65pt,black!75] (0,128) -- (440,128);
+        \draw[line width=0.55pt,black!75] (0,0) -- (0,160);
+        \draw[line width=0.55pt,black!75] (440,0) -- (440,160);
+        \foreach \y in {32,64,96} \draw[line width=0.45pt,black!55] (0,\y) -- (440,\y);
+        \foreach \x in {98,184,274,372} \draw[line width=0.45pt,black!55] (\x,0) -- (\x,160);
+      \end{tikzpicture}}%
+      \put(126.64,273){\makebox(0,0)[b]{\song\bfseries\fontsize{12.5pt}{15pt}\selectfont 学号}}%
+      \put(218.64,273){\makebox(0,0)[b]{\song\bfseries\fontsize{12.5pt}{15pt}\selectfont 姓名}}%
+      \put(306.64,273){\makebox(0,0)[b]{\song\bfseries\fontsize{12.5pt}{15pt}\selectfont 专业}}%
+      \put(400.64,273){\makebox(0,0)[b]{\song\bfseries\fontsize{12.5pt}{15pt}\selectfont 学院}}%
+      \put(483.64,273){\makebox(0,0)[b]{\song\bfseries\fontsize{12.5pt}{15pt}\selectfont 年级}}%
       \membertable
-      \put(395.26,83.7){\makebox(0,0)[b]{\song\bfseries\fontsize{16pt}{20pt}\selectfont 时间}}%
-      \put(420,83.7){\makebox(0,0)[lb]{\song\fontsize{12bp}{15bp}\selectfont\@cdate}}%
+      \put(517.64,82){\makebox(0,0)[rb]{\song\fontsize{13bp}{16bp}\selectfont{\bfseries 时间}\quad\@cdate}}%
     }}%
     \null
   \end{titlepage}

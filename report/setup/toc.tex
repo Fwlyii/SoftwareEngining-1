@@ -1,10 +1,16 @@
-% 目录：列出七章及各节、七个分类附录
+% 目录：单页饱满呈现七章、参考文献与七个分类附录（罗马页码 I，正文从第 1 页起）
 \clearpage
 \begingroup
+\pagenumbering{Roman}
+\setcounter{page}{1}
 \phantomsection
 \pdfbookmark[0]{目录}{mulu}
+\linespread{1.0}\selectfont
 \setlength{\parfillskip}{0pt plus 1fil}%
-\setlength{\parskip}{1pt}%
+\setlength{\parskip}{0pt}%
+\titlespacing*{\chapter}{0pt}{0pt}{6pt}%
 \tableofcontents
 \clearpage
 \endgroup
+\pagenumbering{arabic}
+\setcounter{page}{1}
