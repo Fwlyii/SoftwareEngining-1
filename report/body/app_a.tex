@@ -15,7 +15,7 @@
 \endhead
 \bottomrule
 \endfoot
-Time（进度） & 三大 Scrum 短周期迭代按期收敛 & 9 月 1 日至 9 月 19 日完成全部 P0/P1 主流程与扩展功能，核心演示版本准时封板。 \\
+Time（进度） & 三大 Scrum 短周期迭代按期收敛 & 11 月 1 日至 11 月 19 日完成全部 P0/P1 主流程与扩展功能，核心演示版本准时封板。 \\
 \mbox{Quality（质量）} & 覆盖交易、权限和并发的自动化回归 & 后端 53 个测试类共 340 项、前端 28 个测试文件共 235 项均通过，覆盖认证、越权与并发回归。 \\
 Cost（成本） & 4 人协作与外部服务不可用时的处理 & 计划 230~h，实际 238~h，偏差 +3.48\%。缺少 AI 或地图配置时，可手填地址并使用本地筛选。 \\
 Scope（范围） & 聚焦四端闭环与特色\mbox{增值能力} & 严格执行 MoSCoW 分级，将真实支付清算与高频 GPS 轨迹明确划出本期基线，防止范围蔓延。 \\
@@ -80,7 +80,7 @@ PR 合入 \code{main} 后能正常启动容器，缺陷在 WPS 台账复测关�
 
 表~\ref{tab:product-backlog} 保留 22 项用户故事与 SRS 用例的对应关系，优先级汇总见表~\ref{tab:backlog-summary}。
 
-\begin{longtable}{@{}L{.071\linewidth}L{.153\linewidth}L{.275\linewidth}C{.145\linewidth}L{.309\linewidth}@{}}
+\begin{longtable}{@{}L{.071\linewidth}L{.153\linewidth}L{.275\linewidth}C{.145\linewidth}L{.304\linewidth}@{}}
 \caption{用户故事与验收条件}\label{tab:product-backlog}\\
 \toprule
 \textbf{编号} & \textbf{SRS 用例} & \textbf{角色与目标} & \textbf{\mbox{优先级 / 点数}} & \textbf{重点验收条件} \\
@@ -180,7 +180,7 @@ US022 & UC-ADM-03 / CUS-06 & 管理员查看平台趋势，顾客查看消费统
 5 & 配送中 & 外送在途 & 骑手确认取餐后进入，同步记录 \code{pickup_time}。 \\
 6 & 已送达 & 待确认收货 & 骑手确认送达后进入。支持顾客手动确认，或送达超 24 小时定时任务自动完成。 \\
 7 & 已完成 & 交易终态 & 确认收货后进入。触发发放本次实付整数额对应积分，并开放订单评价。 \\
-8 & 已取消 & 终止闭环 & 取消或拒单触发。恢复库存并在 \code{user_asset_ledger} 写入反向资产/优惠券流水。 \\
+8 & 已取消 & 终止闭环 & 取消或拒单触发。恢复库存并在 \code{user_asset_ledger} 写入冲正流水。 \\
 9 & 配送异常 & 挂起仲裁 & 骑手上报异常触发。等待管理员决定恢复原状态、改派骑手或终止取消。 \\
 \end{longtable}
 

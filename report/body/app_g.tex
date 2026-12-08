@@ -1,7 +1,7 @@
 \section{运行时 AI 接口与模型}
 表~\ref{tab:runtime-ai-matrix} 汇总接口、模型与本地处理方式。
 
-\begin{longtable}{L{.20\linewidth}L{.31\linewidth}L{.454\linewidth}}
+\begin{longtable}{L{.20\linewidth}L{.31\linewidth}L{.448\linewidth}}
 \caption{系统运行时 AI 服务能力与配置依据表}\label{tab:runtime-ai-matrix}\\
 \toprule
 \textbf{运行时 AI 能力} & \textbf{后端端点与服务类} & \textbf{调用模型与缺失降级策略} \\
@@ -24,7 +24,7 @@
 \section{需求与实现对照}
 核对记录见表~\ref{tab:gap-improvement}。
 
-\begin{longtable}{L{.178\linewidth}L{.39\linewidth}L{.396\linewidth}}
+\begin{longtable}{L{.178\linewidth}L{.39\linewidth}L{.390\linewidth}}
 \caption{需求基线与当前实现的核对差异及后续演进清单}\label{tab:gap-improvement}\\
 \toprule
 \textbf{核对主题} & \textbf{当前存在的差异或局限} & \textbf{后续改进与演进计划} \\
@@ -37,8 +37,8 @@
 \endhead
 \bottomrule
 \endfoot
-订单阶段\mbox{命名口径} & SRS 中曾将阶段 2 表述为“制作中”，代码注释及枚举中写作“待派单”。前端另设有 \code{ORDER_STATUS} 映射。 & 后续统一为单一口径的阶段枚举与中文标签字典，消除跨端映射歧义。 \\
-高德与多模态\mbox{外部环境} & 仓库默认示例配置中未填真实 \code{AMAP_*} 与 \code{DASHSCOPE_*} 密钥，服务器实机仅验证了未配置\mbox{降级状态。} & 在部署前补齐有效 API Key 并执行高德 POI 检索、视觉识菜与语音识别成功链路实测。 \\
-分布式缓存与高并发压测 & Redis 配置仍保留注释备用状态，且当前缺少并发压测与外部 AI 路由\mbox{限流数据。} & 引入 Redis 令牌黑名单与热门店铺缓存，使用 JMeter/k6 对抢单、下单和 AI 接口开展压测。 \\
-个人与商家\mbox{财务深化} & 现有钱包与会员均属于课程教学演示模拟能力，未对接真实支付清算与\mbox{对账结算。} & 若面向真实场景演进，需独立接入第三方支付网关回调验签、对账单与骑手结算模块。 \\
+订单阶段\mbox{命名口径} & SRS 中阶段 2 写作“制作中”，代码枚举写作“待派单”，前端另有 \code{ORDER_STATUS} 映射。 & 统一阶段枚举与中文标签，消除跨端歧义。 \\
+高德与多模态\mbox{外部环境} & 示例配置未填 \code{AMAP_*} 与 \code{DASHSCOPE_*} 密钥，只验证了降级。 & 补齐密钥后实测高德检索、识菜与语音识别。 \\
+分布式缓存与高并发压测 & Redis 配置仍处于注释状态，缺少并发压测与 AI 限流数据。 & 引入 Redis 缓存，用 JMeter 或 k6 压测抢单、下单和 AI 接口。 \\
+个人与商家\mbox{财务深化} & 钱包与会员为演示用的模拟能力，未对接真实支付与对账。 & 接入支付网关回调验签、对账单与骑手结算。 \\
 \end{longtable}

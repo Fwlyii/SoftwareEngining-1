@@ -2,12 +2,12 @@
 
 \ChapterEpigraph{三人行，必有我师焉。择其善者而从之，其不善者而改之。}{《论语·述而》}
 
-我们是天津大学软件学院 2024 级的四名本科生，以“轻量级外卖服务平台”为题，共同完成了需求分析、设计、开发、测试和部署。小组按模块分工，联调时沿\textbf{同一笔外送订单}核对顾客、商家、骑手和管理员四端的衔接，代码托管在 GitHub 仓库 \code{lightweight-takeout-platform}。本章依次说明团队成员（\ref{sec:team-members} 节）、角色与任务分配（\ref{sec:team-roles} 节）、组织与沟通机制（\ref{sec:team-comm} 节）、培训大纲（\ref{sec:team-training} 节）和报告结构（\ref{sec:outline} 节），最后对照课程大作业要求给出各考察项在报告中的位置（\ref{sec:course-req} 节）。图~\ref{fig:teaser} 是整个项目的总览：左翼展示 4P 团队协同、Product Backlog 双环与四层架构金字塔，中枢汇聚 Scrum 燃尽、EVM 挣值、风险显露度与 CI 节拍四幅定量图、\textbf{一笔订单八态主线}及 AI 协同边界，右翼呈现五幅实机界面与 V 模型四级验证闭环。
+我们是天津大学软件学院 2024 级的四名本科生，以“轻量级外卖服务平台”为题，共同完成了需求分析、设计、开发、测试和部署。小组按模块分工，联调时沿\textbf{同一笔外送订单}核对顾客、商家、骑手和管理员四端的衔接，代码托管在 GitHub 仓库 \code{lightweight-takeout-platform}。本章先介绍团队成员（\ref{sec:team-members} 节）、角色与任务分配（\ref{sec:team-roles} 节）、组织与沟通机制（\ref{sec:team-comm} 节）、培训大纲（\ref{sec:team-training} 节）和报告结构（\ref{sec:outline} 节），最后对照课程大作业的要求，列出每一项在报告里的位置（\ref{sec:course-req} 节）。图~\ref{fig:teaser} 把整个项目画在了一张图里：左边是团队分工、需求清单和分层架构，中间是燃尽、挣值、风险和提交节奏几组数据，以及贯穿全书的\textbf{一笔订单从下单到完成的八个状态}，右边是四端的实机界面和测试的四个层次。
 
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=.99\linewidth]{report/teaser.jpg}
-  \caption{项目总览：4P 团队建模、CMM 3 敏捷过程与定量度量、四端实机与 V 模型验证闭环}\label{fig:teaser}
+  \caption{项目总览：团队与需求、迭代过程与度量、四端实机界面与测试验证}\label{fig:teaser}
 \end{figure}
 
 \section{团队成员}\label{sec:team-members}
@@ -18,11 +18,11 @@
 
 \paragraph{赵紫怡（3024244137）\quad 产品负责人 · 数据库 · AI 点餐}主编 \code{docs/SRS.pdf} 与飞书需求文档，用 UML 和 draw.io 描述各端用例，维护 MySQL 8 基线 \code{elm_v2.sql} 与 \code{001}--\code{006} 迁移脚本。AI 点餐后端也由她负责，包括 \code{AiChatController}、\code{AssistantController} 以及接入 DeepSeek 和 DashScope 的多模态客户端。
 
-\paragraph{仲禹潼（3024244140）\quad 质量保障 · 交叉验收 · 高德地图}按等价类与边界值设计用例，用 JUnit 5、MockMvc 和 Node 测试运行器复测，并在 WPS 台账登记缺陷。地图功能由他连接 \code{MapController}、选址弹窗 \code{MapLocationPicker} 和骑手工作台的导航入口：选址使用 POI 检索与逆地理编码，骑手侧按 GCJ-02 坐标估算距离。
+\paragraph{仲禹潼（3024244140）\quad 质量保障 · 端到端验收 · 高德地图}按等价类与边界值设计用例，用 JUnit 5、MockMvc 和 Node 测试运行器复测，并在 WPS 台账登记缺陷。地图功能由他连接 \code{MapController}、选址弹窗 \code{MapLocationPicker} 和骑手工作台的导航入口：选址使用 POI 检索与逆地理编码，骑手侧按 GCJ-02 坐标估算距离。
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.92\linewidth]{generated/fig-team-orbit.jpg}
+  \includegraphics[width=.80\linewidth]{generated/fig-team-orbit.jpg}
   \caption{小组四角色协同环与三大基础设施底座}\label{fig:team-topology}
 \end{figure}
 
@@ -43,7 +43,7 @@
     范文丽 & 前端开发 & UI 主题、数据看板 & 对齐后端响应字段与页面状态，实现四端界面、主题切换和经营、平台看板 \\
     李承文 & 后端开发 & 组长 / SM、积分红包 & 统筹进度与 PR 合并，衔接订单定价、支付、优惠券、积分与钱包流水回退 \\
     赵紫怡 & 数据库设计 & PO / SRS、AI 点餐 & 主编 SRS 与数据模型，对接真实菜单、订单权限校验和多模态 AI 服务 \\
-    仲禹潼 & 测试工程 & QA 负责人、高德地图 & 组织回归测试与交叉验收，验证选址、距离估算、骑手导航与降级场景 \\
+    仲禹潼 & 测试工程 & QA 负责人、高德地图 & 组织回归测试与四端实机走查，验证选址、距离估算、骑手导航与降级场景 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -66,7 +66,7 @@
 
 \begin{figure}[!htb]
   \begin{minipage}[c]{.45\linewidth}\centering
-    \resizebox{\linewidth}{!}{\input{figures/report/process/comm-graph}}
+    \includegraphics[width=\linewidth]{generated/fig-comm-graph.jpg}
     \caption{四人小组的 6 条沟通路径}\label{fig:comm-graph}
   \end{minipage}\hfill
   \begin{minipage}[c]{.525\linewidth}\centering
@@ -109,13 +109,11 @@
   \item \textbf{质量与运维}\quad 仲禹潼、李承文把关键用例整理为可重复运行的回归测试，并练习 Nginx 代理与部署排查。
 \end{reportpoints}
 
-\begin{wrapfigure}[10]{r}{0.46\linewidth}
-  \vspace{-8pt}
+\begin{figure}[!htb]
   \centering
-  \includegraphics[width=\linewidth]{generated/fig-training-stairs.jpg}
+  \includegraphics[width=.76\linewidth]{generated/fig-training-stairs.jpg}
   \caption{三阶团队能力进阶台阶}\label{fig:training-flow}
-  \vspace{-6pt}
-\end{wrapfigure}
+\end{figure}
 
 启动会上，李承文和赵紫怡讲解课程交付要求，演示如何从一条用户故事找到对应的图、接口和测试，并统一站会日志与缺陷登记字段。首轮开发前，范文丽示范 Vue 3 目录结构、Axios 拦截器和组件拆分；李承文讲解后端分层、分支、PR 与 Docker Compose；赵紫怡带领组员阅读 \code{elm_v2.sql} 和迁移约定；仲禹潼逐一检查组员能否运行 \code{./mvnw test} 与 \code{npm test}。专题训练以购物车多选结算、防超卖库存扣减和积分抵扣为例，并讲解 DeepSeek、DashScope 的降级与高德坐标转换。五项实操演练的进阶顺序与通过条件见图~\ref{fig:training-flow}，具体操作见附录表~\ref{tab:training-labs}。
 
@@ -133,36 +131,36 @@
 
 \section{报告结构}\label{sec:outline}
 
-本报告共七章，另有参考文献与七个分类附录，围绕“一笔外送/自取订单”的主线依次展开：
+报告正文共七章，后面附参考文献和七个附录。各章都围绕“一笔外送或自取订单”展开：
 \begin{itemize}
-  \item \textbf{第一章 团队建立}\quad 说明四人小组的一人多角分工、沟通路径、团队规范与培训考核，并给出全文结构与课程要求对照。
-  \item \textbf{第二章 定义项目}\quad 界定 TQCS 目标与 22 项用户故事，给出分层架构、23 表数据模型、UML 设计、135 个接口契约及四端界面说明。
-  \item \textbf{第三章 过程管理}\quad 阐述 Scrum 与 CMM3 融合过程、立项与阶段会议、三轮 Sprint 执行、每日立会日志及问题闭环。
-  \item \textbf{第四章 项目管理}\quad 给出三级 WBS 分解、PERT 估算、甘特与燃尽图、挣值分析（EVM）、12 项风险规避及规模质量度量。
-  \item \textbf{第五章 项目交付}\quad 汇总代码与三类工程文档制品清单，详述 575 项自动化回归、25 张跨组交叉验收与容器部署复核。
-  \item \textbf{第六章 AI 赋能专题}\quad 从研发过程人机结对审计与运行时多模态点餐两维，说明权限校验、脱事务熔断降级及使用规范。
-  \item \textbf{第七章 总结回顾}\quad 总结团队协作经验与四类维护顺序，汇总成员量化贡献与实践体会，最后给出知识点对照与致谢。
-  \item \textbf{参考文献与附录 A～G}\quad 收录理论规范文献，并分类归档范围基线、数据字典、接口索引、测试部署、路由、迭代风险与 AI 配置。
+  \item \textbf{第一章 团队建立}\quad 介绍四个人的分工、沟通方式、团队约定和培训考核，并列出课程要求对应的章节。
+  \item \textbf{第二章 定义项目}\quad 确定项目目标和 22 项用户故事，说明分层架构、23 张表的数据模型、UML 设计、135 个接口和四端界面。
+  \item \textbf{第三章 过程管理}\quad 讲我们怎样把 Scrum 和 CMM3 结合起来用，包括立项会、三轮 Sprint、每日站会和问题处理。
+  \item \textbf{第四章 项目管理}\quad 包括三级 WBS、PERT 估算、甘特图和燃尽图、挣值分析、12 项风险的应对，以及代码规模和质量度量。
+  \item \textbf{第五章 项目交付}\quad 列出交付的代码和文档，说明 575 项自动化测试、四端实机验收和容器部署是怎么复核的。
+  \item \textbf{第六章 AI 赋能专题}\quad 分开讲开发时我们怎样用 AI、系统里的 AI 点餐怎样做权限校验和降级，以及组内的使用规范。
+  \item \textbf{第七章 总结回顾}\quad 总结协作上的经验和交付后的维护安排，四位成员各自谈体会，最后是知识点对照和致谢。
+  \item \textbf{参考文献与附录 A～G}\quad 附录按类别收录范围基线、数据字典、接口索引、测试与部署、页面路由、迭代与风险记录和 AI 配置，方便查阅。
 \end{itemize}
 
 \Needspace{18\baselineskip}
 \section{课程要求对照}\label{sec:course-req}
 
-下面的方框对照《软件工程 1》课程大作业的七项核心要求与关键工程证据，右侧为它们在本报告中的对应位置。
+下面的方框逐项对照课程大作业的七项要求和主要的工程证据，右侧是对应的章节，方便老师查阅。
 
 \begin{ReqList}
 \ReqGroup{课程大作业七项核心要求}
-\ReqItem{1. 建立团队}{4 人小组、一人多角分工、沟通机制与培训考核}{\ref{sec:team-members}--\ref{sec:team-training} 节、附录~\ref{app:process}}
-\ReqItem{2. 定义项目}{范围（22 故事）、23 表数据、功能、135 接口与界面辅助}{第~\ref{chap:definition} 章、附录~\ref{app:project}--\ref{app:api}、\ref{app:ui}}
-\ReqItem{3. 过程管理}{Scrum 与 CMM3 周期、立会日志与问题闭环}{第~\ref{chap:process} 章、表~\ref{tab:standup-digest}、附录~\ref{app:process}}
+\ReqItem{1. 建立团队}{4 人小组的分工、沟通方式与培训考核}{\ref{sec:team-members}--\ref{sec:team-training} 节、附录~\ref{app:process}}
+\ReqItem{2. 定义项目}{22 项用户故事、23 张表、功能、135 个接口与界面}{第~\ref{chap:definition} 章、附录~\ref{app:project}--\ref{app:api}、\ref{app:ui}}
+\ReqItem{3. 过程管理}{Scrum 与 CMM3 周期、立会日志与问题处理}{第~\ref{chap:process} 章、表~\ref{tab:standup-digest}、附录~\ref{app:process}}
 \ReqItem{4. 项目管理}{WBS、PERT 估算、甘特/燃尽/EVM 与 12 项风险}{第~\ref{chap:management} 章、附录~\ref{app:process}}
-\ReqItem{5. 项目制品}{软件代码及定义、过程、项目管理全套文档}{\ref{sec:deliv-artifacts} 节、表~\ref{tab:artifact-inventory}、附录~\ref{app:tests}}
-\ReqItem{6. 总结回顾}{四位成员量化贡献汇总与各成员项目实践体会}{第~\ref{chap:retrospective} 章、表~\ref{tab:member-contrib}}
-\ReqItem{7. AI 赋能要求}{研发过程人机结对协同与运行时多模态 AI 安全护栏}{第~\ref{chap:ai} 章、附录~\ref{app:ai}}
+\ReqItem{5. 项目制品}{源代码，以及定义、过程和管理三类文档}{\ref{sec:deliv-artifacts} 节、表~\ref{tab:artifact-inventory}、附录~\ref{app:tests}}
+\ReqItem{6. 总结回顾}{四位成员的贡献统计与个人体会}{第~\ref{chap:retrospective} 章、表~\ref{tab:member-contrib}}
+\ReqItem{7. AI 赋能要求}{开发中的人机协作与系统里 AI 功能的安全设计}{第~\ref{chap:ai} 章、附录~\ref{app:ai}}
 \ReqRule
 \ReqGroup{核心工程制品与质量验证证据}
 \ReqItem{代码与容器部署}{447 文件（40.8 KLOC）、Docker Compose 与脚本}{\ref{sec:deliv-artifacts}、\ref{sec:deliv-deploy} 节、附录~\ref{app:tests}}
-\ReqItem{自动化测试回归}{后端 340 项 + 前端 235 项共 575 项全绿、TDD 追溯}{\ref{sec:deliv-test} 节、附录~\ref{app:tests}}
-\ReqItem{实机与交叉验收}{四端端到端走查与 sep-elm 跨组验收 25 张截图}{\ref{sec:order-journey}、\ref{app:cross-checks} 节}
-\ReqItem{过程与台账记录}{265 次提交、34 PR、9 次例会与 12 类缺陷闭环}{第~\ref{chap:process} 章、附录~\ref{app:tests}、\ref{app:process}}
+\ReqItem{自动化测试回归}{后端 340 项、前端 235 项，共 575 项全部通过}{\ref{sec:deliv-test} 节、附录~\ref{app:tests}}
+\ReqItem{实机与端到端验收}{订单 1033 的四端走查与 12 类核心缺陷修复}{\ref{sec:order-journey}、\ref{sec:deliv-test} 节}
+\ReqItem{过程与台账记录}{265 次提交、34 PR、9 次例会与 12 类缺陷修复}{第~\ref{chap:process} 章、附录~\ref{app:tests}、\ref{app:process}}
 \end{ReqList}

@@ -72,12 +72,11 @@
 
 \begin{figure}[!htb]
   \centering
-  \begin{minipage}[c]{.26\linewidth}\centering
+  \begin{minipage}[c]{.23\linewidth}\centering
     \shot[\linewidth]{screenshots/ui-register.png}
-  \end{minipage}\hspace{1.5em}
-  \begin{minipage}[c]{.5\linewidth}
-    \fontsize{10.5bp}{15bp}\selectfont
-    注册页把账号、手机号、密码确认和可选头像放在同一个表单中，密码按强度规则即时校验。填写完成后回到统一登录入口，选择角色登录；暂时只具备申请资格的用户可以先进入相应的入驻页。
+  \end{minipage}\hspace{2em}
+  \begin{minipage}[c]{.62\linewidth}
+    \CaseCard{注册页字段与强密码规则}{注册页将账号、手机号、密码确认与可选头像集中在同一表单，密码按长度与字符类型规则即时校验。注册完成后自动回到统一登录入口并按所选角色进入对应工作台；仅具备申请资格的商家或骑手可顺畅跳转至入驻审核页。}
   \end{minipage}
   \caption{支持头像与强密码校验的注册页（\code{/register}）}\label{fig:app-ui-register}\label{fig:def-ui-auth}
 \end{figure}

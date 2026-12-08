@@ -17,38 +17,38 @@
 }
 \renewcommand{\lstlistingname}{代码}
 % ---------------------------------------------------------------- 报告配色
-% 以天大蓝 (#00558C) 为核心主色，辅以克制的青绿、暖琥珀与中性灰，与《知微》式出版级配色纪律一致
-\definecolor{tjublue}{HTML}{00558C}
-\definecolor{tjutint}{HTML}{F1F6FA}
-\definecolor{tjuborder}{HTML}{C7D8E5}
-\definecolor{lightblue}{HTML}{F2F6FA}
-\definecolor{cardtint}{HTML}{F7F8FA}
-\definecolor{cardborder}{HTML}{DDE3E9}
-\definecolor{accentorange}{HTML}{C47B2B}
-\definecolor{accentgreen}{HTML}{1E7A56}
-\definecolor{accentred}{HTML}{B84242}
-\definecolor{mutedgray}{HTML}{5E6E7E}
-\definecolor{researchBlue}{HTML}{1E4E73}
-\definecolor{researchTeal}{HTML}{1F7A7A}
-\definecolor{researchBronze}{HTML}{B87B32}
-\definecolor{researchInk}{HTML}{1E293B}
-% 扩展语义色（供自定义矢量图表统一调用）
-\definecolor{seInk}{HTML}{1E293B}
-\definecolor{seMuted}{HTML}{5A6A7A}
-\definecolor{seBlue}{HTML}{00558C}
-\definecolor{seBlueMid}{HTML}{2B74A6}
-\definecolor{seBlueSoft}{HTML}{EBF3F9}
-\definecolor{seTeal}{HTML}{1F7A7A}
-\definecolor{seTealSoft}{HTML}{EAF5F5}
-\definecolor{seAmber}{HTML}{C47B2B}
-\definecolor{seAmberSoft}{HTML}{FDF5EA}
-\definecolor{seRose}{HTML}{B84242}
-\definecolor{seRoseSoft}{HTML}{FBEFEF}
-\definecolor{sePurple}{HTML}{5A4B8A}
-\definecolor{sePurpleSoft}{HTML}{F3F1FA}
-\definecolor{seSlate}{HTML}{3B5368}
-\definecolor{seBorder}{HTML}{CBD8E3}
-\definecolor{seGrid}{HTML}{E3EAF0}
+% 统一采用 RT-EXPO-FT 论文级单色深浅橙色系（深焙橙 / 学术橙 / 暖杏橙 / 暖米白）+ 中性炭黑与灰阶，零杂色
+\definecolor{tjublue}{HTML}{D9730D}
+\definecolor{tjutint}{HTML}{FEF5E9}
+\definecolor{tjuborder}{HTML}{E6CDB3}
+\definecolor{lightblue}{HTML}{FEF5E9}
+\definecolor{cardtint}{HTML}{FAF8F5}
+\definecolor{cardborder}{HTML}{E5DDD4}
+\definecolor{accentorange}{HTML}{D9730D}
+\definecolor{accentgreen}{HTML}{B85D0A}
+\definecolor{accentred}{HTML}{8C4A08}
+\definecolor{mutedgray}{HTML}{66615C}
+\definecolor{researchBlue}{HTML}{B85D0A}
+\definecolor{researchTeal}{HTML}{D9730D}
+\definecolor{researchBronze}{HTML}{8C4A08}
+\definecolor{researchInk}{HTML}{1E1E1E}
+% 扩展语义色（统一深浅橙 + 中性灰阶）
+\definecolor{seInk}{HTML}{1E1E1E}
+\definecolor{seMuted}{HTML}{66615C}
+\definecolor{seBlue}{HTML}{D9730D}
+\definecolor{seBlueMid}{HTML}{E88A30}
+\definecolor{seBlueSoft}{HTML}{FEF5E9}
+\definecolor{seTeal}{HTML}{B85D0A}
+\definecolor{seTealSoft}{HTML}{FDF0DF}
+\definecolor{seAmber}{HTML}{F09A43}
+\definecolor{seAmberSoft}{HTML}{FEF5E9}
+\definecolor{seRose}{HTML}{8C4A08}
+\definecolor{seRoseSoft}{HTML}{FBEBD9}
+\definecolor{sePurple}{HTML}{7A4210}
+\definecolor{sePurpleSoft}{HTML}{FAF1E6}
+\definecolor{seSlate}{HTML}{4A4540}
+\definecolor{seBorder}{HTML}{E2D3C3}
+\definecolor{seGrid}{HTML}{EFECE8}
 
 % ---------------------------------------------------------------- 行内代码与列表
 % 行内代码：只在路径分隔符、点号、下划线和驼峰边界处断行，避免把 BigDecimal 拆成 Bi-gDecimal
@@ -102,7 +102,15 @@
 
 % ---------------------------------------------------------------- 截图与子图
 \newcommand{\subcapfont}{\fontsize{9.5bp}{12bp}\selectfont}
-\newcommand{\shot}[2][\linewidth]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.45pt}\fcolorbox{black!25}{white}{\includegraphics[width=\dimexpr#1-0.9pt\relax]{#2}}}}
+\newsavebox{\tjuShotBox}
+\newcommand{\shot}[2][\linewidth]{%
+  \sbox{\tjuShotBox}{\includegraphics[width=#1]{#2}}%
+  \begin{tikzpicture}[baseline=(current bounding box.south)]
+    \clip[rounded corners=2.5pt] (0,0) rectangle (\wd\tjuShotBox,\ht\tjuShotBox);
+    \node[anchor=south west, inner sep=0pt, outer sep=0pt] at (0,0) {\usebox{\tjuShotBox}};
+    \draw[rounded corners=2.5pt, draw=black!10, line width=0.35pt] (0,0) rectangle (\wd\tjuShotBox,\ht\tjuShotBox);
+  \end{tikzpicture}%
+}
 % 并排子图：\subshot{宽度}{文件}{子图说明}（底边对齐，字色纯黑）
 \newcommand{\subshot}[3]{\begin{minipage}[b]{#1}\centering\shot[\linewidth]{#2}\par\vspace{3pt}{\subcapfont #3\par}\end{minipage}}
 % 无边框子图（示意图、用例图）

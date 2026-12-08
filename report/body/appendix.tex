@@ -9,7 +9,7 @@
 \renewcommand{\thelstlisting}{\Alph{chapter}-\arabic{lstlisting}}
 % 附录在目录中只列到附录标题，并用细线与正文分隔
 \addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
-\addtocontents{toc}{\protect\vspace{3.5pt}\protect\noindent\protect\rule{\linewidth}{0.4pt}\protect\vspace{1.5pt}}
+\addtocontents{toc}{\protect\vspace{3.5pt}\protect\noindent\protect\rule{\linewidth}{0.4pt}\protect\par\protect\vspace{1.5pt}}
 
 \chapter{项目范围与工程基线}\label{app:project}
 
@@ -31,7 +31,7 @@
 
 \chapter{质量验证与部署配置}\label{app:tests}
 
-本附录是第~\ref{chap:delivery}~章的补充，依次给出代表性测试套件、TDD 提交追溯、端到端验收用例、缺陷闭环记录、部署入口与环境变量，以及交叉验收对照和部署故障诊断。
+本附录是第~\ref{chap:delivery}~章的补充，依次给出代表性测试套件、TDD 提交追溯、端到端验收用例、缺陷闭环记录、部署入口与环境变量，以及部署运行故障诊断。
 
 \input{body/app_d}
 
@@ -47,6 +47,7 @@
 
 \input{body/app_f}
 
+\clearpage
 \chapter{AI 服务配置与演进事项}\label{app:ai}
 
 本附录是第~\ref{chap:ai}~章的补充，列出运行时 AI 接口、模型与降级方式，以及需求基线与当前实现的差异和后续演进清单。

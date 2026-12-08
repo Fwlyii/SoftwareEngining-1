@@ -1,8 +1,9 @@
+\Needspace{20\baselineskip}
 \chapter{定义项目}\label{chap:definition}
 
 \ChapterEpigraph{夫未战而庙算胜者，得算多也；未战而庙算不胜者，得算少也。多算胜，少算不胜，而况于无算乎！}{《孙子兵法·计篇》}
 
-我们从一笔校园外卖订单出发，梳理四端的分工：顾客关心实付金额和配送进度，商家确认备餐，骑手确认取餐，管理员处理履约异常。这些操作先写进用例，再沿订单拆分到页面、接口和数据，最终形成 \textbf{23 张业务表}与 \textbf{24 个控制器的 135 个接口映射}。本章依次说明产品愿景与敏捷规划（\ref{sec:def-vision} 节）、项目范围与 Product Backlog（\ref{sec:def-scope} 节）、技术架构与风险应对（\ref{sec:def-arch} 节）、数据库设计（\ref{sec:def-db} 节）、详细功能设计（\ref{sec:def-func} 节）、接口设计（\ref{sec:def-api} 节）与用户界面辅助设计（\ref{sec:def-ui} 节）。
+我们从一笔校园外卖订单出发，梳理四端的分工：顾客关心实付金额和配送进度，商家确认备餐，骑手确认取餐，管理员处理履约异常。这些操作先写进用例，再沿订单拆分到页面、接口和数据，最终形成 \textbf{23 张业务表}与 \textbf{24 个控制器的 135 个接口映射}。这一章从产品目标讲起（\ref{sec:def-vision} 节），再依次落到范围和需求清单（\ref{sec:def-scope} 节）、技术架构（\ref{sec:def-arch} 节）、数据库（\ref{sec:def-db} 节）、功能设计（\ref{sec:def-func} 节）、接口（\ref{sec:def-api} 节）和界面（\ref{sec:def-ui} 节）。
 
 \section{产品愿景与敏捷规划}\label{sec:def-vision}
 
@@ -20,8 +21,8 @@
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.90\linewidth]{generated/fig-tqcs-compass.jpg}
-  \caption{项目 TQCS 四维目标罗盘与量化验收基线}\label{fig:tqcs}
+  \includegraphics[width=.80\linewidth]{generated/fig-tqcs-compass.jpg}
+  \caption{项目的 TQCS 目标与验收标准}\label{fig:tqcs}
 \end{figure}
 
 范围和质量最终都落在一笔订单上。外送要经过顾客、商家和骑手，遇到异常还能交给管理员；自取则由顾客直接取餐。服务端负责定价，建单时保存商品和地址快照，用条件更新扣减库存；检查幂等键和当前状态后才继续建单或付款；取消订单后，仍能按原订单号找到资金和积分的变动。文字问答、智能推荐、图片识菜、语音点餐草稿和高德选址作为后续增量，在主流程跑通后接入。
@@ -53,9 +54,9 @@
     \toprule
     \TH{问题} & \TH{本项目的回答} \\
     \midrule
-    Why 为什么做 & 校园午餐订单集中，人工接单易漏地址与规格，需要可追溯的线上闭环 \\
+    Why 为什么做 & 校园午餐订单集中，人工接单易漏地址与规格，需要一条可追溯的线上流程 \\
     What 做什么 & 四端协同的校园外卖平台，附带资产优惠、地图选址与 AI 点餐 \\
-    When 何时完成 & 9 月 1--19 日三轮 Sprint，M1--M4 四个里程碑，9 月下旬完成交叉验收与归档 \\
+    When 何时完成 & 11 月 1--19 日三轮 Sprint，M1--M4 四个里程碑，11 月下旬完成验收归档 \\
     Who 谁负责 & PO 赵紫怡、SM 李承文、前端范文丽、QA 仲禹潼，职责见表~\ref{tab:team-matrix} \\
     Where 在哪里 & 本地与容器化环境（Docker Compose + Nginx），支持云端演示隧道 \\
     How 怎么做 & Scrum 迭代 + TDD，Vue 3 / Spring Boot / MySQL 8，服务端计价与条件更新 \\
@@ -66,7 +67,7 @@
 
 \subsection{迭代周期与 Scrum 机制}
 
-功能按 Scrum 分为三轮，每轮产出一个可试用的增量。\textbf{Sprint 1} 完成需求模型和顾客下单；\textbf{Sprint 2} 接入商家履约、骑手配送和资产，让顾客下的单可以继续往下走；\textbf{Sprint 3} 加上平台治理、AI 和高德地图，并集中回归、跨组验收和归档文档。上一轮遗留的问题带回下一次规划会。
+功能按 Scrum 分为三轮，每轮产出一个可试用的增量。\textbf{Sprint 1} 完成需求模型和顾客下单；\textbf{Sprint 2} 接入商家履约、骑手配送和资产，让顾客下的单可以继续往下走；\textbf{Sprint 3} 加上平台治理、AI 和高德地图，并集中回归、四端实机验收和归档文档。上一轮遗留的问题带回下一次规划会。
 
 每轮开始时，规划会拆分 Sprint Backlog，先说清楚由哪个角色使用、调用哪些字段、遇到异常怎么办。开发中在飞书和短会上同步，收尾时演示功能，再讨论需要调整的做法。采用 TDD 的任务按“红—绿—重构”推进，自动化测试通过并经 SM 审查合并后再更新飞书。我们同时按 CMM 已定义级的要求记录需求、计划和验证结果，就绪与完成的判定条件见附录表~\ref{tab:dor-dod}。
 
@@ -74,13 +75,11 @@
 
 \subsection{项目范围界定}
 
-\begin{wrapfigure}[13]{r}{0.45\linewidth}
-  \vspace{-8pt}
+\begin{figure}[!htb]
   \centering
-  \includegraphics[width=\linewidth]{srs/01-system-context.png}
+  \includegraphics[width=.72\linewidth]{srs/01-system-context.png}
   \caption{系统上下文边界与外部依赖}\label{fig:def-context}
-  \vspace{-6pt}
-\end{wrapfigure}
+\end{figure}
 
 图~\ref{fig:def-context} 给出了系统与外部服务的交界。平台自身维护\textbf{前端 SPA、Spring Boot 业务服务和 MySQL 8} 三部分；上传的图片写入后端本地目录，通过 \code{/uploads/} 访问。外部能力各接一家服务商：文字问答接入 DeepSeek，视觉和语音识别接入 DashScope，选址与距离由高德地图提供。
 
@@ -133,7 +132,7 @@
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.94\linewidth]{generated/fig-arch-stack.jpg}
+  \includegraphics[width=.84\linewidth]{generated/fig-arch-stack.jpg}
   \caption{五层技术架构、安全鉴权柱与外部服务隔离舱}\label{fig:def-arch}
 \end{figure}
 

@@ -37,25 +37,32 @@ FP_REG = FontProperties(fname=F_REG_PATH)
 FP_BOLD = FontProperties(fname=F_BOLD_PATH)
 
 # =====================================================================
-# ZhiWei-Grade Monochrome-Anchored Academic Palette (TianDa Blue Focal)
+# Balanced Academic Palette (Orange Focal + Restrained Slate-Blue & Sage)
 # =====================================================================
-INK        = "#181C24"   # Near-black primary series / titles / high-emphasis
-CHARCOAL   = "#2F3640"   # Dark neutral spines / charcoal bars
-GRAY_DARK  = "#5A626E"   # Secondary labels / dark neutral series
-GRAY_MID   = "#8D95A1"   # Dashed ideal baselines / subtle pointers
-GRAY_LIGHT = "#C6CCD4"   # Phase dividers / muted secondary bars
-GRAY_BAND  = "#F2F4F7"   # Whisper-pale neutral reference band
-GRID       = "#ECEEF2"   # Ultra-fine subtle paper grid
+INK        = "#1E232A"   # Near-black primary titles / high-emphasis
+CHARCOAL   = "#343B44"   # Dark neutral spines / text
+GRAY_DARK  = "#5B626D"   # Secondary labels / dark neutral series
+GRAY_MID   = "#8E96A2"   # Dashed ideal baselines / subtle pointers
+GRAY_LIGHT = "#C9CFD8"   # Phase dividers / muted secondary bars
+GRAY_BAND  = "#F3F5F8"   # Whisper-pale neutral reference band
+GRID       = "#ECEFF3"   # Ultra-fine subtle paper grid
 
-BLUE       = "#00558C"   # Primary scholarly signature (TianDa Blue)
-BLUE_MID   = "#3E7AA6"   # Mid cool steel blue
-BLUE_LIGHT = "#83AFCF"   # Soft ice-steel blue
-BLUE_PALE  = "#E9F1F7"   # Subtle cool tint
+BLUE       = "#D9730D"   # Primary signature RT-EXPO-FT Academic Orange
+BLUE_MID   = "#EB9234"   # Mid warm amber
+BLUE_LIGHT = "#F5BF84"   # Soft apricot
+BLUE_PALE  = "#FEF5E9"   # Warm cream wash
 
-# Ultra-restrained desaturated bronze — ONLY for secondary semantic contrast (e.g. test vs prod)
-BRONZE     = "#9A673A"
-BRONZE_MID = "#C1966E"
-BRONZE_BG  = "#F8F3EE"
+# Restrained complementary academic tones for clear multi-series hierarchy
+SLATE      = "#1F4E78"   # Deep Academic Slate-Blue (cool anchor)
+SLATE_MID  = "#4A82AE"   # Steel Blue
+SLATE_SOFT = "#EEF4F9"   # Pale cool wash
+SAGE       = "#2E7D6B"   # Muted Sage-Teal (3rd semantic category)
+SAGE_MID   = "#5DA696"   # Soft Sage
+SAGE_SOFT  = "#EEF6F4"   # Pale sage wash
+
+BRONZE     = SLATE
+BRONZE_MID = SLATE_MID
+BRONZE_BG  = SLATE_SOFT
 
 plt.rcParams.update({
     "pdf.fonttype": 42,
@@ -107,7 +114,7 @@ def make_backlog_donut():
 
     # Monochrome-anchored TianDa Blue hierarchy (P0=Blue, P1=Charcoal, P2=Muted Gray-Bronze)
     inner_vals = [78, 30, 5]
-    inner_colors = [BLUE, CHARCOAL, BRONZE]
+    inner_colors = [BLUE, SLATE, SAGE]
     outer_vals = [39, 15, 14, 10, 16, 9, 5, 5]
     outer_labels = [
         "顾客点餐与认证\n39点 (34.5%)",
@@ -120,9 +127,9 @@ def make_backlog_donut():
         "识菜/语音\n5点",
     ]
     outer_colors = [
-        "#125C90", "#3578A7", "#629AC0", "#95BCDA",
-        "#4A525D", "#727A85", "#9AA1AC",
-        BRONZE_MID,
+        "#B55609", "#D9730D", "#EB9138", "#F6BA7C",
+        "#1F4E78", "#4A82AE", "#8CB4D3",
+        SAGE_MID,
     ]
 
     wedges_out, _ = ax1.pie(
@@ -172,8 +179,8 @@ def make_backlog_donut():
     p2 = np.array([9, 0, 0])
     h = 0.45
     ax2.barh(y, p0, height=h, color=BLUE, label="P0 必选 (78 点)")
-    ax2.barh(y, p1, left=p0, height=h, color=CHARCOAL, label="P1 应选 (31 点)")
-    ax2.barh(y, p2, left=p0+p1, height=h, color=GRAY_LIGHT, label="P2 可选 (9 点)")
+    ax2.barh(y, p1, left=p0, height=h, color=SLATE, label="P1 应选 (31 点)")
+    ax2.barh(y, p2, left=p0+p1, height=h, color=SAGE, label="P2 可选 (9 点)")
 
     totals = p0 + p1 + p2
     days = ["7 天", "5 天", "7 天"]
@@ -183,7 +190,7 @@ def make_backlog_donut():
         if p1[i] >= 10:
             ax2.text(p0[i] + p1[i]/2, y[i], f"{p1[i]}", ha="center", va="center", color="white", fontproperties=fp(7.8, True))
         if p2[i] >= 6:
-            ax2.text(p0[i] + p1[i] + p2[i]/2, y[i], f"{p2[i]}", ha="center", va="center", color=INK, fontproperties=fp(7.8, True))
+            ax2.text(p0[i] + p1[i] + p2[i]/2, y[i], f"{p2[i]}", ha="center", va="center", color="white", fontproperties=fp(7.8, True))
         ax2.text(totals[i] + 1.1, y[i], f"{totals[i]} 点 · {days[i]}", ha="left", va="center",
                  color=INK, fontproperties=fp(7.8))
 
@@ -248,7 +255,7 @@ def make_sprint_burndown(name, dates, actual, total_h, callout):
     ax.set_ylim(-total_h * 0.05, total_h * 1.15)
     ax.set_xlim(-0.22, len(dates) - 0.65)
     ax.set_ylabel("剩余工时 (h)", fontproperties=fp(8.0), color=GRAY_DARK)
-    ax.set_xlabel("日期（9 月）", fontproperties=fp(8.0), color=GRAY_DARK)
+    ax.set_xlabel("日期（11 月）", fontproperties=fp(8.0), color=GRAY_DARK)
     style_axes(ax, grid_axis="both")
     ax.legend(loc="upper right", frameon=False, prop=fp(7.5), handlelength=1.8)
     save(fig, name)
@@ -257,19 +264,19 @@ def make_sprint_burndown(name, dates, actual, total_h, callout):
 def make_all_sprint_burndowns():
     make_sprint_burndown(
         "burndown-s1.pdf",
-        ["9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7"],
+        ["11.1", "11.2", "11.3", "11.4", "11.5", "11.6", "11.7"],
         [80, 70, 54, 45, 42, 22, 0], 80,
         {"idx": 4, "text": "快照与自取修复 (42 h)", "xytext": (4.55, 62), "ha": "center"}
     )
     make_sprint_burndown(
         "burndown-s2.pdf",
-        ["9.8", "9.9", "9.10", "9.11", "9.12"],
+        ["11.8", "11.9", "11.10", "11.11", "11.12"],
         [68, 54, 42, 20, 0], 68,
         {"idx": 2, "text": "事务与样式隔离 (42 h)", "xytext": (2.38, 55), "ha": "center"}
     )
     make_sprint_burndown(
         "burndown-s3.pdf",
-        ["9.13", "9.14", "9.15", "9.16", "9.17", "9.18", "9.19"],
+        ["11.13", "11.14", "11.15", "11.16", "11.17", "11.18", "11.19"],
         [82, 68, 48, 26, 14, 6, 0], 82,
         {"idx": 2, "text": "M3 封板 (48 h)", "xytext": (3.45, 60), "ha": "center"}
     )
@@ -289,7 +296,7 @@ def make_wbs_treemap():
     ax.text(2.4, 40.4, "三级工作分解面积图（WBS）", va="center", ha="left",
             fontproperties=fp(9.4, True), color="white")
     ax.text(97.6, 40.4, "基准 230 h · 实际 238 h (+3.48%) · 118 故事点 · 15 子模块",
-            va="center", ha="right", fontproperties=fp(7.5), color="#D6DCE4")
+            va="center", ha="right", fontproperties=fp(7.5), color="#FDE9D2")
 
     gap = 1.6
     avail_w = 99.0 - 2 * gap
@@ -298,7 +305,7 @@ def make_wbs_treemap():
             "title": "WBS-1.0 基础设施与核心下单",
             "meta": "80 h (34.8%) · Sprint 1 · 42 点",
             "w": avail_w * (80 / 230.0),
-            "color": BLUE, "soft": "#F6F9FC", "ec": "#BACFE0",
+            "color": SLATE, "soft": "#F1F6FA", "ec": "#BDD1E3",
             "items": [
                 ("1.1  SRS 与 17 张建模图", "T101", 10),
                 ("1.2  elm_v2.sql 与增量迁移", "T102", 8),
@@ -311,7 +318,7 @@ def make_wbs_treemap():
             "title": "WBS-2.0 履约、配送与资产",
             "meta": "68 h (29.6%) · Sprint 2 · 40 点",
             "w": avail_w * (68 / 230.0),
-            "color": CHARCOAL, "soft": "#F7F8FA", "ec": "#C9CFD8",
+            "color": SAGE, "soft": "#F1F8F6", "ec": "#B8D9D0",
             "items": [
                 ("2.1 商家接单出餐", "T201", 14),
                 ("2.2 骑手乐观锁抢单", "T202", 14),
@@ -324,7 +331,7 @@ def make_wbs_treemap():
             "title": "WBS-3.0 治理、AI 与交付",
             "meta": "82 h (35.7%) · Sprint 3 · 36 点",
             "w": avail_w * (82 / 230.0),
-            "color": BLUE_MID, "soft": "#F6F9FC", "ec": "#C1D3E2",
+            "color": BLUE, "soft": "#FEF6EC", "ec": "#ECC9A4",
             "items": [
                 ("3.1  管理员审核与异常仲裁", "T301", 14),
                 ("3.2  多模态 AI 与熔断降级", "T302–303", 16),
@@ -343,7 +350,7 @@ def make_wbs_treemap():
         ax.add_patch(FancyBboxPatch((x_cur + 0.15, 30.3), cw - 0.3, 5.3, boxstyle="round,pad=0.1,rounding_size=0.65",
                                     fc=c["color"], ec="none"))
         ax.text(x_cur + cw/2, 33.7, c["title"], ha="center", va="center", fontproperties=fp(8.0, True), color="white")
-        ax.text(x_cur + cw/2, 31.5, c["meta"], ha="center", va="center", fontproperties=fp(6.9), color="#E6ECF2")
+        ax.text(x_cur + cw/2, 31.5, c["meta"], ha="center", va="center", fontproperties=fp(6.9), color="#FDEBD7")
 
         tot_h = sum(it[2] for it in c["items"])
         y_top = 29.4
@@ -382,9 +389,9 @@ def make_member_hours():
     h = 0.50
 
     # ZhiWei monochrome-anchored TianDa Blue ramp: Ink Charcoal + TianDa Blue + Soft Steel Blue
-    ax1.barh(y, s1, height=h, color=CHARCOAL, label="Sprint 1 (82.5 h)")
-    ax1.barh(y, s2, left=s1, height=h, color=BLUE, label="Sprint 2 (70.0 h)")
-    ax1.barh(y, s3, left=s1+s2, height=h, color=BLUE_LIGHT, label="Sprint 3 (85.5 h)")
+    ax1.barh(y, s1, height=h, color=SLATE, label="Sprint 1 (82.5 h)")
+    ax1.barh(y, s2, left=s1, height=h, color=SAGE, label="Sprint 2 (70.0 h)")
+    ax1.barh(y, s3, left=s1+s2, height=h, color=BLUE, label="Sprint 3 (85.5 h)")
 
     ax1.axvline(59.5, color=GRAY_DARK, linestyle="--", linewidth=0.95, zorder=5)
     ax1.text(60.4, 3.48, "均值 59.5 h", fontproperties=fp(7.3), color=GRAY_DARK, va="center")
@@ -407,7 +414,7 @@ def make_member_hours():
 
     vals = [68.0, 63.0, 56.0, 51.0]
     names = ["李承文\n28.6%", "范文丽\n26.5%", "赵紫怡\n23.5%", "仲禹潼\n21.4%"]
-    cols = [BLUE, CHARCOAL, BLUE_MID, GRAY_LIGHT]
+    cols = [BLUE, SLATE, SAGE, GRAY_MID]
     wedges, _ = ax2.pie(vals, radius=0.95, startangle=90, counterclock=False, colors=cols,
                         wedgeprops=dict(width=0.33, edgecolor="white", linewidth=1.5))
     ax2.text(0, 0.08, "238.0 h", ha="center", va="center", fontproperties=fp(11.0, True), color=INK)
@@ -470,7 +477,7 @@ def make_story_burndown():
     ax.set_xticks(range(1, 20, 2))
     ax.set_xlim(0.6, 19.6)
     ax.set_ylim(-5, 134)
-    ax.set_xlabel("日期（9 月）", fontproperties=fp(8.0), color=GRAY_DARK)
+    ax.set_xlabel("日期（11 月）", fontproperties=fp(8.0), color=GRAY_DARK)
     ax.set_ylabel("剩余故事点", fontproperties=fp(8.0), color=GRAY_DARK)
     style_axes(ax, grid_axis="both")
     ax.legend(loc="upper right", bbox_to_anchor=(0.99, 0.90), frameon=False, prop=fp(7.5), handlelength=1.8)
@@ -486,7 +493,7 @@ def make_evm_dashboard():
 
     # Panel (a): Cumulative PV / EV / AC — 3 crystal-clear academic series
     x = np.array([0, 1, 2, 3])
-    labels = ["9.1 启动", "Sprint 1 末", "Sprint 2 末", "Sprint 3 末"]
+    labels = ["11.1 启动", "Sprint 1 末", "Sprint 2 末", "Sprint 3 末"]
     pv = np.array([0, 80.0, 148.0, 230.0])
     ev = np.array([0, 81.9, 159.8, 230.0])
     ac = np.array([0, 82.5, 152.5, 238.0])
@@ -534,12 +541,12 @@ def make_evm_dashboard():
         ax2.text(cps[i]-off, spi[i]+dy_s, f"{spi[i]:.2f}", ha="center",
                  va="bottom" if spi[i] >= 1.0 else "top", fontproperties=fp(7.5, True), color=BLUE)
 
-        ax2.plot([cps[i]+off, cps[i]+off], [1.0, cpi[i]], color=INK, lw=1.55, zorder=3)
-        ax2.plot([cps[i]+off], [cpi[i]], marker="s", ms=4.5, color=INK,
-                 mfc=INK, mec="white", mew=0.45, zorder=4, label="CPI 成本绩效" if i == 0 else None)
+        ax2.plot([cps[i]+off, cps[i]+off], [1.0, cpi[i]], color=SLATE, lw=1.55, zorder=3)
+        ax2.plot([cps[i]+off], [cpi[i]], marker="s", ms=4.5, color=SLATE,
+                 mfc=SLATE, mec="white", mew=0.45, zorder=4, label="CPI 成本绩效" if i == 0 else None)
         dy_c = 0.008 if cpi[i] >= 1.0 else -0.009
         ax2.text(cps[i]+off, cpi[i]+dy_c, f"{cpi[i]:.2f}", ha="center",
-                 va="bottom" if cpi[i] >= 1.0 else "top", fontproperties=fp(7.5, True), color=INK)
+                 va="bottom" if cpi[i] >= 1.0 else "top", fontproperties=fp(7.5, True), color=SLATE)
 
     ax2.set_xticks(cps)
     ax2.set_xticklabels(cp_lbl, fontproperties=fp(7.9))
@@ -563,7 +570,7 @@ def make_risk_quadrant():
     C_grid, P_grid = np.meshgrid(np.linspace(0.5, 3.55, 220), np.linspace(0.05, 0.92, 180))
     RE_grid = P_grid * C_grid
     # Whisper-clean monochromatic white -> pale cool gray (NO yellow/brown heatmap smudge!)
-    cmap = LinearSegmentedColormap.from_list("re_mono", ["#FFFFFF", "#F8FAFC", "#EEF2F7", "#E1E8F0"])
+    cmap = LinearSegmentedColormap.from_list("re_mono", ["#FFFFFF", "#FFF9F2", "#FEF2E2", "#FBE4C8"])
     ax.imshow(RE_grid, origin="lower", extent=[0.5, 3.55, 0.05, 0.92], aspect="auto", cmap=cmap, alpha=0.85, zorder=0)
 
     cs = ax.contour(C_grid, P_grid, RE_grid, levels=[0.5, 1.0, 1.5, 2.0],
@@ -577,13 +584,13 @@ def make_risk_quadrant():
         ax.axhline(yv, color="white", lw=1.1, zorder=1)
 
     groups = [
-        {"C": 3.0, "P": 0.70, "n": 1, "col": INK,
+        {"C": 3.0, "P": 0.70, "n": 1, "col": "#B83B28",
          "title": "R001 · 接口与状态", "ids": "RE = 2.1（第一优先）", "dx": -0.18, "dy": 0.135, "ha": "right"},
         {"C": 2.0, "P": 0.70, "n": 2, "col": BLUE,
          "title": "R005, R009 · 模型/合并", "ids": "RE = 1.4（持续监控）", "dx": -0.22, "dy": 0.0, "ha": "right"},
-        {"C": 3.0, "P": 0.40, "n": 6, "col": BLUE_MID,
+        {"C": 3.0, "P": 0.40, "n": 6, "col": SLATE,
          "title": "R002–004, 007, 010–011", "ids": "RE = 1.2（交易并发防线）", "dx": -0.02, "dy": -0.22, "ha": "center"},
-        {"C": 2.0, "P": 0.40, "n": 3, "col": GRAY_DARK,
+        {"C": 2.0, "P": 0.40, "n": 3, "col": SAGE,
          "title": "R006, R008, R012", "ids": "RE = 0.8（降级兜底）", "dx": -0.10, "dy": -0.22, "ha": "center"},
     ]
 
@@ -597,7 +604,7 @@ def make_risk_quadrant():
             xy=(g["C"], g["P"]),
             xytext=(g["C"] + g["dx"], g["P"] + g["dy"]),
             ha=g["ha"], va="center", fontproperties=fp(7.5), color=INK,
-            bbox=dict(fc="#FAFBFD", ec="none", pad=1.2, alpha=0.86),
+            bbox=dict(fc="#FFFBF6", ec="none", pad=1.2, alpha=0.86),
             arrowprops=dict(arrowstyle="-", color=GRAY_MID, lw=0.75, shrinkA=3, shrinkB=13),
             zorder=6,
         )
@@ -627,9 +634,9 @@ def make_loc_composition():
     fig.subplots_adjust(wspace=0.44)
 
     inner_vals = [34860, 5941]
-    inner_cols = [BLUE, CHARCOAL]
+    inner_cols = [BLUE, SLATE]
     outer_vals = [18628, 11796, 1857, 1330, 1249, 4172, 1769]
-    outer_cols = ["#125C90", "#387BA9", "#6B9EC3", "#9BC0DC", "#C5D9EA", "#444C57", "#8D95A1"]
+    outer_cols = ["#B55609", "#D9730D", "#EB9234", "#F4B46A", "#F9D2A2", SLATE, SLATE_MID]
 
     w_out, _ = ax1.pie(outer_vals, radius=1.02, startangle=90, counterclock=False,
                        colors=outer_cols, wedgeprops=dict(width=0.26, edgecolor="white", lw=1.15))
@@ -668,7 +675,7 @@ def make_loc_composition():
     files = [14, 14, 28, 45, 55, 236, 55]
     is_test = [False, False, True, False, True, False, False]
     y = np.arange(len(cats))
-    bar_cols = [CHARCOAL if t else BLUE for t in is_test]
+    bar_cols = [SLATE if t else BLUE for t in is_test]
 
     ax2.barh(y, [v/1000 for v in locs], height=0.54, color=bar_cols, alpha=0.92)
     for i, (v, f) in enumerate(zip(locs, files)):
@@ -681,7 +688,7 @@ def make_loc_composition():
     ax2.set_xlabel("非空代码规模 (KLOC)   [测产比 17.0%]", fontproperties=fp(7.9), color=GRAY_DARK)
     style_axes(ax2, grid_axis="x")
     p_prod = mpatches.Patch(color=BLUE, label="生产代码 (34.9 KLOC)")
-    p_test = mpatches.Patch(color=CHARCOAL, label="测试代码 (5.9 KLOC)")
+    p_test = mpatches.Patch(color=SLATE, label="测试代码 (5.9 KLOC)")
     ax2.legend(handles=[p_prod, p_test], loc="lower right", frameon=False, prop=fp(7.3))
     ax2.set_title("(b) 七类代码模块规模与文件数分布", fontproperties=fp(8.8, True), pad=5)
 
@@ -707,11 +714,11 @@ def make_test_coverage():
         "前端导航与安全契约",
     ]
     counts = [74, 78, 82, 106, 49, 84, 102]
-    colors = [BLUE, BLUE, BLUE, BLUE, CHARCOAL, CHARCOAL, CHARCOAL]
+    colors = [BLUE, BLUE, BLUE, BLUE, SLATE, SLATE, SLATE]
     y = np.array([0, 1, 2, 3, 4.55, 5.55, 6.55])
 
     ax1.axhline(3.78, color=GRAY_LIGHT, linestyle="--", lw=0.8)
-    ax1.text(119, 3.96, "前端 · 235 项", ha="right", va="bottom", fontproperties=fp(7.2, True), color=CHARCOAL)
+    ax1.text(119, 3.96, "前端 · 235 项", ha="right", va="bottom", fontproperties=fp(7.2, True), color=SLATE)
     ax1.text(119, 3.60, "后端 · 340 项", ha="right", va="top", fontproperties=fp(7.2, True), color=BLUE)
 
     ax1.barh(y, counts, height=0.48, color=colors, alpha=0.92)
@@ -726,11 +733,11 @@ def make_test_coverage():
     style_axes(ax1, grid_axis="x")
 
     ax2.pie([340, 235], radius=0.92, startangle=90, counterclock=False,
-            colors=[BLUE, CHARCOAL], wedgeprops=dict(width=0.31, edgecolor="white", lw=1.5))
+            colors=[BLUE, SLATE], wedgeprops=dict(width=0.31, edgecolor="white", lw=1.5))
     ax2.text(0, 0.12, "575", ha="center", va="center", fontproperties=fp(12.5, True), color=INK)
-    ax2.text(0, -0.15, "100% 通过", ha="center", va="center", fontproperties=fp(7.1, True), color=BLUE)
+    ax2.text(0, -0.15, "100% 通过", ha="center", va="center", fontproperties=fp(7.1, True), color=SAGE)
     ax2.text(0, -1.24, "后端 340 (59.1%)\n53 个测试类", ha="center", va="top", fontproperties=fp(7.2, True), color=BLUE)
-    ax2.text(0, 1.18, "前端 235 (40.9%)\n28 个测试文件", ha="center", va="bottom", fontproperties=fp(7.2, True), color=CHARCOAL)
+    ax2.text(0, 1.18, "前端 235 (40.9%)\n28 个测试文件", ha="center", va="bottom", fontproperties=fp(7.2, True), color=SLATE)
     ax2.set_xlim(-1.15, 1.15)
     ax2.set_ylim(-1.68, 1.62)
     ax2.set_aspect("equal")
@@ -746,15 +753,15 @@ def make_git_daily():
     fig, ax = plt.subplots(figsize=(6.85, 2.30))
     days_active = [1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 14, 15, 16]
     counts      = [1, 60, 5, 21, 13, 35, 20, 14, 19, 25, 15, 28, 9]
-    bar_cols = [CHARCOAL if d <= 7 else (BLUE if d <= 12 else BLUE_LIGHT) for d in days_active]
+    bar_cols = [SLATE if d <= 7 else (SAGE if d <= 12 else BLUE) for d in days_active]
 
     # Clean vertical dotted Sprint boundaries (NO pastel background stripes!)
     for xv in [7.5, 12.5, 19.5]:
         ax.axvline(xv, color=GRAY_LIGHT, linestyle=":", linewidth=0.95, zorder=1)
-    ax.text(4.0, 69.5, "Sprint 1 (135 次)", ha="center", fontproperties=fp(7.3, True), color=CHARCOAL)
-    ax.text(10.0, 69.5, "Sprint 2 (78 次)", ha="center", fontproperties=fp(7.3, True), color=BLUE)
-    ax.text(16.0, 69.5, "Sprint 3 (52 次)", ha="center", fontproperties=fp(7.3, True), color=BLUE_MID)
-    ax.text(23.6, 33, "9.17–9.27\n回归验证与\n报告归档", ha="center", va="center",
+    ax.text(4.0, 69.5, "Sprint 1 (135 次)", ha="center", fontproperties=fp(7.3, True), color=SLATE)
+    ax.text(10.0, 69.5, "Sprint 2 (78 次)", ha="center", fontproperties=fp(7.3, True), color=SAGE)
+    ax.text(16.0, 69.5, "Sprint 3 (52 次)", ha="center", fontproperties=fp(7.3, True), color=BLUE)
+    ax.text(23.6, 33, "11.17–11.27\n回归验证与\n报告归档", ha="center", va="center",
             fontproperties=fp(7.1), color=GRAY_MID)
 
     ax.bar(days_active, counts, width=0.62, color=bar_cols, alpha=0.92, zorder=3)
@@ -765,7 +772,7 @@ def make_git_daily():
     ax.set_xticks(range(1, 28, 2))
     ax.set_xlim(0.2, 27.6)
     ax.set_ylim(0, 76)
-    ax.set_xlabel("日期（2026 年 9 月，合计 265 次提交）", fontproperties=fp(7.9), color=GRAY_DARK)
+    ax.set_xlabel("日期（2026 年 11 月，合计 265 次提交）", fontproperties=fp(7.9), color=GRAY_DARK)
     ax.set_ylabel("单日提交次数", fontproperties=fp(7.9), color=GRAY_DARK)
     style_axes(ax, grid_axis="y")
 

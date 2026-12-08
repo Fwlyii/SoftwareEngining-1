@@ -44,14 +44,14 @@
 \end{table}
 
 \begingroup
-\renewcommand{\reporttablesize}{\linespread{1}\fontsize{10.5bp}{12.5bp}\selectfont\renewcommand{\arraystretch}{1.03}}
-\setlength{\LTpre}{3pt}
-\setlength{\LTpost}{4pt}
+\renewcommand{\reporttablesize}{\linespread{1}\fontsize{10.5bp}{12.2bp}\selectfont\renewcommand{\arraystretch}{1.00}}
+\setlength{\LTpre}{2pt}
+\setlength{\LTpost}{3pt}
 \Needspace{6\baselineskip}
 \section{缺陷驱动开发与内部验收}
 表~\ref{tab:tdd-trace} 按缺陷主题列出三步提交。四端实机检查与缺陷修复分别按原用例编号和缺陷编号记录。
 
-\begin{longtable}{L{.205\linewidth}L{.145\linewidth}L{.183\linewidth}L{.137\linewidth}L{.268\linewidth}}
+\begin{longtable}{L{.205\linewidth}L{.145\linewidth}L{.183\linewidth}L{.137\linewidth}L{.264\linewidth}}
 \caption{仓库典型 TDD（红--绿--重构）缺陷驱动提交追溯表}\label{tab:tdd-trace}\\
 \toprule
 \textbf{回归专题} & \textbf{RED（失败）} & \textbf{GREEN（通过）} & \textbf{REFACTOR} & \textbf{固化的工程不变量} \\
@@ -79,7 +79,7 @@ AI 与页面返回规则 & \code{06780ac} & \code{12c3d6e} & \code{d319c5e} & �
 \bottomrule
 \endfoot
 E2E-01 & 四端登录与路由隔离 & 分别使用 \code{demo_user}/\code{demo_merchant}/\code{demo_rider}/\code{demo_admin} 登录。跨端访问受保护路由时\mbox{自动重定向。} & 通过 & 图~\ref{fig:def-ui-auth} \\
-E2E-02 & 游客浏览与店铺休息拦截 & 未登录访问 \code{/index} 与 \code{/businessInfo}。查看在售库存，休息状态店铺禁用下单按钮。 & 通过 & 图~\ref{fig:def-ui-customer} \\
+E2E-02 & 游客浏览与店铺休息拦截 & 未登录访问 \code{/index} 与 \code{/businessInfo}。查看在售库存，休息店铺不能下单。 & 通过 & 图~\ref{fig:def-ui-customer} \\
 E2E-03 & 购物车加购与订单快照 & 加购菜品进入 \code{/cart} 结算。查看 \code{/listDetail} 验证下单菜名快照、单价与状态时间线。 & 通过 & 图~\ref{fig:def-ui-customer} \\
 E2E-04 & 钱包资产与主题持久化 & 查看余额 \yen 100.00、1200 积分与 2 张红包。切换“薄荷青”主题后刷新，主题仍生效。 & 通过 & 图~\ref{fig:def-ui-customer} \\
 E2E-05 & 商家工作台、菜品与接单 & 登录 \code{demo_merchant} 查看店铺列表、菜品库存分类管理、订单面板及顾客评价回复。 & 通过 & 图~\ref{fig:def-ui-merchant} \\
@@ -111,12 +111,13 @@ BUG-07 & 骑手并发领取同一任务时发生覆盖 & 原更新缺少状态�
 BUG-08 & 游客访问分类店铺页触发加载异常 & 店铺分类接口未向匿名端放行\mbox{或字段缺失} & 提交 \code{52be48e} 修复游客浏览与商家分类加载。 \\
 BUG-09 & 下单页未配置高德密钥时地址选择阻塞 & 地图选址组件\newline 强依赖在线\newline JS API 初始化 & 提交 \code{74e8dbc} 修复离线区域选择与无密钥文本地址降级。 \\
 BUG-10 & 登录页重构样式污染其他路由背景 & 全局样式未做组件作用域或类名隔离 & 提交 \code{7460b46} 移除跨组件全局背景覆盖并新增视觉回归。 \\
-BUG-11 & 管理员用户检索快速输入出现旧响应\mbox{覆盖新结果} & 异步列表请求未做竞态序号丢弃处理 & 提交请求时序保护并由 \mbox{\code{adminAccountApi.test.mjs} 锁定。} \\
+BUG-11 & 管理员用户检索快速输入出现旧响应\mbox{覆盖新结果} & 异步列表请求未做竞态序号丢弃处理 & 提交请求时序保护并由 \code{adminAccountApi.test.mjs} 锁定。 \\
 BUG-12 & AI 悬浮球在小视口下超出统一页面壳层边界 & 固定定位参考系脱离共享容器宽度 & 提交 \code{48fd4e3} 收敛至页面壳层内部并新增布局测试。 \\
 \end{longtable}
 
 \endgroup
 
+\Needspace{14\baselineskip}
 \section{部署入口与环境变量}
 按下面的地址访问本机服务，使用独立会话切换角色。故障诊断见表~\ref{tab:deploy-troubleshoot}。
 
@@ -143,7 +144,7 @@ MySQL 8 数据库 & \code{127.0.0.1:13306}（库 \code{elm_v2}） & 持久化存
 \toprule
 \textbf{环境变量} & \textbf{默认值 / 示例} & \textbf{作用域与缺失降级说明} \\
 \midrule
-\code{JWT_SECRET} & 由 \mbox{\code{ensure-demo-env.sh} 生成} & 必填。后端 JWT 令牌签名密钥，禁止提交至代码仓库。 \\
+\code{JWT_SECRET} & 由 \code{ensure-demo-env.sh} 生成 & 必填。后端 JWT 令牌签名密钥，禁止提交至代码仓库。 \\
 \code{APP_DEMO_ENABLED} & \code{false}（演示环境为 \code{true}） & 控制模拟钱包充值、模拟支付与体验会员接口开关。 \\
 \code{DEEPSEEK_API_KEY} & 空（按需注入） & 启用 AI 文字客服外部模型。未配置时自动降级为本地规则与帮助问答。 \\
 \code{DASHSCOPE_API_KEY} / \code{DASHSCOPE_BASE_URL} & 空（按需注入） & 启用 \code{qwen-vl-plus} 图片识菜与 \code{qwen3-asr-flash} 语音草稿。未配置时返回 503 并禁用入口。 \\
@@ -155,25 +156,9 @@ MySQL 8 数据库 & \code{127.0.0.1:13306}（库 \code{elm_v2}） & 持久化存
 \endgroup
 
 
-\section{交叉验收与部署诊断}
+\section{部署运行故障诊断}
 
-表~\ref{tab:cross-cases} 把 9 月 16 日的跨组验收与 \code{sep-elm} 的需求编号对应，表~\ref{tab:deploy-troubleshoot} 汇总部署运行中的常见故障与处理办法。
-
-\begin{table}[H]
-\centering
-\caption{跨组交叉验收与需求编号对照}\label{tab:cross-cases}
-\ReportTableStyleCompact\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}L{.195\linewidth}L{.182\linewidth}L{.315\linewidth}L{.248\linewidth}@{}}
-\toprule
-\textbf{需求编号} & \textbf{模块与账号} & \textbf{验收操作} & \textbf{结果与证据} \\
-\midrule
-FR-USER-01/03/04 & 用户注册、登录与资料（用户 A） & 验证注册防重、错误密码统一拒绝提示、密码长度边界校验与个人资料持久化保存。 & 主流程通过，见图~\ref{fig:cross-customer} \\
-FR-BIZ/FOOD & 营业状态与商家端（用户 C） & 验证首页店铺展示与休息状态标签、商家工作台与\mbox{店铺资料更新。} & 通过，见图~\ref{fig:cross-merchant} \\
-\mbox{FR-CART-01 至 04} & 购物车增删、分组与隔离 & 验证正常加购、按店分组、指定店铺清空、超库存数量回退及用户 B 的购物车数据隔离。 & 页面主流程通过，见图~\ref{fig:cross-customer}、\ref{fig:cross-merchant} \\
-FR-ORDER-01/04/05 & 订单创建、\mbox{取消与查询} & 验证生成新订单、待处理订单自助取消及用户 B 的\mbox{订单数据隔离。} & 通过，见图~\ref{fig:cross-customer} \\
-\bottomrule
-\end{tabular}
-\end{table}
+表~\ref{tab:deploy-troubleshoot} 汇总部署运行中的常见故障与标准排查处理办法。
 
 \begin{table}[H]
 \centering

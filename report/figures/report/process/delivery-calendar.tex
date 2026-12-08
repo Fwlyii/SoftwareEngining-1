@@ -3,10 +3,10 @@
     date/.style={font=\scriptsize,inner sep=1pt},
     stage/.style={font=\linespread{1}\footnotesize\bfseries,align=center,inner sep=0pt},
     milestone/.style={font=\scriptsize\bfseries,inner sep=1.5pt}]
-  \definecolor{calendarBlue}{HTML}{00558C}
-  \definecolor{calendarTeal}{HTML}{4A84B0}
-  \definecolor{calendarOchre}{HTML}{B87333}
-  \definecolor{calendarGrid}{HTML}{E2E7EC}
+  \definecolor{calendarBlue}{HTML}{1F4E78}
+  \definecolor{calendarTeal}{HTML}{2E7D6E}
+  \definecolor{calendarOchre}{HTML}{D9730D}
+  \definecolor{calendarGrid}{HTML}{E5E9EE}
   \foreach \left/\right/\tone/\name in {
     .5/7.5/calendarBlue/{Sprint 1\\核心闭环},
     7.5/12.5/calendarTeal/{Sprint 2\\履约与资产},
@@ -19,7 +19,7 @@
     \draw[calendarGrid,line width=.35pt] (\day,.33) -- (\day,12.52);
     \node[date,above=1.2pt] at (\day,12.54) {\day};
   }
-  \node[task,font=\footnotesize\bfseries] at (.5,13.02) {任务 / 9 月};
+  \node[task,font=\footnotesize\bfseries] at (.5,13.02) {任务 / 11 月};
   \foreach \row in {.33,4.40,8.40,12.52}
     \draw[black!31,line width=.43pt] (.50,\row) -- (19.5,\row);
   \foreach \row/\from/\to/\tone/\name in {
@@ -34,7 +34,7 @@
     3.9/12.5/16.5/calendarOchre/{管理端审核与统计看板},
     2.9/13/16.5/calendarOchre/{多模态 AI 与高德地图},
     1.9/14.5/17.5/calendarOchre/{TDD 修复与四套主题动效},
-    .9/16/19.5/calendarOchre/{575 项回归与交叉验收}} {
+    .9/16/19.5/calendarOchre/{575 项回归与实机验收}} {
     \node[task] at (.50,\row) {\name};
     \fill[\tone!88] (\from,\row-.26) rectangle (\to,\row+.26);
   }

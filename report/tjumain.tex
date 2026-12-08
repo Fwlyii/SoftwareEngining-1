@@ -5,7 +5,7 @@
 % 西文优先 Times New Roman，本机没有时自动换成度量一致的 TeX Gyre Termes。
 \IfFontExistsTF{Times New Roman}{%
   \setmainfont[Renderer=HarfBuzz,BoldFont={Times New Roman Bold},ItalicFont={Times New Roman Italic}]{Times New Roman}
-  \setsansfont[Renderer=HarfBuzz,BoldFont={Times New Roman Bold}]{Times New Roman}
+  \setsansfont[Renderer=HarfBuzz,BoldFont={Times New Roman Bold},ItalicFont={Times New Roman Italic}]{Times New Roman}
 }{%
   \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
   \setsansfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf]
@@ -13,17 +13,18 @@
 \IfFontExistsTF{Liberation Mono}{%
   \setmonofont[BoldFont={Liberation Mono Bold},Scale=0.90]{Liberation Mono}
 }{%
-  \setmonofont{lmmono10-regular.otf}[Scale=0.92]
+  \setmonofont{lmmono10-regular.otf}[Scale=0.92,AutoFakeBold=1.4]
 }
-\setCJKmainfont{FandolSong-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolSong-Bold.ttf,ItalicFont=FandolKai-Regular.ttf]
-\setCJKsansfont{FandolHei-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolHei-Bold.ttf]
-\setCJKmonofont{FandolSong-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolSong-Bold.ttf,ItalicFont=FandolKai-Regular.ttf]
-\setCJKfamilyfont{zhsong}{FandolSong-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolSong-Bold.ttf]
-\setCJKfamilyfont{zhkai}{FandolKai-Regular.ttf}[Path=setup/report-fonts/,AutoFakeBold=2]
-\setCJKfamilyfont{zhfs}{FandolFang-Regular.ttf}[Path=setup/report-fonts/,AutoFakeBold=2]
-\setCJKfamilyfont{zhhei}{FandolHei-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolHei-Bold.ttf]
-\setCJKfamilyfont{epigraph}{FandolKai-Regular.otf}[Path=setup/report-fonts/,FakeSlant=0.18]
-\setCJKfamilyfont{coversong}{FandolSong-Regular.ttf}[Path=setup/report-fonts/,BoldFont=FandolSong-Bold.ttf]
+% 使用 TeX Live / Overleaf 内置标准 Fandol OpenType 字体
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}[AutoFakeBold=2]
+\setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}[AutoFakeBold=2]
+\setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKfamilyfont{epigraph}{FandolKai-Regular.otf}[FakeSlant=0.18]
+\setCJKfamilyfont{coversong}{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
 \newcommand{\ReportTriangleListFont}{}
 \xeCJKsetup{CheckSingle=true,WidowPenalty=10000}
 % Fandol 宋体缺字时（如“啰”）回退到系统宋体

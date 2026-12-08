@@ -27,8 +27,8 @@
 \endfoot
 李承文 & \code{AuthenticationRestController}、\code{UserRestController}、\code{OrderController}、\code{AssetController}、\code{DeliveryOrderController}、\code{Admin*Controller} & \code{authGuard.js}、\code{checkout.js}、\code{docker-compose.demo.yml}、\code{docs/DEPLOYMENT.md} \\
 范文丽 & \code{BusinessController}、\code{FoodController}（联合联调）、\code{PreferenceController} & \code{Login.vue}、\code{Index.vue}、\code{BusinessInfo.vue}、\code{Cart.vue}、\code{AiChat.vue}、\code{Preferences.vue}、\code{Merchant*}、\code{AdminHome.vue} \\
-赵紫怡 & \code{elm_v2.sql}、\code{001}--\code{006} 迁移、\code{AiChatController}、\code{AssistantController}、\code{NotificationController} & \code{docs/SRS.pdf}（UML 建模图、用例规格）、飞书知识库、实验报告数据库与 AI 章节 \\
-仲禹潼 & \code{MapController}、\code{RiderController}、\code{DeliveryTaskController}、\mbox{后端测试回归} & \code{RiderDashboard.vue}、\code{MapLocationPicker}、WPS 缺陷台账、交叉测试报告与测试证据 \\
+赵紫怡 & \code{elm_v2.sql}、\code{001}--\code{006} 迁移、\code{AiChatController}、\code{AssistantController}、\code{NotificationController} & \code{docs/SRS.pdf}（UML 建模图、用例规格）、飞书知识库、报告与 AI 章节 \\
+仲禹潼 & \code{MapController}、\code{RiderController}、\code{DeliveryTaskController}、\mbox{后端测试回归} & \code{RiderDashboard.vue}、\code{MapLocationPicker}、WPS 缺陷台账、实机验收与测试证据 \\
 \end{longtable}
 
 
@@ -38,7 +38,7 @@
   \centering\vspace{0pt}
   \captionsetup{hypcap=false}
   \captionof{table}{培训分组}\label{tab:training-roles}
-  \reporttablesize
+  \ReportTableStyleCompact\fontsize{9.6bp}{11.4bp}\selectfont\renewcommand{\arraystretch}{1.02}\setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}L{.30\linewidth}L{.67\linewidth}@{}}
     \toprule
     \textbf{分层} & \textbf{人员与重点} \\
@@ -54,21 +54,26 @@
   \centering\vspace{0pt}
   \captionsetup{hypcap=false}
   \captionof{table}{培训验收结果}\label{tab:training-eval}
-  \reporttablesize
+  \ReportTableStyleCompact\fontsize{9.6bp}{11.4bp}\selectfont\renewcommand{\arraystretch}{1.02}\setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}L{.30\linewidth}L{.67\linewidth}@{}}
     \toprule
     \textbf{维度} & \textbf{检查结果} \\
     \midrule
-    工程环境 & 4/4 成员可独立\mbox{启动本地环境并登录。} \\
+    工程环境 & 4/4 成员可独立启动本地环境并登录。 \\
     协同提交 & 合入前由同伴或 SM 复核，累计合入 34 个 PR。 \\
-    安全规范 & JWT、金额和快照等\mbox{安全用例通过。} \\
-    自动化验证 & 关键模块补齐回归，\mbox{575 项通过。} \\
+    安全规范 & JWT、金额和快照等安全用例通过。 \\
+    自动化验证 & 关键模块补齐回归，575 项通过。 \\
     \bottomrule
   \end{tabular}
-\end{minipage}\par
+\end{minipage}\par\vspace{5pt}
 
 
-表~\ref{tab:training-labs} 列出第~\ref{sec:report-team}~章图~\ref{fig:training-flow} 中五项实操演练的具体操作与通过条件。
+\begingroup
+\renewcommand{\reporttablesize}{\renewcommand{\baselinestretch}{1}\fontsize{9.6bp}{11.4bp}\selectfont\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{4pt}}
+\reporttablesize
+\setlength{\LTpre}{1pt}
+\setlength{\LTpost}{1pt}
+{\normalsize 表~\ref{tab:training-labs} 列出第~\ref{sec:report-team}~章图~\ref{fig:training-flow} 中五项实操演练的具体操作与通过条件。}
 
 \begin{longtable}{L{.20\linewidth}L{.42\linewidth}L{.34\linewidth}}
 \caption{团队工程实操演练与检查点}\label{tab:training-labs}\\
@@ -83,6 +88,7 @@ Lab-05 缺陷回归 & 先写失败用例，再以最小改动使其通过，并�
 \bottomrule
 \end{longtable}
 
+\vspace{-3pt}
 \section{过程映射与会议纪要}
 
 
@@ -104,9 +110,10 @@ PP 项目策划 & MoSCoW 分级、WBS 分解与 \mbox{PERT 估算。} & 22 个�
 PMC 项目监控 & 以提交、PR、组会和燃尽曲线\mbox{跟踪偏差。} & 34 个 PR、9 次组会纪要、Git 统计 \\
 CM 配置管理 & 特性分支经 PR 合入，编号 SQL \mbox{单独管理增量。} & 分支记录、\code{001}--\code{006} 迁移 \\
 PPQA 过程质量 & 合入前自测、评审并执行 \code{check-repository.mjs}。 & 仓库校验脚本、评审与合入记录 \\
-VER / VAL \mbox{验证和确认} & TDD、前后端自动化、WPS 台账与\mbox{跨组验收。} & 53 个后端测试类、28 个前端测试文件、25 张交叉验收截图 \\
+VER / VAL \mbox{验证和确认} & TDD、前后端自动化、WPS 台账与\mbox{实机走查。} & 53 个后端测试类、28 个前端测试文件、12 类核心缺陷闭环 \\
 OPF 过程改进 & 在迭代回顾中整理接口协作和 AI 使用的改进动作。 & 回顾行动项、SRS 与代码差异清单 \\
 \end{longtable}
+\endgroup
 
 
 \begin{longtable}{L{.15\linewidth}L{.27\linewidth}L{.50\linewidth}}
@@ -122,15 +129,15 @@ OPF 过程改进 & 在迭代回顾中整理接口协作和 AI 使用的改进动
 \endhead
 \bottomrule
 \endfoot
-1（9.1） & 立项及工具链 & 确认四人分工，初始化主仓（\code{4fcbf00}），\mbox{建立飞书空间。} \\
-2（9.3） & SRS 初版与绘图 & 审阅 \code{6e39d85}，统一 draw.io 编号并输出 \mbox{17 张建模图。} \\
-3（9.5） & 接口契约对齐 & 对齐 JWT、商家与商品字段、购物车和订单状态 0--9 映射。 \\
-4（9.6） & 中期检查 & 梳理登录跳转、字段遗漏和自取问题，补 \code{003} 快照迁移与自取逻辑。 \\
-5（9.10） & 分支合并与扩展 & 统一四端后端鉴权，新接口采用 \code{/api/v1/}，安排看板、资产、AI 和地图联调。 \\
-6（9.12） & 第一次集中联调 & 启用 WPS 台账，按步骤、截图、修改建议跟踪 11 类以上体验问题。 \\
-7（9.15） & 封板与导航修复 & 合入 AI、公共壳层和导航修复，复核 SRS 与代码差异及 PR~\#34/\#35。 \\
-8（9.16） & 交叉验收与演示 & 整理边界用例，提交 \code{17f80ab} 高德集成与演示数据，复核降级。 \\
-9（9.19） & 复盘与归档 & 整理交叉验收、测试统计、AI 使用与归档材料。 \\
+1（11.1） & 立项及工具链 & 确认四人分工，初始化主仓（\code{4fcbf00}），\mbox{建立飞书空间。} \\
+2（11.3） & SRS 初版与绘图 & 审阅 \code{6e39d85}，统一 draw.io 编号并输出 \mbox{17 张建模图。} \\
+3（11.5） & 接口契约对齐 & 对齐 JWT、商家与商品字段、购物车和订单状态 0--9 映射。 \\
+4（11.6） & 中期检查 & 梳理登录跳转、字段遗漏和自取问题，补 \code{003} 快照迁移与自取逻辑。 \\
+5（11.10） & 分支合并与扩展 & 统一四端后端鉴权，新接口采用 \code{/api/v1/}，安排看板、资产、AI 和地图联调。 \\
+6（11.12） & 第一次集中联调 & 启用 WPS 台账，按步骤、截图、修改建议跟踪 11 类以上体验问题。 \\
+7（11.15） & 封板与导航修复 & 合入 AI、公共壳层和导航修复，复核 SRS 与代码差异及 PR~\#34/\#35。 \\
+8（11.16） & 端到端验收与演示 & 整理边界用例，提交 \code{17f80ab} 高德集成与演示数据，复核降级。 \\
+9（11.19） & 复盘与归档 & 整理实机走查、测试统计、AI 使用与归档材料。 \\
 \end{longtable}
 
 
@@ -179,13 +186,13 @@ T108 & Docker 基础编排、认证与下单自动化测试用例 & \code{US001-
 \endhead
 \bottomrule
 \endfoot
-9.1 & 主仓初始化（\code{4fcbf00}），确定按四端角色拆分用例和权限。 \\
-9.2 & 梳理四端范围、目录与 UI 结构，确定模拟钱包和模拟支付。 \\
-9.3 & SRS 初版（\code{6e39d85}）经 PR~\#1 合入，校正连线后重新导出 17 张图。 \\
-9.4 & 清理仓库、优化配图、准备测试数据，补充 \code{.gitignore}（\code{8d19834}）。 \\
-9.5 & 重构用例与图号，制定 \code{003} 迁移和成交快照。 \\
-9.6 & 推进 Spring Boot 与持久化骨架，合入 SRS 2.0，图件统一到 \code{figures/srs/}。 \\
-9.7 & 完成基础编排（\code{03be626}）、认证 TDD（PR~\#10）和商品联调，按履约方式\mbox{区分结算。} \\
+11.1 & 主仓初始化（\code{4fcbf00}），确定按四端角色拆分用例和权限。 \\
+11.2 & 梳理四端范围、目录与 UI 结构，确定模拟钱包和模拟支付。 \\
+11.3 & SRS 初版（\code{6e39d85}）经 PR~\#1 合入，校正连线后重新导出 17 张图。 \\
+11.4 & 清理仓库、优化配图、准备测试数据，补充 \code{.gitignore}（\code{8d19834}）。 \\
+11.5 & 重构用例与图号，制定 \code{003} 迁移和成交快照。 \\
+11.6 & 推进 Spring Boot 与持久化骨架，合入 SRS 2.0，图件统一到 \code{figures/srs/}。 \\
+11.7 & 完成基础编排（\code{03be626}）、认证 TDD（PR~\#10）和商品联调，按履约方式\mbox{区分结算。} \\
 \end{longtable}
 
 
@@ -214,6 +221,7 @@ T207 & 登录页重构、AI 入口迁移与 WPS 集中缺陷筛查 & \code{US008
 \end{longtable}
 
 
+\Needspace{10\baselineskip}
 \begin{longtable}{L{.14\linewidth}L{.78\linewidth}}
 \caption{Sprint 2 站会进展与提交索引}\label{tab:sprint2-daily}\\
 \toprule
@@ -227,11 +235,11 @@ T207 & 登录页重构、AI 入口迁移与 WPS 集中缺陷筛查 & \code{US008
 \endhead
 \bottomrule
 \endfoot
-9.8 & 骑手配送 TDD（\code{ed0e07a}--\code{39c5469}），交付资产、偏好、评价与推荐。抢单按任务状态和归属更新。 \\
-9.9 & 修复收藏部分更新与历史快照，补齐测试归档（\code{21f7ec1}）和个人记录（\code{d80eaba}）。 \\
-9.10 & 统筹资产、AI 及看板合并，新接口采用 \code{/api/v1/}，加入新人券判重。 \\
-9.11 & 合入 AI 基线（\code{2fffed2}、\code{bd1b0d1}），重构登录外观并隔离组件样式。 \\
-9.12 & 启用 WPS 台账，修正登录素材与 AI 工具栏，补齐游客访问时的\mbox{登录状态判断。} \\
+11.8 & 骑手配送 TDD（\code{ed0e07a}--\code{39c5469}），交付资产、偏好、评价与推荐。抢单按任务状态和归属更新。 \\
+11.9 & 修复收藏部分更新与历史快照，补齐测试归档（\code{21f7ec1}）和个人记录（\code{d80eaba}）。 \\
+11.10 & 统筹资产、AI 及看板合并，新接口采用 \code{/api/v1/}，加入新人券判重。 \\
+11.11 & 合入 AI 基线（\code{2fffed2}、\code{bd1b0d1}），重构登录外观并隔离组件样式。 \\
+11.12 & 启用 WPS 台账，修正登录素材与 AI 工具栏，补齐游客访问时的\mbox{登录状态判断。} \\
 \end{longtable}
 
 
@@ -257,7 +265,7 @@ T304 & 高德地图后端代理、GCJ-02 坐标距离与选址弹窗 & US004/\al
 T305 & 首页分类动效、View Transitions、4 套主题与 AI 前端 & \code{US010/019/020} & 范文丽 & 14 & T303 \\
 T306 & 商家/管理员看板图表及多端壳层响应式统一 & \code{US014/022} & 范文丽 & 10 & T302 \\
 T307 & 返回死循环 TDD 修复与云端无本地依赖部署解耦 & 全部 & 李承文 & 8 & T305 \\
-T308 & 575 项全量回归验证与 9 月 16 日跨组交叉验收 & 全部 & 仲禹潼/全体 & 10 & T301--307 \\
+T308 & 575 项全量回归验证与 11 月 16 日四端全链路验收 & 全部 & 仲禹潼/全体 & 10 & T301--307 \\
 \end{longtable}
 
 
@@ -274,11 +282,11 @@ T308 & 575 项全量回归验证与 9 月 16 日跨组交叉验收 & 全部 & �
 \endhead
 \bottomrule
 \endfoot
-9.13 & 设计首页动效，联调管理侧仲裁与助手，将外部模型请求移出数据库事务。 \\
-9.14 & 交付首页、分类及 AI 转场（\code{9b1a849}--\code{28b5666}），按 \code{prefers-reduced-motion} 减弱动画。 \\
-9.15 & 合入 AI 分支，复测导航、窄屏、自取、主题与游客浏览。关闭语音抽屉时释放音轨（\code{ddbeb3a}），云端部署解耦（\code{5418af1}）。 \\
-9.16 & 以 \code{17f80ab} 集成高德选址和 GCJ-02 距离，修复离线路径（\code{74e8dbc}），为跨组交叉验收做准备。 \\
-9.17--19 & 核对 25 张交叉验收截图，复跑后端 340 项、前端 235 项，归档设计差异和未配置密钥时的检查结果。 \\
+11.13 & 设计首页动效，联调管理侧仲裁与助手，将外部模型请求移出数据库事务。 \\
+11.14 & 交付首页、分类及 AI 转场（\code{9b1a849}--\code{28b5666}），按 \code{prefers-reduced-motion} 减弱动画。 \\
+11.15 & 合入 AI 分支，复测导航、窄屏、自取、主题与游客浏览。关闭语音抽屉时释放音轨（\code{ddbeb3a}），云端部署解耦（\code{5418af1}）。 \\
+11.16 & 以 \code{17f80ab} 集成高德选址和 GCJ-02 距离，修复离线路径（\code{74e8dbc}），为四端实机验收做准备。 \\
+11.17--19 & 完成 8 项端到端实机场景复核，复跑后端 340 项、前端 235 项，归档设计差异和未配置密钥时的检查结果。 \\
 \end{longtable}
 
 
@@ -317,6 +325,7 @@ T308 & 575 项全量回归验证与 9 月 16 日跨组交叉验收 & 全部 & �
 
 三轮 Sprint 的评审与回顾记录见表~\ref{tab:sprint1-review} 至表~\ref{tab:sprint3-review}，四个里程碑的检查结果见表~\ref{tab:milestones}。
 
+\Needspace{9\baselineskip}
 \begin{longtable}{L{.18\linewidth}L{.44\linewidth}L{.29\linewidth}}
 \caption{Sprint 1 迭代评审验收与回顾总结表}\label{tab:sprint1-review}\\
 \toprule
@@ -327,6 +336,7 @@ T308 & 575 项全量回归验证与 9 月 16 日跨组交叉验收 & 全部 & �
 \bottomrule
 \end{longtable}
 
+\Needspace{9\baselineskip}
 \begin{longtable}{L{.18\linewidth}L{.44\linewidth}L{.29\linewidth}}
 \caption{Sprint 2 迭代评审验收与回顾总结表}\label{tab:sprint2-review}\\
 \toprule
@@ -337,6 +347,7 @@ T308 & 575 项全量回归验证与 9 月 16 日跨组交叉验收 & 全部 & �
 \bottomrule
 \end{longtable}
 
+\Needspace{9\baselineskip}
 \begin{longtable}{L{.18\linewidth}L{.44\linewidth}L{.29\linewidth}}
 \caption{Sprint 3 迭代评审验收与回顾总结表}\label{tab:sprint3-review}\\
 \toprule
@@ -347,15 +358,16 @@ T308 & 575 项全量回归验证与 9 月 16 日跨组交叉验收 & 全部 & �
 \bottomrule
 \end{longtable}
 
+\Needspace{10\baselineskip}
 \begin{longtable}{C{.10\linewidth}L{.22\linewidth}C{.13\linewidth}L{.46\linewidth}}
 \caption{项目核心里程碑（M1--M4）检查与达成结果表}\label{tab:milestones}\\
 \toprule
 \textbf{里程碑} & \textbf{里程碑名称} & \textbf{计划/实际日} & \textbf{标志性准出交付物} \\
 \midrule
-M1 & SRS 2.0 需求冻结 & 9.6 / 9.6 & 17 张 UML/draw.io 建模图、23 张表 DDL 与 22 项用户故事基线。 \\
-M2 & MVP 核心链路贯通 & 9.7 / 9.7 & 游客/顾客浏览、购物车、防重提交、取消回滚与登录鉴权跑通。 \\
-M3 & 四端全链路联调封板 & 9.15 / 9.15 & 商家/骑手/管理端协同、资产积分体系、AI 多模态与统一壳层合入 \code{main}。 \\
-M4 & 验收交付与文档归档 & 9.19 / 9.19 & 575 项回归通过，归档 25 张交叉验收截图，完成 Docker 演示配置。 \\
+M1 & SRS 2.0 需求冻结 & 11.6 / 11.6 & 17 张 UML/draw.io 建模图、23 张表 DDL 与 22 项用户故事基线。 \\
+M2 & MVP 核心链路贯通 & 11.7 / 11.7 & 游客/顾客浏览、购物车、防重提交、取消回滚与登录鉴权跑通。 \\
+M3 & 四端全链路联调封板 & 11.15 / 11.15 & 商家/骑手/管理端协同、资产积分体系、AI 多模态与统一壳层合入 \code{main}。 \\
+M4 & 验收交付与文档归档 & 11.19 / 11.19 & 575 项回归通过，完成四端实机验收与 Docker 演示配置。 \\
 \bottomrule
 \end{longtable}
 
@@ -388,7 +400,7 @@ R008 界面 & 中／中 & 返回循环、窄屏溢出。 & 统一返回规则，
 R009 协作 & 高／中 & 视图与接口多人并行引发合并冲突。 & 特性分支小步提交，关键整合由 SM 组织复核与构建检查。 \\
 R010 进度 & 中／高 & 范围扩大挤占\mbox{主流程验收时间。} & MoSCoW 分级，本期采用模拟支付，实时 GPS 轨迹独立排期。 \\
 R011 角色 & 中／高 & 顾客、商家、骑手与\mbox{管理员串端。} & \code{LoginRolePolicy} 与 \code{authGuard.js} 校验角色，切端清理私有缓存。 \\
-R012 运维 & 中／中 & 云端与本地的数据库、上传或字体配置不同。 & 环境变量与持久化卷分离，\code{ensure-demo-env.sh} 初始化运行环境。 \\
+R012 运维 & 中／中 & 云端与本地的数据库、上传或字体配置不同。 & 环境变量与持久化卷分离，\code{ensure-demo-env.sh} 负责初始化。 \\
 \end{longtable}
 
 
@@ -405,27 +417,28 @@ R012 运维 & 中／中 & 云端与本地的数据库、上传或字体配置不
 \endhead
 \bottomrule
 \endfoot
-R001 & 9.15 已解决 & 以 PR 和 \code{api-contract-cleanup.test.mjs}、\code{ApiContractCleanupTest} 固化契约，新接口同步更新断言。 \\
-R002 & 9.5 已解决 & 菜名快照迁移与 \code{OrderNameSnapshotJourneyTest} 通过，继续核对历史查询的数据来源。 \\
-R003 & 9.8 已解决 & 库存和任务采用条件更新，任务成功更新后递增 \code{version}。订单用幂等索引约束重复提交，压测关注行锁冲突。 \\
-R004 & 9.15 已解决 & \code{RequestIdentityBoundaryTest}、\code{SecurityHardeningTest} 验证，新增接口检查鉴权上下文。 \\
-R005 & 9.15 已缓解 & \code{AiCircuitBreaker} 与 \code{DeepSeekDeadlineTest} 验证，本地帮助可用，持续关注预算与限流。 \\
-R006 & 9.16 已解决 & \code{74e8dbc} 修复离线选址，\code{17f80ab} 补坐标与缺少配置时的提示。 \\
-R007 & 9.15 已解决 & \code{076b45a} 修复自取，\code{OrderPricingServiceTest} 覆盖算价分支，资产流水只追加。 \\
-R008 & 9.15 已解决 & \code{06780ac}--\code{d319c5e} 与 \code{061e7f3} 修复返回、白屏和溢出，构建前运行 \code{npm test}。 \\
-R009 & 9.16 已解决 & 评审并合入 34 个 PR，\code{e06d806} 整合界面与安全基线，继续\mbox{保护主干。} \\
-R010 & 9.19 已关闭 & 在 SRS 与差异清单中明确模拟支付范围，后续演进单独立项。 \\
-R011 & 9.15 已解决 & \code{LoginRolePolicyTest} 及前端守卫测试验证拦截。新路由须声明 \code{meta.role}。 \\
-R012 & 9.15 已解决 & \code{5418af1} 解除云端的本机路径依赖，按 \code{DEPLOYMENT.md} 启动后检查健康端点。 \\
+R001 & 11.15 已解决 & 以 PR 和 \code{api-contract-cleanup.test.mjs}、\code{ApiContractCleanupTest} 固化契约，新接口同步更新断言。 \\
+R002 & 11.5 已解决 & 菜名快照迁移与 \code{OrderNameSnapshotJourneyTest} 通过，继续核对历史查询的数据来源。 \\
+R003 & 11.8 已解决 & 库存和任务采用条件更新，任务成功更新后递增 \code{version}。订单用幂等索引约束重复提交，压测关注行锁冲突。 \\
+R004 & 11.15 已解决 & \code{RequestIdentityBoundaryTest}、\code{SecurityHardeningTest} 验证，新增接口检查鉴权上下文。 \\
+R005 & 11.15 已缓解 & \code{AiCircuitBreaker} 与 \code{DeepSeekDeadlineTest} 验证，本地帮助可用，持续关注预算与限流。 \\
+R006 & 11.16 已解决 & \code{74e8dbc} 修复离线选址，\code{17f80ab} 补坐标与配置缺失提示。 \\
+R007 & 11.15 已解决 & \code{076b45a} 修复自取，\code{OrderPricingServiceTest} 覆盖算价分支，资产流水只追加。 \\
+R008 & 11.15 已解决 & \code{06780ac}--\code{d319c5e} 与 \code{061e7f3} 修复返回、白屏和溢出，构建前运行 \code{npm test}。 \\
+R009 & 11.16 已解决 & 评审并合入 34 个 PR，\code{e06d806} 整合界面与安全基线，继续\mbox{保护主干。} \\
+R010 & 11.19 已关闭 & 在 SRS 与差异清单中明确模拟支付范围，后续演进单独立项。 \\
+R011 & 11.15 已解决 & \code{LoginRolePolicyTest} 及前端守卫测试验证拦截。新路由须声明 \code{meta.role}。 \\
+R012 & 11.15 已解决 & \code{5418af1} 解除云端的本机路径依赖，按 \code{DEPLOYMENT.md} 启动后检查健康端点。 \\
 \end{longtable}
 
 复查时可以用原编号把预案与验收记录对在一起。R008 的返回规则可沿所列提交找到失败用例、修复和重构，再用同一组入口核对退出路径。R012 按部署说明核对环境变量和数据卷，启动后用表~\ref{tab:deploy-endpoints} 所列的地址逐个验证服务入口。
 
+\clearpage
 \section{任务 PERT 三点估算与成员工时明细}
 
 本节收录第~\ref{chap:management}~章（表~\ref{tab:pert-estimation} 与图~\ref{fig:mgmt-workload}）对应的全部 11 组任务包 PERT 三点估算明细（表~\ref{tab:pert-detail}）以及四位成员各轮精确投入工时对照（表~\ref{tab:member-workload}）。
 
-\begin{longtable}{@{}L{.11\linewidth}L{.28\linewidth}R{.052\linewidth}R{.052\linewidth}R{.052\linewidth}R{.068\linewidth}R{.060\linewidth}R{.068\linewidth}R{.078\linewidth}@{}}
+\begin{longtable}{@{}L{.11\linewidth}L{.355\linewidth}R{.052\linewidth}R{.052\linewidth}R{.052\linewidth}R{.068\linewidth}R{.060\linewidth}R{.068\linewidth}R{.078\linewidth}@{}}
 \caption{核心任务三点估算（PERT）与实际工时偏差明细}\label{tab:pert-detail}\\
 \toprule
 \TH{任务} & \TH{模块摘要} & \TH{$O$} & \TH{$M$} & \TH{$P$} & \TH{$E$ (h)} & \TH{$\sigma$} & \TH{实际} & \TH{偏差} \\
@@ -448,7 +461,7 @@ T206--207 & 备注与评价接口、集中联调缺陷 & 12 & 16 & 20 & 16.0 & 1
 T301--303 & 管理治理与多模态 AI 服务 & 22 & 28 & 34 & 28.0 & 2.00 & 29.0 & +3.6\% \\
 T304 & 高德地图代理与坐标距离适配 & 8 & 10 & 12 & 10.0 & 0.67 & 10.5 & +5.0\% \\
 T305--306 & AI 前端、主题动效与管理看板 & 19 & 24 & 29 & 24.0 & 1.67 & 25.0 & +4.2\% \\
-T307--308 & TDD 导航修复与全链路交叉验收 & 15 & 20 & 25 & 20.0 & 1.67 & 21.0 & +5.0\% \\
+T307--308 & TDD 导航修复与四端全链路验收 & 15 & 20 & 25 & 20.0 & 1.67 & 21.0 & +5.0\% \\
 \midrule
 \textbf{合计} & \textbf{三轮 Sprint 全周期} & \textbf{179} & \textbf{230} & \textbf{281} & \textbf{230.0} & --- & \textbf{238.0} & \textbf{+3.48\%} \\
 \end{longtable}

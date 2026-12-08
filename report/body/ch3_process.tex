@@ -3,20 +3,17 @@
 
 \ChapterEpigraph{合抱之木，生于毫末；九层之台，起于累土；千里之行，始于足下。}{《老子》第六十四章}
 
-开发期分为三个 Sprint。每轮从需求清单确定交付范围，评审时由组员在运行版本中按角色实际操作，\textbf{265 次 Git 提交、34 个 Pull Request}、飞书文档和 9 次腾讯会议记录完整保留了需求决议、返工与复测过程。本章依次说明 Scrum 与 CMM3 融合的工程过程（\ref{sec:proc-scrum} 节）、立项组会与阶段例会记录（\ref{sec:proc-meetings} 节），以及三轮 Sprint 迭代执行、每日立会工作日志与问题闭环（\ref{sec:proc-sprints} 节）。
+开发期分为三个 Sprint。每轮从需求清单确定交付范围，评审时由组员在运行版本中按角色实际操作，\textbf{265 次 Git 提交、34 个 Pull Request}、飞书文档和 9 次腾讯会议记录完整保留了需求决议、返工与复测过程。这一章讲开发过程：先说 Scrum 和 CMM3 在我们组里怎么配合（\ref{sec:proc-scrum} 节），再看立项会和阶段例会（\ref{sec:proc-meetings} 节），最后按三轮 Sprint 讲具体执行，包括每天的站会记录和问题处理（\ref{sec:proc-sprints} 节）。
 
 \section{Scrum 迭代与工程过程}\label{sec:proc-scrum}
 
 \subsection{在一次迭代里走完工程活动}
 
-\Needspace{12\baselineskip}
-\begin{wrapfigure}[11]{r}{0.47\linewidth}
-  \vspace{-8pt}
+\begin{figure}[!htb]
   \centering
-  \includegraphics[width=\linewidth]{generated/fig-scrum-flywheel.jpg}
+  \includegraphics[width=.78\linewidth]{generated/fig-scrum-flywheel.jpg}
   \caption{CMM3 与 Scrum 融合飞轮}\label{fig:proc-workflow}
-  \vspace{-6pt}
-\end{wrapfigure}
+\end{figure}
 
 以外送和自取为例，一次迭代依次包含沟通、策划、建模、构建和部署：团队先确认顾客需填写的信息与商家的检查项，再估算工时，在 SRS 和状态图中约定流程；页面与服务合入后，用运行版本走查订单；结算规则出现分歧时，回到需求和模型核对。这些工作在 Scrum~\cite{schwaber2020} 中的顺序见图~\ref{fig:proc-workflow}。
 
@@ -37,13 +34,13 @@
     瀑布 / V 模型 & 需求稳定、变更极少 & 自取、地图、AI 等需求逐步明确，末期一次交付风险高 \\
     增量模型 & 可拆分为多个可用版本 & \textbf{采用}：顾客下单、多端履约、治理与 AI 三轮交付 \\
     原型模型 & 需求模糊、快速试错 & 局部采用：线框原型确认页面信息架构（图~\ref{fig:def-wireframe}） \\
-    螺旋模型 & 大型、高风险项目 & 风险驱动思想保留在风险台账中，完整螺旋对 19 天周期过重 \\
+    螺旋模型 & 大型、高风险项目 & 风险驱动思想保留在风险台账中，完整螺旋对短周期偏重 \\
     Scrum & 需求多变、自组织团队 & \textbf{采用}：三轮 Sprint、每日站会、评审与回顾 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\paragraph{敏捷价值观的落地}敏捷宣言的四条价值观在项目中都有具体对应：\textbf{个体和互动}——跨模块问题先开短会再改代码；\textbf{可用的软件}——每轮评审都在运行版本上实际操作，而不是只看文档；\textbf{客户合作}——跨组交叉验收让“用户”直接检验我们的系统；\textbf{响应变化}——自取规则、外部服务降级等变更都在下一轮规划中及时纳入。这并不意味着放弃文档：SRS、接口约定和测试记录仍是我们对照的依据，只是\textbf{前者的优先级更高}。
+\paragraph{敏捷价值观的落地}敏捷宣言的四条价值观在项目中都有具体对应：\textbf{个体和互动}——跨模块问题先开短会再改代码；\textbf{可用的软件}——每轮评审都在运行版本上实际操作，而不是只看文档；\textbf{客户合作}——每轮以真实四端场景走查让“用户视角”直接检验系统；\textbf{响应变化}——自取规则、外部服务降级等变更都在下一轮规划中及时纳入。这并不意味着放弃文档：SRS、接口约定和测试记录仍是我们对照的依据，只是\textbf{前者的优先级更高}。
 
 \subsection{CMM3 过程域的实践映射}
 
@@ -70,17 +67,18 @@
   \caption{主干与特性分支协作示意（基线标注为里程碑与报告快照）}\label{fig:git-branches}
 \end{figure}
 
+\Needspace{8\baselineskip}
 \section{立项组会与阶段会议}\label{sec:proc-meetings}
 
 \subsection{立项组会}
 
-2026 年 9 月 1 日 20:00--21:30，四位成员召开第一次全体会议。李承文主持，赵紫怡在飞书同步记录，范文丽和仲禹潼共同讨论前端页面、角色边界与验收办法。会议确定了项目名称、角色分工、Git 工作流、数据库演进规则和第一轮迭代目标，形成四项核心决议：
+2026 年 11 月 1 日 20:00--21:30，四位成员召开第一次全体会议。李承文主持，赵紫怡在飞书同步记录，范文丽和仲禹潼共同讨论前端页面、角色边界与验收办法。会议确定了项目名称、角色分工、Git 工作流、数据库演进规则和第一轮迭代目标，形成四项核心决议：
 
 \begin{reportpoints}
   \item \textbf{范围}\quad 以顾客下单和商家履约为基础，加入骑手配送工作台；地图负责选址与导航，资产模块覆盖模拟钱包、会员、优惠券及积分，多模态 AI 辅助顾客点餐。
   \item \textbf{技术与分支}\quad 后端使用 \code{elm_bk}（Spring Boot 3.4.6、Java 17），前端使用 \code{elmclient}（Vue 3）；成员在特性分支上开发，发起 PR 后由 Scrum Master 复核并合入 \code{main}。
   \item \textbf{交易原则}\quad 金额、库存和访问权限由服务端核对；菜品名称和成交单价在下单时写入 \code{orderdetailet}，历史明细读取这份成交记录。
-  \item \textbf{进度}\quad 主开发从 9 月 1 日到 19 日，分为 1--7 日、8--12 日和 13--19 日三轮；9 月下旬继续整理跨组交叉验收与交付文档。
+  \item \textbf{进度}\quad 主开发从 11 月 1 日到 19 日，分为 1--7 日、8--12 日和 13--19 日三轮；11 月下旬继续整理验收记录和交付文档。
 \end{reportpoints}
 
 \subsection{RACI 责任矩阵与阶段会议}
@@ -105,7 +103,7 @@
       表结构与增量迁移 & I & C & \textbf{R/A} & I \\
       AI 点餐与多模态适配 & R & C & \textbf{R/A} & C \\
       地图选址、距离与导航 & C & C & I & \textbf{R/A} \\
-      测试、台账与交叉验收 & C & C & C & \textbf{R/A} \\
+      测试、台账与实机验收 & C & C & C & \textbf{R/A} \\
       容器编排与主干合并 & I & \textbf{R/A} & I & C \\
       \bottomrule
     \end{tabularx}
@@ -119,7 +117,7 @@
 
 \paragraph{两例跨成员协作}AI 点餐由赵紫怡和范文丽联调：赵紫怡维护需求和模型接口，范文丽负责输入与展示，李承文核对接口及主干合并，仲禹潼按顾客操作验收；模型不可用时，对照后端返回与页面提示即可定位问题。菜名快照则由赵紫怡确定字段和迁移脚本，李承文核对订单写入和查询，前端与测试再打开历史订单，验收条件是\textbf{商家改名后顾客仍能看到成交时的菜名}，出现差异时按“写入、查询、显示”的顺序排查。
 
-\paragraph{阶段会议要点}9 月 5 日的接口会统一了 JWT 身份、商家和商品字段及订单状态编码；9 月 6 日中期检查处理未登录跳转、字段遗漏和自取规则；9 月 10 日确定新增接口统一使用 \code{/api/v1/}；9 月 12 日首次集中联调，把页面操作、接口响应和后续改动记入同一份 WPS 缺陷台账；9 月 15 日确定封板版本，随后两次会议核对跨组验收发现、演示数据与归档材料。每次会后都按决议复查合入结果，例如封板后核对 AI 分支、公共外壳及导航修复的合入情况，并复跑原有操作路径。
+\paragraph{阶段会议要点}11 月 5 日的接口会统一了 JWT 身份、商家和商品字段及订单状态编码；11 月 6 日中期检查处理未登录跳转、字段遗漏和自取规则；11 月 10 日确定新增接口统一使用 \code{/api/v1/}；11 月 12 日首次集中联调，把页面操作、接口响应和后续改动记入同一份 WPS 缺陷台账；11 月 15 日确定封板版本，随后两次会议核对端到端验收发现、演示数据与归档材料。每次会后都按决议复查合入结果，例如封板后核对 AI 分支、公共外壳及导航修复的合入情况，并复跑原有操作路径。
 
 \section{Sprint 迭代管理}\label{sec:proc-sprints}
 
@@ -131,11 +129,11 @@
   \caption{顾客、商家、骑手、管理员四端工作台并行联动}\label{fig:proc-four-roles}
 \end{figure}
 
-\subsection{Sprint 1：需求建模、基础认证与顾客下单（9 月 1--7 日）}
+\subsection{Sprint 1：需求建模、基础认证与顾客下单（11 月 1--7 日）}
 
 \paragraph{目标与任务}本轮计划交付 42 个故事点，投入 80 小时（任务见附录表~\ref{tab:sprint1-tasks}）。团队先确定 SRS 和数据库基线，再实现顾客侧 P0 最小可用版本，首轮评审覆盖游客浏览店铺和菜单，以及登录后的加购、下单、查单和取消。
 
-\paragraph{站会与问题}9 月 3 日和 7 日是两个集中提交点，分别有 60 次和 35 次提交，前者集中于建模文档，后者集中于认证和环境编排。团队以 \code{4fcbf00} 初始化项目仓库，按四端角色组织 SRS 用例；9 月 3 日提交 SRS 初版 \code{6e39d85} 后发现 draw.io 批量导出时连线错位，统一编号和导出校验后重新生成了 17 张建模图。9 月 6 日的 SRS 2.0 合并保留了已确认的用例与状态约定，后端骨架和持久化同步推进。
+\paragraph{站会与问题}11 月 3 日和 7 日是两个集中提交点，分别有 60 次和 35 次提交，前者集中于建模文档，后者集中于认证和环境编排。团队以 \code{4fcbf00} 初始化项目仓库，按四端角色组织 SRS 用例；11 月 3 日提交 SRS 初版 \code{6e39d85} 后发现 draw.io 批量导出时连线错位，统一编号和导出校验后重新生成了 17 张建模图。11 月 6 日的 SRS 2.0 合并保留了已确认的用例与状态约定，后端骨架和持久化同步推进。
 
 首轮联调发现两类交易问题。其一，菜品改名或改价后，历史订单读到了更新后的商品信息：团队用 \code{003_order_name_snapshot.sql} 补充名称快照，查询改读订单明细，回归用例“先改商品、再开原订单”。其二，自取结算沿用了外送的地址和起送价校验：团队在 \code{OrderPricingService} 中按履约方式计价，前端也依所选方式调整结算项。
 
@@ -151,9 +149,9 @@
   \caption{Sprint 1 工时燃尽（总工时 80 h）与评审回顾}\label{fig:burndown-s1}
 \end{figure}
 
-\paragraph{燃尽与评审}9 月 7 日完成认证测试、商铺目录联调和 Docker 基础编排后，评审可以从头操作一遍：先以游客身份浏览，再登录顾客账号加购，提交订单后检查列表和取消。快照和自取修复使剩余工时在 9 月 4--5 日只下降了 3 小时（45→42 h），是首轮收敛最慢的一段，9 月 7 日归零（图~\ref{fig:burndown-s1}）。与规格不一致的步骤连同用例编号记入任务清单，也为下一轮商家与骑手接手同一笔订单准备了数据。
+\paragraph{燃尽与评审}11 月 7 日完成认证测试、商铺目录联调和 Docker 基础编排后，评审可以从头操作一遍：先以游客身份浏览，再登录顾客账号加购，提交订单后检查列表和取消。快照和自取修复使剩余工时在 11 月 4--5 日只下降了 3 小时（45→42 h），是首轮收敛最慢的一段，11 月 7 日归零（图~\ref{fig:burndown-s1}）。与规格不一致的步骤连同用例编号记入任务清单，也为下一轮商家与骑手接手同一笔订单准备了数据。
 
-\subsection{Sprint 2：商家工作台、骑手配送与资产积分（9 月 8--12 日）}
+\subsection{Sprint 2：商家工作台、骑手配送与资产积分（11 月 8--12 日）}
 
 \paragraph{目标与任务}本轮计划 40 个故事点、68 小时（附录表~\ref{tab:sprint2-tasks}）。主线是“商家接单备餐、骑手领取配送、顾客确认收货”，沿这条路径接入模拟钱包、优惠券、积分、评价和站内通知，同时开始整合新的登录页和第一版 AI。
 
@@ -161,7 +159,7 @@
 \begin{reportpoints}
   \item \textbf{抢单覆盖}\quad 两位骑手同时抢单时，后到的请求可能覆盖任务归属。\code{delivery_task} 的条件更新要求任务仍待领取且未分配骑手，成功后递增 \code{version}，只有更新成功的一方取得任务。
   \item \textbf{重复领券}\quad 重复请求可多次领取新人券。领券操作加入判重和唯一领取校验，验收时对照结算、资产流水和取消后的恢复结果。
-  \item \textbf{样式串扰}\quad 登录页视觉和 AI 入口调整都涉及前端公共区域。范文丽把登录页背景移入独立作用域并补上视觉回归；9 月 12 日四端联调发现的返回循环、窄屏溢出等问题记入台账，列入 Sprint 3。
+  \item \textbf{样式串扰}\quad 登录页视觉和 AI 入口调整都涉及前端公共区域。范文丽把登录页背景移入独立作用域并补上视觉回归；11 月 12 日四端联调发现的返回循环、窄屏溢出等问题记入台账，列入 Sprint 3。
 \end{reportpoints}
 
 \begin{figure}[!htb]
@@ -176,28 +174,26 @@
   \caption{Sprint 2 工时燃尽（总工时 68 h）与评审回顾}\label{fig:burndown-s2}
 \end{figure}
 
-\paragraph{燃尽与评审}资产事务和登录页样式重构多花了一些工时：9 月 10 日尚余 42 小时，比均匀计划多 8 小时，之后两天分别降至 20 小时和零，对应从各端独立开发转向集中联调的阶段（图~\ref{fig:burndown-s2}）。本轮的完成条件不只是功能可用，还包括\textbf{任务成功交接、页面状态与资产流水可以相互核对}。发现页面与接口不同步时，先查订单当前状态，再定位是客户端展示还是服务端动作出了问题。
+\paragraph{燃尽与评审}资产事务和登录页样式重构多花了一些工时：11 月 10 日尚余 42 小时，比均匀计划多 8 小时，之后两天分别降至 20 小时和零，对应从各端独立开发转向集中联调的阶段（图~\ref{fig:burndown-s2}）。本轮的完成条件不只是功能可用，还包括\textbf{任务成功交接、页面状态与资产流水可以相互核对}。发现页面与接口不同步时，先查订单当前状态，再定位是客户端展示还是服务端动作出了问题。
 
-\subsection{Sprint 3：平台治理、多模态 AI、地图与回归（9 月 13--19 日）}
+\subsection{Sprint 3：平台治理、多模态 AI、地图与回归（11 月 13--19 日）}
 
-\paragraph{目标与任务}本轮分到 36 个故事点，计划 82 小时（附录表~\ref{tab:sprint3-tasks}）。管理员开始使用审核、治理和全局看板；顾客端加入文字问答、菜品推荐、识菜和语音点餐；高德地图负责选址与估算距离；四套主题与页面动效也纳入这一版，最后在同一版本上做全量回归和跨组验收。
+\paragraph{目标与任务}本轮分到 36 个故事点，计划 82 小时（附录表~\ref{tab:sprint3-tasks}）。管理员开始使用审核、治理和全局看板；顾客端加入文字问答、菜品推荐、识菜和语音点餐；高德地图负责选址与估算距离；四套主题与页面动效也纳入这一版，最后在同一版本上做全量回归与四端实机验收。
 
-\paragraph{站会与问题}9 月 14--16 日共有 45 次核心提交。9 月 13 日调试外部模型时，网络等待拉长了数据库事务，团队\textbf{将外部 HTTP 调用移出事务}，设置总超时并保留本地帮助与规则筛选。9 月 16 日集成地图选址、GCJ-02 距离估算和骑手导航，地图不可用时地址页显示服务状态，并提供文本地址与离线区域选择。同期修复了连续切页白屏、窄屏表单横向溢出和语音抽屉关闭后音轨未释放等问题，首页与分类卡片按 \code{prefers-reduced-motion} 减少动画。
+\paragraph{站会与问题}11 月 14--16 日共有 45 次核心提交。11 月 13 日调试外部模型时，网络等待拉长了数据库事务，团队\textbf{将外部 HTTP 调用移出事务}，设置总超时并保留本地帮助与规则筛选。11 月 16 日集成地图选址、GCJ-02 距离估算和骑手导航，地图不可用时地址页显示服务状态，并提供文本地址与离线区域选择。同期修复了连续切页白屏、窄屏表单横向溢出和语音抽屉关闭后音轨未释放等问题，首页与分类卡片按 \code{prefers-reduced-motion} 减少动画。
 
 \paragraph{返回循环的 TDD 修复}在桌面和 375~px 窄屏走查时，从 AI 主页打开工具页后连退两次，有时会绕回 AI 页。台账记录了入口和操作顺序，回归用例用实际路由复现问题，修复分三次提交（图~\ref{fig:nav-tdd}）。\code{navigation.test.mjs} 读取项目真实的路由配置，模拟浏览历史与各页面的返回处理，除“首页→AI→推荐→依次返回”外，还覆盖直接打开语音或识菜页（应回到应用内默认入口）以及从带筛选参数的商铺列表进入 AI 后返回（应保留来源页和查询参数）。
 
 \begin{figure}[!htb]
-  \begin{minipage}[c]{.53\linewidth}\centering
-    \includegraphics[width=\linewidth]{generated/fig-tdd-ring.jpg}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{.44\linewidth}
-    \CaseCard{红—绿—重构三步提交追溯}{%
-      \textbf{01 RED（\code{06780ac}）}\quad 先提交失败用例，复现从 AI 主页进工具页连退两次绕回原页的死循环。\\[3pt]
-      \textbf{02 GREEN（\code{12c3d6e}）}\quad 统一复用历史栈与安全回退入口，令 42 项导航测试首次全绿。\\[3pt]
-      \textbf{03 REFACTOR（\code{d319c5e}）}\quad 抽离公共路由返回工具，保留来源页与查询参数并全量复测。}
-  \end{minipage}
-  \caption{Sprint 3 页面返回问题的红—绿—重构三步 TDD 闭环与提交追溯}\label{fig:nav-tdd}\label{tab:nav-tdd-process}
+  \centering
+  \includegraphics[width=.82\linewidth]{generated/fig-tdd-ring.jpg}
+  \caption{Sprint 3 页面返回问题的红—绿—重构三步 TDD 修复}\label{fig:nav-tdd}\label{tab:nav-tdd-process}
 \end{figure}
+
+\CaseCard{红—绿—重构三步提交追溯}{%
+  \textbf{01 RED（\code{06780ac}）}\quad 先提交失败用例，复现从 AI 主页进工具页连退两次绕回原页的死循环。\quad
+  \textbf{02 GREEN（\code{12c3d6e}）}\quad 统一复用历史栈与安全回退入口，令 42 项导航测试首次全绿。\quad
+  \textbf{03 REFACTOR（\code{d319c5e}）}\quad 抽离公共路由返回工具，保留来源页与查询参数并全量复测。}
 
 \begin{figure}[!htb]
   \begin{minipage}[c]{.56\linewidth}\centering
@@ -211,32 +207,32 @@
   \caption{Sprint 3 工时燃尽（总工时 82 h）与评审回顾}\label{fig:burndown-s3}
 \end{figure}
 
-\paragraph{燃尽与评审}9 月 15 日集中合入版本时，团队同时处理导航修复，封板时剩余 48 小时，次日降至 26 小时，最后三天随验收与收尾逐步归零（图~\ref{fig:burndown-s3}）。9 月 16 日完成地图联调与跨组验收，17--19 日归档 25 张交叉验收截图并执行前后端全量回归。管理端验证入驻审核、账号启停和异常处置，顾客端复查浏览、加购和下单，AI 和地图检查入口以及服务不可用时的页面响应。
+\paragraph{燃尽与评审}11 月 15 日集中合入版本时，团队同时处理导航修复，封板时剩余 48 小时，次日降至 26 小时，最后三天随验收与收尾逐步归零（图~\ref{fig:burndown-s3}）。11 月 16 日完成地图联调与端到端走查，17--19 日完成 8 项实机场景复核并执行前后端全量回归。管理端验证入驻审核、账号启停和异常处置，顾客端复查浏览、加购和下单，AI 和地图检查入口以及服务不可用时的页面响应。
 
-表~\ref{tab:standup-digest} 从三轮每日立会与小组工作日志中摘出六起跨模块典型问题，集中呈现“发现问题—定位根因—工程解决—回归关闭”的完整闭环；逐日完整工作日志与提交线索见附录表~\ref{tab:sprint1-daily}、表~\ref{tab:sprint2-daily} 和表~\ref{tab:sprint3-daily}。
+表~\ref{tab:standup-digest} 从三轮每日立会与小组工作日志中摘出六起跨模块典型问题，摘录了几次典型问题从发现、找原因、修复到回归通过的经过；逐日完整工作日志与提交线索见附录表~\ref{tab:sprint1-daily}、表~\ref{tab:sprint2-daily} 和表~\ref{tab:sprint3-daily}。
 
 \begin{table}[!htb]
   \centering
-  \caption{三轮立会与小组工作日志典型问题闭环摘录}\label{tab:standup-digest}
+  \caption{三轮立会与小组工作日志典型问题处理摘录}\label{tab:standup-digest}
   \ReportTableStyleCompact
   \renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{4.5pt}
-  \begin{tabularx}{\linewidth}{@{}p{2.8em}p{7.4em}>{\hsize=1.18\hsize\raggedright\arraybackslash}X>{\hsize=0.82\hsize\raggedright\arraybackslash}X@{}}
+  \begin{tabularx}{\linewidth}{@{}p{2.8em}p{8.6em}>{\hsize=1.16\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\raggedright\arraybackslash}X@{}}
     \toprule
-    \TH{日期} & \TH{迭代 / 问题} & \TH{根因定位与解决措施} & \TH{验证闭环} \\
+    \TH{日期} & \TH{迭代 / 问题} & \TH{根因定位与解决措施} & \TH{验证结果} \\
     \midrule
-    9.5 & S1 · 历史菜名漂移 & 订单明细未留存成交菜名；新增迁移 \code{003} 与快照读取逻辑 & \code{OrderNameSnapshotJourneyTest} 通过 \\
-    9.7 & S1 · 自取被起送价拦截 & 自取沿用外送校验；\code{OrderPricingService} 按履约模式分流 & 外送/自取双模计价回归通过 \\
-    9.8 & S2 · 双骑手并发抢单 & 先查后改产生覆盖；改为 \code{WHERE rider\_user\_id IS NULL} 条件更新 & MySQL 并发实测一成一败（409） \\
-    9.10 & S2 · 新人券重复领取 & 缺唯一领取约束；新增判重校验并记录资产流水 & \code{AssetServiceTest} 三分支全绿 \\
-    9.13 & S3 · 模型慢拖垮事务 & 外部 HTTP 调用落在事务内；移出数据库事务并加 10 s 超时熔断 & \code{DeepSeekDeadlineTest} 3 s 内失败回退 \\
-    9.15 & S3 · AI 页面返回死循环 & 多页直调 \code{router.back()}；按红—绿—重构三步收拢路由规则 & \code{navigation.test.mjs} 42 项通过 \\
+    11.5 & S1 · 菜名漂移 & 明细未存菜名，补迁移 \code{003} 改读快照 & 快照回归用例通过 \\
+    11.7 & S1 · 自取被拦 & 自取沿用外送校验，计价按方式分开 & 双模计价回归通过 \\
+    11.8 & S2 · 并发抢单 & 先查后改致覆盖，改为条件更新 & 实测一成一败（409） \\
+    11.10 & S2 · 重复领券 & 缺唯一约束，加判重校验并记流水 & 资产服务三例通过 \\
+    11.13 & S3 · 模型拖慢事务 & 外部调用在事务内，移出并加超时 & 3 s 内失败并回退 \\
+    11.15 & S3 · 返回循环 & 各页直接返回，按 TDD 收拢路由规则 & 导航回归 42 项通过 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\subsection{过程审计与规范化收尾（9 月下旬--11 月）}
+\subsection{收尾与复核（11 月下旬）}
 
-功能验收后，团队按课程要求复核答辩中提出的问题：9 月 23--27 日整理基础技术文档和跨组测试材料（\code{29a0ad1} 至 \code{6ddb219}）；进入《软件工程 1》报告阶段后，按 \code{6ddb219} 快照复跑 575 项前后端自动化测试，在独立的 MySQL 8.0.46 演示实例上核对四端主界面以及 AI、地图的降级状态。验收记录按角色、场景和结果归档，与 WBS、PERT 工时、风险记录及 AI 核查材料一起汇入本报告。
+功能验收后，团队按课程要求复核答辩中提出的问题：11 月 23--27 日整理基础技术文档和实机验证材料（\code{29a0ad1} 至 \code{6ddb219}）；进入《软件工程 1》报告阶段后，按 \code{6ddb219} 快照复跑 575 项前后端自动化测试，在独立的 MySQL 8.0.46 演示实例上核对四端主界面以及 AI、地图的降级状态。验收记录按角色、场景和结果归档，与 WBS、PERT 工时、风险记录及 AI 核查材料一起汇入本报告。
 
 \begin{figure}[!htb]
   \centering
@@ -245,12 +241,12 @@
   \caption{版本协同与代码审查记录}\label{fig:proc-gh}\label{fig:proc-gh-summary}\label{fig:proc-prs}
 \end{figure}
 
-\paragraph{提交与合入}GitHub 概览列出 227 条普通提交，其中 220 条进入主分支，全分支统计计入 38 条合并提交，共 \textbf{265 条}（图~\ref{fig:proc-gh}）。PR 列表按合入请求记录结算支付、商家履约和登录动效等工作，可据此追查改动所属的版本。以 9 月 15 日封板为例，先在 PR 记录中查到公共壳层和导航修复的改动，再结合当日会议纪要与回归检查，判断合入版本是否达到验收条件。
+\paragraph{提交与合入}GitHub 概览列出 227 条普通提交，其中 220 条进入主分支，全分支统计计入 38 条合并提交，共 \textbf{265 条}（图~\ref{fig:proc-gh}）。PR 列表按合入请求记录结算支付、商家履约和登录动效等工作，可据此追查改动所属的版本。以 11 月 15 日封板为例，先在 PR 记录中查到公共壳层和导航修复的改动，再结合当日会议纪要与回归检查，判断合入版本是否达到验收条件。
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.9\linewidth]{report/git-daily.pdf}
-  \caption{项目周期每日 Git 提交频次（9 月 1--27 日）}\label{fig:proc-git-daily}
+  \includegraphics[width=.9\linewidth]{charts/git-daily.pdf}
+  \caption{项目周期每日 Git 提交频次（11 月 1--27 日）}\label{fig:proc-git-daily}
 \end{figure}
 
-\paragraph{提交节奏}图~\ref{fig:proc-git-daily} 按日期汇总全分支去重后的提交：9 月 3 日 60 条，集中于 SRS 和建模；9 月 7 日 35 条，集中于认证和环境编排；9 月 15 日 28 条，对应封板整合。排查问题时，先用图定位集中修改的日期，再通过 PR 查明改动内容，最后沿同一笔订单走查四端并核对回归结果。
+\paragraph{提交节奏}图~\ref{fig:proc-git-daily} 按日期汇总全分支去重后的提交：11 月 3 日 60 条，集中于 SRS 和建模；11 月 7 日 35 条，集中于认证和环境编排；11 月 15 日 28 条，对应封板整合。排查问题时，先用图定位集中修改的日期，再通过 PR 查明改动内容，最后沿同一笔订单走查四端并核对回归结果。

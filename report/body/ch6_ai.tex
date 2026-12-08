@@ -1,10 +1,11 @@
+\Needspace{24\baselineskip}
 \chapter{AI 赋能专题}\label{chap:ai}
 
 \ChapterEpigraph{假舆马者，非利足也，而致千里；假舟楫者，非能水也，而绝江河。君子生非异也，善假于物也。}{《荀子·劝学》}
 
-本项目在两个维度上使用 AI：\textbf{研发过程中}辅助需求核查、样板起草与测试补全，草稿一律交回组员逐项复核；\textbf{系统交付后}面向顾客提供问答、推荐、图片识菜与语音点餐草稿。本章依次说明双维 AI 赋能全景架构（\ref{sec:ai-overview} 节）、研发过程的人机协同审计（\ref{sec:ai-dev} 节）、系统运行时的多模态能力与安全护栏（\ref{sec:ai-runtime} 节），以及工程成效评估与核查反思（\ref{sec:ai-eval} 节）。
+本项目在两个维度上使用 AI：\textbf{研发过程中}辅助需求核查、样板起草与测试补全，草稿一律交回组员逐项复核；\textbf{系统交付后}面向顾客提供问答、推荐、图片识菜与语音点餐草稿。我们先给出全貌（\ref{sec:ai-overview} 节），再分别讲开发时怎样用 AI（\ref{sec:ai-dev} 节）、系统里的 AI 功能怎样保证安全（\ref{sec:ai-runtime} 节），最后评估效果并反思问题（\ref{sec:ai-eval} 节）。
 
-\section{AI 赋能全景架构}\label{sec:ai-overview}
+\section{AI 用在了哪里}\label{sec:ai-overview}
 
 图~\ref{fig:ai-dual-arch} 左侧是研发链路：从 SRS 用例出发，经 AI 起草，再到人工审查和回归测试；右侧是运行链路：从顾客发出请求开始，系统按输入选择本地问答、菜单筛选或外部模型，调用出错时按既定规则回退。两条链路共享一个核心信任边界（定义~\ref{def:ai-boundary}）——\textbf{AI 只提供候选，结论由人或业务规则给出}。
 
@@ -14,8 +15,8 @@
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.92\linewidth]{generated/fig-ai-dual-wing.jpg}
-  \caption{研发过程与系统运行时的双维 AI 赋能全景架构}\label{fig:ai-dual-arch}
+  \includegraphics[width=.82\linewidth]{generated/fig-ai-dual-wing.jpg}
+  \caption{AI 在开发过程和系统运行两方面的用法}\label{fig:ai-dual-arch}
 \end{figure}
 
 \Needspace{14\baselineskip}
@@ -27,21 +28,19 @@
 
 \paragraph{迁移与样板代码}为快照、备注和坐标加列时，AI 参照已有 SQL 起草了 \code{003}、\code{005} 和 \code{006} 的迁移模板；列能否为空、旧订单从哪里读取数据，则由组员查过旧记录后决定。DTO 校验、MyBatis 映射和 CSS 主题变量同样可以从草稿开始，合入前由负责同学回到已有接口和数据，核对字段、权限来源以及旧版本留下的记录。
 
-\subsection{人机协同闭环}
+\subsection{人和 AI 怎样分工}
 
 \begin{figure}[!htb]
-  \begin{minipage}[c]{.50\linewidth}\centering
-    \includegraphics[width=\linewidth]{generated/fig-ai-audit-wheel.jpg}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{.47\linewidth}
-    \CaseCard{四步协同操作纪律}{%
-      \textbf{01 约束输入}\quad 先附上项目现有 DTO、表结构与权限红线，限定生成上下文。\\[3pt]
-      \textbf{02 辅助产出}\quad 由 AI 起草迁移 SQL、映射模板与边界单测样板。\\[3pt]
-      \textbf{03 人工审计}\quad 逐项核查身份来源、更新条件、空值处理与事务起止。\\[3pt]
-      \textbf{04 门禁验证}\quad 经 \code{./mvnw test}、\code{npm test} 与 PR 复核放行，漂移则打回重写。}
-  \end{minipage}
-  \caption{研发过程的四步人机协同审计闭环与操作纪律}\label{fig:ai-collab-loop}
+  \centering
+  \includegraphics[width=.82\linewidth]{generated/fig-ai-audit-wheel.jpg}
+  \caption{研发过程的人机协同的四个步骤}\label{fig:ai-collab-loop}
 \end{figure}
+
+\CaseCard{四步协同操作纪律}{%
+  \textbf{01 约束输入}\quad 先附上项目现有 DTO、表结构与权限红线，限定生成上下文；\quad
+  \textbf{02 辅助产出}\quad 由 AI 起草迁移 SQL、映射模板与边界单测样板；\quad
+  \textbf{03 人工审计}\quad 逐项核查身份来源、更新条件、空值处理与事务起止；\quad
+  \textbf{04 门禁验证}\quad 经 \code{./mvnw test}、\code{npm test} 与 PR 复核放行，漂移则打回重写。}
 
 给 AI 布置任务时，我们先附上项目现有的 DTO、表结构和业务条件（图~\ref{fig:ai-collab-loop} 第一步）；拿到草稿后，组员检查身份来源、更新条件、空值和事务的起止，约定应当看到的结果，再运行 \code{./mvnw test} 和 \code{npm test}。像管理员检索这类时序问题，AI 能提示几处可疑调用，但\textbf{哪次请求回来得晚，仍要靠浏览器复现和写好的用例来确认}。
 
@@ -71,7 +70,7 @@ private Long userId;
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.94\linewidth]{generated/fig-ai-guardrail-shield.jpg}
+  \includegraphics[width=.84\linewidth]{generated/fig-ai-guardrail-shield.jpg}
   \caption{运行时意图分流、事务外调用与四重安全护栏}\label{fig:ai-guardrails}
 \end{figure}
 
@@ -131,7 +130,7 @@ response.setSource(source);                               // 页面据此标明�
 
 \subsection{演示环境验证}
 
-走查用的演示环境\textbf{没有配置} DeepSeek 和 DashScope 密钥，正好检验降级路径（图~\ref{fig:ai-screens}）。打开问答客服可以看到欢迎页与快捷问题，从“20 元内吃什么”这类问题开始，顾客还可以补充要求；切到智能筛选，输入“鸡腿饭”和 30 元预算，页面从演示库里找出在售商品——照烧鸡腿饭 18.80 元、脆皮鸡腿堡 19.90 元，与演示菜单上的同名商品一致，每张卡片都能点选加购。
+走查用的演示环境\textbf{没有配置} DeepSeek 和 DashScope 密钥，正好检验降级路径（图~\ref{fig:ai-screens}）。打开问答客服可以看到欢迎页与快捷问题，从“20 元内吃什么”这类问题开始，顾客还可以补充要求；切到智能筛选，输入“鸡腿饭”和 30 元预算，页面从演示库里找出了在售商品：照烧鸡腿饭 18.80 元、脆皮鸡腿堡 19.90 元，与演示菜单上的同名商品一致，每张卡片都能点选加购。
 
 \paragraph{展示口径与预算复查}卡片显示的是店铺名和商品单价，预算筛选用的却是计入配送和优惠后的最低结算金额。复查时需从候选卡片回到具体店铺和菜品，对照原预算与配送条件逐一核对，确保展示单价与实际结算金额口径透明。
 
@@ -144,14 +143,14 @@ response.setSource(source);                               // 页面据此标明�
   \caption{AI 点餐运行界面（演示环境未配置外部模型）}\label{fig:ai-screens}\label{fig:ai-qa-recommend}\label{fig:ai-voice-media}\label{fig:ai-media-unconfigured}\label{fig:ai-runtime-placeholder}
 \end{figure}
 
-语音与图片页面打开时先请求 \code{/api/v1/assistant/capabilities}：读到能力状态时，明确写出缺少的是哪项服务——录音和选择音频按钮下方提示语音模型未配置，图片入口因缺少识菜模型而关闭（图~\ref{fig:ai-screens}c、d）；若能力请求本身失败，则提示检查连接并留出重试入口。接通服务后，语音既可以走浏览器授权录音，也可以选择本地音频文件，转写出的菜名、份数和预算先进入草稿，顾客修改后可以重新匹配；图片识菜取出关键词后列出菜单中的候选，确认具体菜品后才加入购物车。
+语音与图片页面打开时先请求 \code{/api/v1/assistant/capabilities}：读到能力状态时，会直接写明缺的是哪项服务，比如录音和选择音频按钮下方提示语音模型未配置，图片入口因缺少识菜模型而关闭（图~\ref{fig:ai-screens}c、d）；若能力请求本身失败，则提示检查连接并留出重试入口。接通服务后，语音既可以走浏览器授权录音，也可以选择本地音频文件，转写出的菜名、份数和预算先进入草稿，顾客修改后可以重新匹配；图片识菜取出关键词后列出菜单中的候选，确认具体菜品后才加入购物车。
 
 \Needspace{14\baselineskip}
 \section{成效评估与核查反思}\label{sec:ai-eval}
 
 \subsection{工程成效}
 
-AI 主要用于准备代码样板、SQL 迁移草稿和回归用例。系统最终包含 33 个页面、23 张表和 135 个接口映射，前后端 575 项自动化测试全部通过；复核时逐项对照了订单阶段、计价步骤和外部服务配置。在缺少外部模型配置的环境里，顾客仍能用本地菜单筛选商品，图片与语音入口按实际状态给出提示，也能返回普通点餐——\textbf{截图留住了页面状态，回归用例留住了业务判断}。
+AI 主要用于准备代码样板、SQL 迁移草稿和回归用例。系统最终包含 33 个页面、23 张表和 135 个接口映射，前后端 575 项自动化测试全部通过；复核时逐项对照了订单阶段、计价步骤和外部服务配置。在缺少外部模型配置的环境里，顾客仍能用本地菜单筛选商品，图片与语音入口按实际状态给出提示，也能退回普通点餐。\textbf{截图记下了页面当时的样子，回归用例记下了业务上的判断。}
 
 \code{AssistantIntegrationTest} 预置了营业和休息的店铺，并给菜品设置了不同库存：推荐只返回营业店铺中有库存的那一项，对话历史新增一条，购物车没有写入；独立推荐接口用同一预算查询两份菜，得到空列表；本地退款问答在历史中标记为 \code{local}，模拟历史写入失败时接口返回服务器错误。由此既能从页面找到候选菜品，也能从会话追溯到产生回复的分支。
 
@@ -161,7 +160,7 @@ AI 主要用于准备代码样板、SQL 迁移草稿和回归用例。系统最�
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.94\linewidth]{generated/fig-ai-maturity-pyramid.jpg}
+  \includegraphics[width=.80\linewidth]{generated/fig-ai-maturity-pyramid.jpg}
   \caption{人机协同三阶成熟度金字塔与本项目定位}\label{fig:ai-stages}
 \end{figure}
 

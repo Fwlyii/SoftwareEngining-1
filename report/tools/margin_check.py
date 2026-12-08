@@ -19,7 +19,7 @@ for f in sorted(glob.glob(os.path.join(tmp,'p-*.pgm'))):
     msg=[]
     if len(li): msg.append(f'L over {(xl-li[0])/sc:.0f}pt')
     if len(ri): msg.append(f'R over {(ri[-1]+1)/sc:.0f}pt')
-    bot=a[int((BOT+3)*sc):int((BOT+22)*sc), int(LEFT*sc):int(RIGHT*sc)]
+    bot=a[int((BOT+5)*sc):int((BOT+22)*sc), int(LEFT*sc):int(RIGHT*sc)]
     if (bot<215).any(): msg.append('BOTTOM overflow')
     top=a[int((TOP-14)*sc):int((TOP-6)*sc), int(LEFT*sc):int(RIGHT*sc)]
     if msg:

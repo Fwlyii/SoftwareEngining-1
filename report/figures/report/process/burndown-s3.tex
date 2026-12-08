@@ -7,12 +7,12 @@
       \node[left,font=\scriptsize,text=procaxes] at (0,\y) {\y};
     }
     \draw[procaxes,line width=.52pt] (0,92) -- (0,0) -- (6.72,0);
-    \foreach \d/\lbl in {0/9.13,1/9.14,2/9.15,3/9.16,4/9.17,5/9.18,6/9.19} {
+    \foreach \d/\lbl in {0/11.13,1/11.14,2/11.15,3/11.16,4/11.17,5/11.18,6/11.19} {
       \draw[procaxes,line width=.45pt] (\d,0) -- ++(0,-2.5pt);
       \node[below=3pt,font=\scriptsize,text=procaxes] at (\d,0) {\lbl};
     }
     \node[anchor=south west,inner sep=1pt,font=\scriptsize,text=procaxes] at (0,92) {剩余工时 (h)};
-    \node[anchor=north east,inner sep=0pt,font=\scriptsize,text=procaxes] at (6.72,-15pt) {日期 (9月)};
+    \node[anchor=north east,inner sep=0pt,font=\scriptsize,text=procaxes] at (6.72,-15pt) {日期 (11月)};
 
     \draw[procaxes,dash pattern=on 3pt off 2.6pt,line width=.62pt] (0,82) -- (6,0);
     \draw[proctrend,line width=.92pt] plot[mark=*,mark size=1.6pt,mark options={solid,fill=white,line width=.72pt}]

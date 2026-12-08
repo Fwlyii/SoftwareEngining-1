@@ -9,7 +9,7 @@
   \node[dev,draw=black!60,fill=black!4] (d4) at (150,12) {\textbf{编码实现}\\Vue 3 · Spring Boot};
   \node[tst] (t4) at (240,48) {\textbf{单元测试}\\JUnit 5 · Node 测试运行器};
   \node[tst] (t3) at (270,84) {\textbf{集成测试}\\MockMvc + H2 · 契约测试};
-  \node[tst] (t2) at (300,120) {\textbf{系统 / 验收测试}\\四端走查 · 跨组交叉验收};
+  \node[tst] (t2) at (300,120) {\textbf{系统 / 验收测试}\\四端走查 · 端到端实机验收};
   \draw[ar] (d1) -- (d2); \draw[ar] (d2) -- (d3); \draw[ar] (d3) |- (d4); \draw[ar] (d4) -| (t4); \draw[ar] (t4) -- (t3); \draw[ar] (t3) -- (t2);
   \draw[pair] (d3) -- node[above,font=\fontsize{7bp}{8bp}\selectfont,text=black!60] {验证模块逻辑} (t4);
   \draw[pair] (d2) -- node[above,font=\fontsize{7bp}{8bp}\selectfont,text=black!60] {验证接口与状态交接} (t3);

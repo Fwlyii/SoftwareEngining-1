@@ -181,7 +181,7 @@ return new OrderQuote(money(subtotal), money(merchantDiscount),
 
 \subsection{从加购到付款的接口组合}\label{sec:def-api-order}
 
-购物车是可修改的选择，订单是需要保存的交易记录。前端先通过 \code{POST /api/carts/items} 加购，再按店铺查询商品、数量与备注；结算页从勾选项生成 \code{foodIds}，以 \code{businessId} 确认店铺，选择外送时一并提交 \code{addressId}，履约方式通过 \code{serviceMode} 传入。
+购物车是可修改的选择，订单是需要保存的交易记录。前端先通过 \code{POST /api/carts/items} 加购，再按店铺查询商品、数量与备注；结算页从勾选项生成 \code{foodIds}，以 \code{businessId} 确认店铺，选择外送时一并提交 \code{addressId}，履约方式则放在 \code{serviceMode} 参数里一起传过去。
 
 \paragraph{建单}真正建单的请求是 \code{POST /api/orders/submit}，幂等键通过 \code{Idempotency-Key} 请求头发送（兼容客户端也可用 \code{requestId} 查询参数）。首次提交成功后返回订单号，页面用它进入待支付详情。网络抖动导致客户端没收到响应时，同一次提交沿用原键；若用户改了商品、地址或履约方式，则按新提交处理，避免把更改后的选择与原订单混在一起。
 
@@ -226,7 +226,7 @@ return new OrderQuote(money(subtotal), money(merchantDiscount),
 
 \subsection{用户角色与界面映射}
 
-作为项目定义与业务闭环的\textbf{辅助可视化载体}，前端共 33 个页面视图，通过 \code{elmclient/src/router/index.js} 中的路由元信息 \code{meta.role} 与 \code{meta.public} 实现四端访问隔离。除首页、分类列表、店铺详情、搜索与登录注册页允许游客访问外，其余页面都受路由守卫保护，切换身份时清理上一角色的私有状态。四端导航围绕各自最常用的对象安排入口（图~\ref{fig:def-page-ia}）：顾客从店铺或商品进入购物车与订单，商家先选店再处理菜单和订单，骑手在可接任务与当前、历史配送之间切换，管理员从平台概览转入各审核页。全量路由见附录表~\ref{tab:ui-mapping}。
+界面是业务定义最直观的落点。前端共 33 个页面视图，通过 \code{elmclient/src/router/index.js} 中的路由元信息 \code{meta.role} 与 \code{meta.public} 实现四端访问隔离。除首页、分类列表、店铺详情、搜索与登录注册页允许游客访问外，其余页面都受路由守卫保护，切换身份时清理上一角色的私有状态。四端导航围绕各自最常用的对象安排入口（图~\ref{fig:def-page-ia}）：顾客从店铺或商品进入购物车与订单，商家先选店再处理菜单和订单，骑手在可接任务与当前、历史配送之间切换，管理员从平台概览转入各审核页。全量路由见附录表~\ref{tab:ui-mapping}。
 
 \begin{figure}[!htb]
   \centering
@@ -306,11 +306,11 @@ export function createOrderSubmitter(request, makeKey = () => crypto.randomUUID(
 
 \begin{figure}[!htb]
   \centering
-  \subshot{.49\linewidth}{screenshots/ui-admin-home.png}{(a) 平台统计看板（时间区间检索与 CSV 导出）}\hfill
-  \subshot{.49\linewidth}{screenshots/ui-admin-businesses.png}{(b) 商铺入驻审批与营业状态治理}\\[8pt]
-  \subshot{.49\linewidth}{screenshots/ui-admin-users.png}{(c) 用户账号启停与角色治理}\hfill
-  \subshot{.49\linewidth}{screenshots/ui-admin-riders.png}{(d) 骑手入驻审核与配送异常仲裁}
-  \caption{管理员端桌面运行界面}\label{fig:def-ui-admin}
+  \subshot{.235\linewidth}{screenshots/ui-admin-home.png}{(a) 平台统计看板}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-admin-businesses.png}{(b) 商铺入驻审批}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-admin-users.png}{(c) 用户账号治理}\hfill
+  \subshot{.235\linewidth}{screenshots/ui-admin-riders.png}{(d) 骑手审核与仲裁}
+  \caption{管理员端运行界面（\code{demo\_admin} 演示数据）}\label{fig:def-ui-admin}
 \end{figure}
 
 
