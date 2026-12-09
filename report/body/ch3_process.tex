@@ -48,11 +48,11 @@
 
 \subsection{需求、迭代与代码的交接}
 
-赵紫怡担任 Product Owner，确定需求范围和优先级；李承文担任 Scrum Master，组织迭代，协调阻塞事项、风险和合并检查；四位成员共同交付每轮增量，分别在飞书和 GitHub 记录需求进度与代码评审。图~\ref{fig:proc-repo-feishu} 是小组的 Gitee 代码仓库和飞书共享空间。
+赵紫怡担任 Product Owner，确定需求范围和优先级；李承文担任 Scrum Master，组织迭代，协调阻塞事项、风险和合并检查；四位成员共同交付每轮增量，分别在飞书和 GitHub 记录需求进度与代码评审。图~\ref{fig:proc-repo-feishu} 给出了项目依托的课程基线仓库（Gitee）与小组飞书共享空间，小组实际迭代开发与 PR 评审均在 GitHub 仓库 \code{lightweight-takeout-platform} 中推进（见图~\ref{fig:proc-gh}）。
 
 \begin{figure}[!htb]
   \centering
-  \subshot{.49\linewidth}{report/process/course-repository.png}{(a) Gitee 代码仓库的分支、目录与提交记录}\hfill
+  \subshot{.49\linewidth}{report/process/course-repository.png}{(a) 课程基线仓库（Gitee）的初始目录与版本说明}\hfill
   \subshot{.49\linewidth}{report/process/feishu-workspace.png}{(b) 飞书共享空间的任务状态与会议纪要}
   \caption{代码仓库与需求协作空间}\label{fig:proc-repo-feishu}\label{fig:proc-repo}\label{fig:proc-feishu}
 \end{figure}
@@ -95,16 +95,16 @@
     \setlength{\tabcolsep}{3pt}
     \begin{tabularx}{\linewidth}{@{}Xcccc@{}}
       \toprule
-      \TH{工程活动 / 交付物} & \TH{范文丽} & \TH{李承文} & \TH{赵紫怡} & \TH{仲禹潼} \\
+      \TH{工程活动 / 交付物} & \TH{李承文} & \TH{范文丽} & \TH{赵紫怡} & \TH{仲禹潼} \\
       \midrule
       SRS 编写与 UML 建模 & C & C & \textbf{R/A} & C \\
-      四端页面、主题与看板 & \textbf{R/A} & C & I & C \\
-      认证、订单与配送接口 & C & \textbf{R/A} & C & I \\
-      表结构与增量迁移 & I & C & \textbf{R/A} & I \\
-      AI 点餐与多模态适配 & R & C & \textbf{R/A} & C \\
+      四端页面、主题与看板 & C & \textbf{R/A} & I & C \\
+      认证、订单与配送接口 & \textbf{R/A} & C & C & I \\
+      表结构与增量迁移 & C & I & \textbf{R/A} & I \\
+      AI 点餐与多模态适配 & C & R & \textbf{R/A} & C \\
       地图选址、距离与导航 & C & C & I & \textbf{R/A} \\
       测试、台账与实机验收 & C & C & C & \textbf{R/A} \\
-      容器编排与主干合并 & I & \textbf{R/A} & I & C \\
+      容器编排与主干合并 & \textbf{R/A} & I & I & C \\
       \bottomrule
     \end{tabularx}
   \end{minipage}\hfill
