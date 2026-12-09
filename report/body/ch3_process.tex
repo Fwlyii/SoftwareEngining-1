@@ -1,4 +1,4 @@
-\FloatBarrier
+\clearpage
 \chapter{过程管理}\label{chap:process}
 
 \ChapterEpigraph{合抱之木，生于毫末；九层之台，起于累土；千里之行，始于足下。}{《老子》第六十四章}
@@ -26,18 +26,16 @@
 \begin{table}[!htb]
   \centering
   \caption{过程模型对照与选型理由}\label{tab:process-models}
-  \ReportTableStyleCompact\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4.5pt}
-  \begin{tabularx}{\linewidth}{@{}p{6.4em}p{10.4em}X@{}}
-    \toprule
-    \TH{过程模型} & \TH{适用场景} & \TH{对本项目的判断} \\
-    \midrule
+  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.32}
+  {\arrayrulecolor{black!22}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{6.6em}|>{\raggedright\arraybackslash}p{10.2em}|>{\raggedright\arraybackslash}X@{}}
+    \textbf{过程模型} & \textbf{适用场景} & \textbf{对本项目的判断} \\[3pt]
     瀑布 / V 模型 & 需求稳定、变更极少 & 自取、地图、AI 等需求逐步明确，末期一次交付风险高 \\
     增量模型 & 可拆分为多个可用版本 & \textbf{采用}：顾客下单、多端履约、治理与 AI 三轮交付 \\
     原型模型 & 需求模糊、快速试错 & 局部采用：线框原型确认页面信息架构（图~\ref{fig:def-wireframe}） \\
     螺旋模型 & 大型、高风险项目 & 风险驱动思想保留在风险台账中，完整螺旋对短周期偏重 \\
     Scrum & 需求多变、自组织团队 & \textbf{采用}：三轮 Sprint、每日站会、评审与回顾 \\
-    \bottomrule
-  \end{tabularx}
+  \end{tabularx}}
 \end{table}
 
 \paragraph{敏捷价值观的落地}敏捷宣言的四条价值观在项目中都有具体对应：\textbf{个体和互动}——跨模块问题先开短会再改代码；\textbf{可用的软件}——每轮评审都在运行版本上实际操作，而不是只看文档；\textbf{客户合作}——每轮以真实四端场景走查让“用户视角”直接检验系统；\textbf{响应变化}——自取规则、外部服务降级等变更都在下一轮规划中及时纳入。这并不意味着放弃文档：SRS、接口约定和测试记录仍是我们对照的依据，只是\textbf{前者的优先级更高}。
@@ -214,20 +212,17 @@
 \begin{table}[!htb]
   \centering
   \caption{三轮立会与小组工作日志典型问题处理摘录}\label{tab:standup-digest}
-  \ReportTableStyleCompact
-  \renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{4.5pt}
-  \begin{tabularx}{\linewidth}{@{}p{2.8em}p{8.6em}>{\hsize=1.16\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\raggedright\arraybackslash}X@{}}
-    \toprule
-    \TH{日期} & \TH{迭代 / 问题} & \TH{根因定位与解决措施} & \TH{验证结果} \\
-    \midrule
+  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{6.5pt}\renewcommand{\arraystretch}{1.32}
+  {\arrayrulecolor{black!22}%
+  \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{2.8em}|>{\raggedright\arraybackslash}p{8.4em}|>{\hsize=1.18\hsize\raggedright\arraybackslash}X|>{\hsize=0.82\hsize\raggedright\arraybackslash}X@{}}
+    \textbf{日期} & \textbf{迭代 / 问题} & \textbf{根因定位与解决措施} & \textbf{验证结果} \\[3pt]
     11.5 & S1 · 菜名漂移 & 明细未存菜名，补迁移 \code{003} 改读快照 & 快照回归用例通过 \\
     11.7 & S1 · 自取被拦 & 自取沿用外送校验，计价按方式分开 & 双模计价回归通过 \\
     11.8 & S2 · 并发抢单 & 先查后改致覆盖，改为条件更新 & 实测一成一败（409） \\
     11.10 & S2 · 重复领券 & 缺唯一约束，加判重校验并记流水 & 资产服务三例通过 \\
     11.13 & S3 · 模型拖慢事务 & 外部调用在事务内，移出并加超时 & 3 s 内失败并回退 \\
     11.15 & S3 · 返回循环 & 各页直接返回，按 TDD 收拢路由规则 & 导航回归 42 项通过 \\
-    \bottomrule
-  \end{tabularx}
+  \end{tabularx}}
 \end{table}
 
 \subsection{收尾与复核（11 月下旬）}
@@ -249,4 +244,6 @@
   \caption{项目周期每日 Git 提交频次（11 月 1--27 日）}\label{fig:proc-git-daily}
 \end{figure}
 
-\paragraph{提交节奏}图~\ref{fig:proc-git-daily} 按日期汇总全分支去重后的提交：11 月 3 日 60 条，集中于 SRS 和建模；11 月 7 日 35 条，集中于认证和环境编排；11 月 15 日 28 条，对应封板整合。排查问题时，先用图定位集中修改的日期，再通过 PR 查明改动内容，最后沿同一笔订单走查四端并核对回归结果。
+\paragraph{提交节奏与过程可追溯性}图~\ref{fig:proc-git-daily} 按日期汇总了全分支去重后的提交分布，清晰反映出三轮迭代的工程节拍：11 月 3 日出现首个高峰（60 条），集中于 SRS 基线、UML 建模与工程骨架搭建；11 月 7 日形成第二波峰值（35 条），对应 Sprint 1 末端的认证鉴权、订单事务与容器环境联调；11 月 15 日的 28 条提交则对应 Sprint 3 封板前的多端壳层收口、AI 入口合入与导航返回 TDD 修复。进入 11 月下旬后，提交频次显著回落，主要围绕实机验收截图、文档校对与仓库迁移脚本检查展开，没有在封板后引入高风险的新特性改动。
+
+在实际排查回归缺陷时，这套“日期提交图—PR 评审单—飞书决议—缺陷台账”的证据链发挥了直接作用：组员先通过提交分布定位集中修改的日期，再打开对应 PR 查看涉及的接口、迁移脚本与单测改动，结合当日会议纪要确认业务约定，最后沿同一笔订单走查四端并复跑自动化回归。正是凭借这一套轻量化但贯穿始终的 Scrum 与 CMM3 过程记录，四人小组在三周高密度并行开发中既保持了快速响应变更的敏捷度，也守住了主干稳定与过程可追溯的工程底线。

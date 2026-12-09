@@ -1,3 +1,4 @@
+\clearpage
 \chapter{项目交付}\label{chap:delivery}
 
 \ChapterEpigraph{古人学问无遗力，少壮工夫老始成。纸上得来终觉浅，绝知此事要躬行。}{宋·陆游《冬夜读书示子聿》}
@@ -11,18 +12,15 @@
 \begin{table}[!htb]
   \centering
   \caption{项目核心制品归档清单（软件代码与三类工程文档）}\label{tab:artifact-inventory}
-  \ReportTableStyleCompact
-  \renewcommand{\arraystretch}{1.30}\setlength{\tabcolsep}{4.5pt}
-  \begin{tabularx}{\linewidth}{@{}p{7.4em}p{10em}Xp{7.6em}@{}}
-    \toprule
-    \TH{制品分类} & \TH{核心制品内容} & \TH{仓库路径 / 存放位置} & \TH{规模} \\
-    \midrule
+  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{6.5pt}\renewcommand{\arraystretch}{1.32}
+  {\arrayrulecolor{black!22}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{7.2em}|>{\raggedright\arraybackslash}p{9.8em}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{7.4em}@{}}
+    \textbf{制品分类} & \textbf{核心制品内容} & \textbf{仓库路径 / 存放位置} & \textbf{规模} \\[3pt]
     \textbf{代码与运行制品} & 前后端源码、数据库脚本、测试与编排 & \code{elmclient/}、\code{elm_bk/}、\code{elm_bk/db/}、\code{docker-compose.demo.yml}、\code{scripts/} & 447 文件\newline 40.8 KLOC \\
     \textbf{项目定义文档} & SRS 2.0、UML 图、数据字典与接口 & \code{docs/SRS.pdf}、\code{figures/srs/}、第 2 章与附录 A--C、E & 22 项故事\newline 23 表 · 135 接口 \\
     \textbf{过程管理文档} & 迭代任务、每日立会日志、会议纪要与缺陷台账 & GitHub（265 次提交、34 个 PR）、飞书、WPS 台账、第 3 章与附录 F & 3 轮 Sprint\newline 9 次例会 \\
     \textbf{管理与验证文档} & WBS、PERT、甘特图、燃尽与挣值、风险台账 & \code{docs/DEPLOYMENT.md}、\code{evidence/}、第 4--5 章与附录 D、F & 238 h · 12 项风险\newline 575 项测试 \\
-    \bottomrule
-  \end{tabularx}
+  \end{tabularx}}
 \end{table}
 
 \Needspace{10\baselineskip}
@@ -207,11 +205,13 @@ docker compose -f docker-compose.demo.yml ps -a
 
 \subsection{手动部署与运行复核}
 
-2026 年 11 月 16 日实机截图时，我们在无法启动 Docker 的主机上手动搭建了隔离环境：先启动用户态 MySQL 8.0，导入基表、迁移脚本和演示种子；后端由 OpenJDK 17 运行 \code{elm_bk-0.0.1-SNAPSHOT.jar}，用 \code{SPRING_DATASOURCE_URL} 指定数据库，配置 \code{JWT_SECRET} 并打开 \code{APP_DEMO_ENABLED}；前端设好 \code{VUE_APP_API_BASE_URL} 后以 \code{npm run serve} 启动。截图访问的是本机 18381 端口的前端和 18380 端口的后端，浏览器走查连接 MySQL 8.0.46，后端自动化测试仍使用 H2。后端端口调整后，要同步更新 \code{VUE_APP_API_BASE_URL} 并重启前端。
+2026 年 11 月 16 日实机截图时，我们在无法启动 Docker 的主机上手动搭建了隔离环境：先启动用户态 MySQL 8.0，按顺序导入基表 \code{elm_v2.sql}、增量迁移脚本和演示种子；后端由 OpenJDK 17 运行 \code{elm_bk-0.0.1-SNAPSHOT.jar}，用 \code{SPRING_DATASOURCE_URL} 指定隔离库，注入随机生成的 \code{JWT_SECRET} 并打开 \code{APP_DEMO_ENABLED}；前端设好 \code{VUE_APP_API_BASE_URL} 后以 \code{npm run serve} 启动。截图访问的是本机 18381 端口的前端和 18380 端口的后端，浏览器走查直连 MySQL 8.0.46，后端自动化测试仍运行在独立的 H2 内存库中互不干扰。若后端监听端口或本机地址发生调整，需同步更新 \code{VUE_APP_API_BASE_URL} 并重启前端开发服务，确保代理与跨域配置一致。
 
-部署异常按出现的环节排查，既能保留演示数据，也能缩小检查范围（完整对照见附录表~\ref{tab:deploy-troubleshoot}）：
+部署异常按出现的环节分段排查，既能避免误删已有演示数据，也能把定位范围迅速收窄到单个容器或配置项（完整故障对照与处置命令见附录表~\ref{tab:deploy-troubleshoot}）：
 \begin{reportpoints}
-  \item \textbf{启动阶段}\quad 后端读不到签名密钥时，核对配置脚本以及环境变量向后端的传递。
-  \item \textbf{访问阶段}\quad 出现请求错误时，先核对代理路径和访问地址，再检查浏览器是否留有旧令牌。
-  \item \textbf{数据阶段}\quad 浏览和登录正常、个别订单字段为空时，核对旧库迁移与查询依赖。
+  \item \textbf{启动阶段}\quad 后端读不到签名密钥或数据库连接被拒绝时，先核对 \code{ensure-demo-env.sh} 生成的 \code{.env} 文件以及 Compose 环境变量向后端容器的传递，再检查 \code{mysql} 健康状态与 \code{migrate} 容器退出码。
+  \item \textbf{访问阶段}\quad 出现 404、502 或鉴权跳转异常时，先核对 Nginx 的 \code{/api} 与 \code{/uploads/} 代理路径及前端接口地址，再清理浏览器本地存储中残留的旧角色令牌，避免跨角色会话串扰。
+  \item \textbf{数据阶段}\quad 浏览和登录正常但历史订单菜名、订单备注或地址坐标字段为空时，优先核对旧库是否已顺序执行 \code{001}--\code{006} 迁移脚本，再对照 MyBatis 映射检查查询列是否对齐。
 \end{reportpoints}
+
+交付封板前，团队在干净目录中重新检出快照 \code{6ddb219}，顺序执行仓库检查脚本 \code{scripts/check-repository.mjs}、前后端 575 项自动化回归与四端实机冒烟，并将运行环境、命令摘要和通过结果一并归档至 \code{verification.json}，确保本项目的代码、文档与演示环境在任意新主机上均可按本章步骤完整复现。
