@@ -26,8 +26,8 @@
 \begin{table}[!htb]
   \centering
   \caption{过程模型对照与选型理由}\label{tab:process-models}
-  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.32}
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{6.6em}|>{\raggedright\arraybackslash}p{10.2em}|>{\raggedright\arraybackslash}X@{}}
+  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{6.0em}|>{\raggedright\arraybackslash}p{9.2em}|>{\raggedright\arraybackslash}X@{}}
     \textbf{过程模型} & \textbf{适用场景} & \textbf{对本项目的判断} \\[3pt]
     瀑布 / V 模型 & 需求稳定、变更极少 & 自取、地图、AI 等需求逐步明确，末期一次交付风险高 \\
     增量模型 & 可拆分为多个可用版本 & \textbf{采用}：顾客下单、多端履约、治理与 AI 三轮交付 \\
@@ -211,8 +211,8 @@
 \begin{table}[!htb]
   \centering
   \caption{三轮立会与小组工作日志典型问题处理摘录}\label{tab:standup-digest}
-  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.32}
-  \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{2.8em}|>{\raggedright\arraybackslash}p{8.4em}|>{\hsize=1.18\hsize\raggedright\arraybackslash}X|>{\hsize=0.82\hsize\raggedright\arraybackslash}X@{}}
+  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{2.6em}|>{\raggedright\arraybackslash}p{7.8em}|>{\hsize=1.18\hsize\raggedright\arraybackslash}X|>{\hsize=0.82\hsize\raggedright\arraybackslash}X@{}}
     \textbf{日期} & \textbf{迭代 / 问题} & \textbf{根因定位与解决措施} & \textbf{验证结果} \\[3pt]
     11.5 & S1 · 菜名漂移 & 明细未存菜名，补迁移 \code{003} 改读快照 & 快照回归用例通过 \\
     11.7 & S1 · 自取被拦 & 自取沿用外送校验，计价按方式分开 & 双模计价回归通过 \\
@@ -238,10 +238,10 @@
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.9\linewidth]{charts/git-daily.pdf}
+  \includegraphics[width=.84\linewidth]{charts/git-daily.pdf}
   \caption{项目周期每日 Git 提交频次（11 月 1--27 日）}\label{fig:proc-git-daily}
 \end{figure}
 
 \paragraph{提交节奏与过程可追溯性}图~\ref{fig:proc-git-daily} 按日期汇总了全分支去重后的提交分布，清晰反映出三轮迭代的工程节拍：11 月 3 日出现首个高峰（60 条），集中于 SRS 基线、UML 建模与工程骨架搭建；11 月 7 日形成第二波峰值（35 条），对应 Sprint 1 末端的认证鉴权、订单事务与容器环境联调；11 月 15 日的 28 条提交则对应 Sprint 3 封板前的多端壳层收口、AI 入口合入与导航返回 TDD 修复。进入 11 月下旬后，提交频次显著回落，主要围绕实机验收截图、文档校对与仓库迁移脚本检查展开，没有在封板后引入高风险的新特性改动。
 
-在实际排查回归缺陷时，这套“日期提交图—PR 评审单—飞书决议—缺陷台账”的证据链发挥了直接作用：组员先通过提交分布定位集中修改的日期，再打开对应 PR 查看涉及的接口、迁移脚本与单测改动，结合当日会议纪要确认业务约定，最后沿同一笔订单走查四端并复跑自动化回归。正是凭借这一套轻量化但贯穿始终的 Scrum 与 CMM3 过程记录，四人小组在三周高密度并行开发中既保持了快速响应变更的敏捷度，也守住了主干稳定与过程可追溯的工程底线。
+在实际排查回归缺陷时，这套“提交频次—PR 评审—会议纪要—缺陷台账”的证据链发挥了直接作用：组员先按提交日期定位集中改动，再查 PR 核对接口、迁移与单测，结合当日决议确认业务约定，最后沿同一笔订单复测四端。凭借这套轻量化 Scrum 与 CMM3 过程记录，小组在三周并行开发中兼顾了快速响应与主干稳定。

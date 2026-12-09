@@ -54,13 +54,13 @@
 \begin{table}[!htb]
   \centering
   \caption{项目组成员贡献汇总}\label{tab:member-contrib}
-  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.32}
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2em}|>{\raggedright\arraybackslash}p{7.2em}|>{\centering\arraybackslash}p{6.6em}|>{\raggedright\arraybackslash}X@{}}
-    \textbf{成员} & \textbf{承担角色} & \textbf{工时（占比）} & \textbf{核心交付制品与代表性贡献} \\[3pt]
-    李承文 & 组长 / SM / 后端 & 68.0 h (28.6\%) & 统筹三轮 Sprint 与 34 个 PR 审查；完成 JWT 鉴权、订单计价/幂等/并发抢单事务、导航 TDD 重构与 Docker 一键部署 \\
-    范文丽 & 前端 / UI / 看板 & 63.0 h (26.5\%) & 完成 33 个 Vue 3 视图与四端统一壳层；设计 4 套 CSS 变量主题、View Transitions 动效、AI 前端及商家/平台统计看板 \\
-    赵紫怡 & PO / 数据库 / AI & 56.0 h (23.5\%) & 主编 SRS 2.0 与 17 张 UML 建模图；维护 23 张核心表与 \code{001}--\code{006} 迁移快照；实现多模态 AI 服务与脱事务熔断降级 \\
-    仲禹潼 & QA / 测试 / 地图 & 51.0 h (21.4\%) & 维护 WPS 缺陷台账，跟进 12 类缺陷直到修复；牵头 575 项自动化回归与四端实机走查；实现高德 POI 选址与 GCJ-02 距离导航 \\
+  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{5.5pt}\renewcommand{\arraystretch}{1.24}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2em}|>{\raggedright\arraybackslash}p{7.6em}|>{\centering\arraybackslash}p{6.6em}|>{\raggedright\arraybackslash}X@{}}
+    \textbf{成员} & \textbf{承担角色} & \textbf{工时（占比）} & \textbf{核心交付制品与代表性贡献} \\[5pt]
+    李承文 & 组长 / SM / 后端 & 68.0 h (28.6\%) & 统筹三轮 Sprint 与 34 个 PR 审查；完成 JWT 鉴权、订单计价/幂等/抢单事务、导航 TDD 重构与 Docker 部署 \\[5pt]
+    范文丽 & 前端 / UI / 看板 & 63.0 h (26.5\%) & 完成 33 个 Vue 3 视图与四端统一壳层；设计 4 套 CSS 变量主题、View Transitions 动效、AI 前端及统计看板 \\[5pt]
+    赵紫怡 & PO / 数据库 / AI & 56.0 h (23.5\%) & 主编 SRS 2.0 与 17 张 UML 建模图；维护 23 张核心表与 \code{001}--\code{006} 迁移快照；实现多模态 AI 与脱事务降级 \\[5pt]
+    仲禹潼 & QA / 测试 / 地图 & 51.0 h (21.4\%) & 维护 WPS 缺陷台账并闭环 12 类缺陷；牵头 575 项自动化回归与四端实机走查；实现高德 POI 选址与距离导航 \\
   \end{tabularx}
 \end{table}
 
@@ -94,35 +94,30 @@ SRS 初稿只画了正常流程。走查订单和助手时，我和组员补充�
 
 回看整个学期，课程中的大部分知识点都在这个项目里找到了落点。表~\ref{tab:course-map} 把它们与本报告的对应位置列在一起，既是对课程内容的一次复习，也方便读者按知识点查阅我们的做法。
 
-\begingroup
-\ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont
-\renewcommand{\arraystretch}{1.32}\setlength{\tabcolsep}{7pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.2em}|>{\raggedright\arraybackslash}p{8.8em}|>{\raggedright\arraybackslash}p{18.2em}|>{\centering\arraybackslash}p{3.4em}@{}}
-\caption{课程知识点在本项目中的落点}\label{tab:course-map}\\
-\textbf{课程内容} & \textbf{知识点} & \textbf{本项目中的落点} & \textbf{位置} \\[3pt]
-\endfirsthead
-\multicolumn{4}{c}{\tablename\ \thetable{} 续表}\\[3pt]
-\textbf{课程内容} & \textbf{知识点} & \textbf{本项目中的落点} & \textbf{位置} \\[3pt]
-\endhead
-\endfoot
-软件工程基础 & 模块化、信息隐藏 & 分层设计、只读身份字段与条件更新 & 二、六 \\
-软件过程结构 & 五大框架活动 & 一次迭代走完沟通、策划、建模、构建与部署 & 三 \\
-能力成熟度 & CMM 已定义级 & 需求管理、项目策划与验证确认的过程证据 & 三 \\
-过程模型 & 增量、原型与 Scrum & 三轮增量交付，线框原型确认信息架构 & 三 \\
-敏捷开发 & 敏捷宣言、XP 与 TDD & 四条价值观落地，返回循环红—绿—重构 & 三 \\
-软件团队 & 沟通路径、团队毒性 & 6 条沟通路径，单一负责人与公开台账 & 一 \\
-实践原则 & 实践四步精髓 & 双模式结算从用例到落库再到验收 & 二 \\
-项目管理概念 & 4P、Boehm 7W & 7W 界定项目，4P 组织排期 & 二、四 \\
-度量 & LOC、缺陷密度 & 34.9 KLOC，0.34 个/KLOC 的历史基线 & 四 \\
-项目估算 & WBS、PERT 估算 & 三级工作分解，计划 230 h、实际 238 h & 四 \\
-进度安排 & 甘特图、挣值分析 & 里程碑 M1--M4，SPI 与 CPI 三个检查点 & 四 \\
-风险分析 & $\mathit{RE}=P\times C$、RMMM & 12 项风险台账与显露度排序 & 四 \\
-软件测试 & V 模型、黑盒用例 & 四层测试对应，积分抵扣 8 条等价类用例 & 五 \\
-配置管理 & 版本控制与基线 & 主干 + 特性分支，里程碑与报告快照基线 & 三 \\
-软件维护 & 四类维护 & 交付后的纠错、适应、完善与预防工作 & 七 \\
-AI 赋能 & 人机协同三阶段 & 人机结对定位与五条使用规范 & 六 \\
-\end{longtable}
-\endgroup
+\begin{table}[!htb]
+  \centering
+  \caption{课程知识点在本项目中的落点}\label{tab:course-map}
+  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{6.5pt}\renewcommand{\arraystretch}{1.34}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{6.2em}|>{\raggedright\arraybackslash}p{10.0em}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.0em}@{}}
+    \textbf{课程内容} & \textbf{知识点} & \textbf{本项目中的落点} & \textbf{位置} \\[4pt]
+    软件工程基础 & 模块化、信息隐藏 & 分层设计、只读身份字段与条件更新 & 二、六 \\
+    软件过程结构 & 五大框架活动 & 一次迭代走完沟通、策划、建模、构建与部署 & 三 \\
+    能力成熟度 & CMM 已定义级 & 需求管理、项目策划与验证确认的过程证据 & 三 \\
+    过程模型 & 增量、原型与 Scrum & 三轮增量交付，线框原型确认信息架构 & 三 \\
+    敏捷开发 & 敏捷宣言、XP 与 TDD & 四条价值观落地，返回循环红—绿—重构 & 三 \\
+    软件团队 & 沟通路径、团队毒性 & 6 条沟通路径，单一负责人与公开台账 & 一 \\
+    实践原则 & 实践四步精髓 & 双模式结算从用例到落库再到验收 & 二 \\
+    项目管理概念 & 4P、Boehm 7W & 7W 界定项目，4P 组织排期 & 二、四 \\
+    度量 & LOC、缺陷密度 & 34.9 KLOC，0.34 个/KLOC 的历史基线 & 四 \\
+    项目估算 & WBS、PERT 估算 & 三级工作分解，计划 230 h、实际 238 h & 四 \\
+    进度安排 & 甘特图、挣值分析 & 里程碑 M1--M4，SPI 与 CPI 三个检查点 & 四 \\
+    风险分析 & $\mathit{RE}=P\times C$、RMMM & 12 项风险台账与显露度排序 & 四 \\
+    软件测试 & V 模型、黑盒用例 & 四层测试对应，积分抵扣 8 条等价类用例 & 五 \\
+    配置管理 & 版本控制与基线 & 主干 + 特性分支，里程碑与报告快照基线 & 三 \\
+    软件维护 & 四类维护 & 交付后的纠错、适应、完善与预防工作 & 七 \\
+    AI 赋能 & 人机协同三阶段 & 人机结对定位与五条使用规范 & 六 \\
+  \end{tabularx}
+\end{table}
 
 \clearpage
 \section{致谢}\label{sec:acknowledgments}
