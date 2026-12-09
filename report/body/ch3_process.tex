@@ -27,7 +27,6 @@
   \centering
   \caption{过程模型对照与选型理由}\label{tab:process-models}
   \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.32}
-  {\arrayrulecolor{black!22}%
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{6.6em}|>{\raggedright\arraybackslash}p{10.2em}|>{\raggedright\arraybackslash}X@{}}
     \textbf{过程模型} & \textbf{适用场景} & \textbf{对本项目的判断} \\[3pt]
     瀑布 / V 模型 & 需求稳定、变更极少 & 自取、地图、AI 等需求逐步明确，末期一次交付风险高 \\
@@ -35,7 +34,7 @@
     原型模型 & 需求模糊、快速试错 & 局部采用：线框原型确认页面信息架构（图~\ref{fig:def-wireframe}） \\
     螺旋模型 & 大型、高风险项目 & 风险驱动思想保留在风险台账中，完整螺旋对短周期偏重 \\
     Scrum & 需求多变、自组织团队 & \textbf{采用}：三轮 Sprint、每日站会、评审与回顾 \\
-  \end{tabularx}}
+  \end{tabularx}
 \end{table}
 
 \paragraph{敏捷价值观的落地}敏捷宣言的四条价值观在项目中都有具体对应：\textbf{个体和互动}——跨模块问题先开短会再改代码；\textbf{可用的软件}——每轮评审都在运行版本上实际操作，而不是只看文档；\textbf{客户合作}——每轮以真实四端场景走查让“用户视角”直接检验系统；\textbf{响应变化}——自取规则、外部服务降级等变更都在下一轮规划中及时纳入。这并不意味着放弃文档：SRS、接口约定和测试记录仍是我们对照的依据，只是\textbf{前者的优先级更高}。
@@ -212,8 +211,7 @@
 \begin{table}[!htb]
   \centering
   \caption{三轮立会与小组工作日志典型问题处理摘录}\label{tab:standup-digest}
-  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{6.5pt}\renewcommand{\arraystretch}{1.32}
-  {\arrayrulecolor{black!22}%
+  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.32}
   \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{2.8em}|>{\raggedright\arraybackslash}p{8.4em}|>{\hsize=1.18\hsize\raggedright\arraybackslash}X|>{\hsize=0.82\hsize\raggedright\arraybackslash}X@{}}
     \textbf{日期} & \textbf{迭代 / 问题} & \textbf{根因定位与解决措施} & \textbf{验证结果} \\[3pt]
     11.5 & S1 · 菜名漂移 & 明细未存菜名，补迁移 \code{003} 改读快照 & 快照回归用例通过 \\
@@ -222,7 +220,7 @@
     11.10 & S2 · 重复领券 & 缺唯一约束，加判重校验并记流水 & 资产服务三例通过 \\
     11.13 & S3 · 模型拖慢事务 & 外部调用在事务内，移出并加超时 & 3 s 内失败并回退 \\
     11.15 & S3 · 返回循环 & 各页直接返回，按 TDD 收拢路由规则 & 导航回归 42 项通过 \\
-  \end{tabularx}}
+  \end{tabularx}
 \end{table}
 
 \subsection{收尾与复核（11 月下旬）}

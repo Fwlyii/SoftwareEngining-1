@@ -36,14 +36,13 @@
   \centering
   \caption{成员分工与协作接口矩阵}\label{tab:team-matrix}
   \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.32}
-  {\arrayrulecolor{black!22}%
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4em}|>{\raggedright\arraybackslash}p{5.2em}|>{\raggedright\arraybackslash}p{9.8em}|>{\raggedright\arraybackslash}X@{}}
     \textbf{成员} & \textbf{主责方向} & \textbf{Scrum 角色与专项} & \textbf{协作接口与联调关注点} \\[3pt]
     李承文 & 后端开发 & 组长 / SM、积分红包 & 统筹进度与 PR 合并，衔接订单定价、支付、优惠券、积分与钱包流水回退 \\
     范文丽 & 前端开发 & UI 主题、数据看板 & 对齐后端响应字段与页面状态，实现四端界面、主题切换和经营、平台看板 \\
     赵紫怡 & 数据库设计 & PO / SRS、AI 点餐 & 主编 SRS 与数据模型，对接真实菜单、订单权限校验和多模态 AI 服务 \\
     仲禹潼 & 测试工程 & QA 负责人、高德地图 & 组织回归测试与四端实机走查，验证选址、距离估算、骑手导航与降级场景 \\
-  \end{tabularx}}
+  \end{tabularx}
 \end{table}
 
 \paragraph{需求与迭代}赵紫怡按 P0、P1、P2 将用例纳入 Product Backlog，并在 SRS 中写明各角色的操作、异常处理和验收条件。评审上下文图、用例图、领域类图和状态机图时发现的命名差异先记入飞书，再在 SRS 2.0 中统一。李承文把任务分配到三个 Sprint 并设置里程碑，主持站会、评审和回顾。前后端对字段或状态含义有分歧时，由他召集成员确认接口约定。他同时负责主干保护、PR 评审、冲突处理和仓库检查脚本 \code{scripts/check-repository.mjs}，交付前核对风险台账、测试记录与部署材料。
