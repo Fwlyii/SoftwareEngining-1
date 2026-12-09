@@ -119,12 +119,12 @@ OPF 过程改进 & 在迭代回顾中整理接口协作和 AI 使用的改进动
 \begin{longtable}{L{.15\linewidth}L{.27\linewidth}L{.50\linewidth}}
 \caption{九次线上组会主要议题与行动}\label{tab:meeting-log}\\
 \toprule
-\textbf{次序与日期} & \textbf{议题} & \textbf{行动与归档} \\
+\textbf{次序／复盘日} & \textbf{议题} & \textbf{行动与归档} \\
 \midrule
 \endfirsthead
 \multicolumn{3}{c}{\tablename\ \thetable{} 续表}\\
 \toprule
-\textbf{次序与日期} & \textbf{议题} & \textbf{行动与归档} \\
+\textbf{次序／复盘日} & \textbf{议题} & \textbf{行动与归档} \\
 \midrule
 \endhead
 \bottomrule
@@ -144,7 +144,7 @@ OPF 过程改进 & 在迭代回顾中整理接口协作和 AI 使用的改进动
 
 \section{各轮任务与站会记录}
 
-任务表列出对应用户故事、分工、前置依赖及估算工时。表中二级任务均已完成。站会表按日期给出阶段进展与提交线索，关键缺陷的处理过程见正文各轮迭代。
+任务表列出对应用户故事、分工、前置依赖及估算工时。表中二级任务均已完成。站会表按课程复盘日列出进展，提交号用于定位相应改动，关键缺陷的处理过程见正文各轮迭代。
 
 
 \subsection{Sprint 1}
@@ -176,12 +176,12 @@ T108 & Docker 基础编排、认证与下单自动化测试用例 & \code{US001-
 \begin{longtable}{L{.14\linewidth}L{.78\linewidth}}
 \caption{Sprint 1 站会进展与提交索引}\label{tab:sprint1-daily}\\
 \toprule
-\textbf{日期} & \textbf{主要进展与处理} \\
+\textbf{复盘日} & \textbf{主要进展与处理} \\
 \midrule
 \endfirsthead
 \multicolumn{2}{c}{\tablename\ \thetable{} 续表}\\
 \toprule
-\textbf{日期} & \textbf{主要进展与处理} \\
+\textbf{复盘日} & \textbf{主要进展与处理} \\
 \midrule
 \endhead
 \bottomrule
@@ -225,12 +225,12 @@ T207 & 登录页重构、AI 入口迁移与 WPS 集中缺陷筛查 & \code{US008
 \begin{longtable}{L{.14\linewidth}L{.78\linewidth}}
 \caption{Sprint 2 站会进展与提交索引}\label{tab:sprint2-daily}\\
 \toprule
-\textbf{日期} & \textbf{主要进展与处理} \\
+\textbf{复盘日} & \textbf{主要进展与处理} \\
 \midrule
 \endfirsthead
 \multicolumn{2}{c}{\tablename\ \thetable{} 续表}\\
 \toprule
-\textbf{日期} & \textbf{主要进展与处理} \\
+\textbf{复盘日} & \textbf{主要进展与处理} \\
 \midrule
 \endhead
 \bottomrule
@@ -272,12 +272,12 @@ T308 & 575 项全量回归验证与 11 月 16 日四端全链路验收 & 全部 
 \begin{longtable}{L{.14\linewidth}L{.78\linewidth}}
 \caption{Sprint 3 站会进展与提交索引}\label{tab:sprint3-daily}\\
 \toprule
-\textbf{日期} & \textbf{主要进展与处理} \\
+\textbf{复盘日} & \textbf{主要进展与处理} \\
 \midrule
 \endfirsthead
 \multicolumn{2}{c}{\tablename\ \thetable{} 续表}\\
 \toprule
-\textbf{日期} & \textbf{主要进展与处理} \\
+\textbf{复盘日} & \textbf{主要进展与处理} \\
 \midrule
 \endhead
 \bottomrule
@@ -285,8 +285,8 @@ T308 & 575 项全量回归验证与 11 月 16 日四端全链路验收 & 全部 
 11.13 & 设计首页动效，联调管理侧仲裁与助手，将外部模型请求移出数据库事务。 \\
 11.14 & 交付首页、分类及 AI 转场（\code{9b1a849}--\code{28b5666}），按 \code{prefers-reduced-motion} 减弱动画。 \\
 11.15 & 合入 AI 分支，复测导航、窄屏、自取、主题与游客浏览。关闭语音抽屉时释放音轨（\code{ddbeb3a}），云端部署解耦（\code{5418af1}）。 \\
-11.16 & 以 \code{17f80ab} 集成高德选址和 GCJ-02 距离，修复离线路径（\code{74e8dbc}），为四端实机验收做准备。 \\
-11.17--19 & 完成 8 项端到端实机场景复核，复跑后端 340 项、前端 235 项，归档设计差异和未配置密钥时的检查结果。 \\
+11.16 & 以 \code{17f80ab} 集成高德选址和 GCJ-02 距离，修复离线路径（\code{74e8dbc}），在报告采用的快照上完成四端走查。 \\
+11.17--19 & 完成 8 项端到端实机场景复核，核对 16 日回归结果（后端 340 项、前端 235 项），归档设计差异和未配置密钥时的检查结果。 \\
 \end{longtable}
 
 
@@ -362,12 +362,12 @@ T308 & 575 项全量回归验证与 11 月 16 日四端全链路验收 & 全部 
 \begin{longtable}{C{.10\linewidth}L{.22\linewidth}C{.13\linewidth}L{.46\linewidth}}
 \caption{项目核心里程碑（M1--M4）检查与达成结果表}\label{tab:milestones}\\
 \toprule
-\textbf{里程碑} & \textbf{里程碑名称} & \textbf{计划/实际日} & \textbf{标志性准出交付物} \\
+\textbf{里程碑} & \textbf{里程碑名称} & \textbf{复盘计划/完成日} & \textbf{标志性准出交付物} \\
 \midrule
 M1 & SRS 2.0 需求冻结 & 11.6 / 11.6 & 17 张 UML/draw.io 建模图、23 张表 DDL 与 22 项用户故事基线。 \\
 M2 & MVP 核心链路贯通 & 11.7 / 11.7 & 游客/顾客浏览、购物车、防重提交、取消回滚与登录鉴权跑通。 \\
-M3 & 四端全链路联调封板 & 11.15 / 11.15 & 商家/骑手/管理端协同、资产积分体系、AI 多模态与统一壳层合入 \code{main}。 \\
-M4 & 验收交付与文档归档 & 11.19 / 11.19 & 575 项回归通过，完成四端实机验收与 Docker 演示配置。 \\
+M3 & 四端主流程联调封板 & 11.15 / 11.15 & 商家/骑手/管理端协同、资产积分体系、AI 多模态与统一壳层合入 \code{main}。 \\
+M4 & 功能验收与结果汇总 & 11.19 / 11.19 & 575 项回归通过，完成四端实机验收与 Docker 演示配置。 \\
 \bottomrule
 \end{longtable}
 
@@ -417,7 +417,7 @@ R012 运维 & 中／中 & 云端与本地的数据库、上传或字体配置不
 \endhead
 \bottomrule
 \endfoot
-R001 & 11.15 已解决 & 以 PR 和 \code{api-contract-cleanup.test.mjs}、\code{ApiContractCleanupTest} 固化契约，新接口同步更新断言。 \\
+R001 & 11.15 已缓解 & 契约测试已覆盖状态编码与流转；状态 2 的中文名称仍待统一，见附录 G。 \\
 R002 & 11.5 已解决 & 菜名快照迁移与 \code{OrderNameSnapshotJourneyTest} 通过，继续核对历史查询的数据来源。 \\
 R003 & 11.8 已解决 & 库存和任务采用条件更新，任务成功更新后递增 \code{version}。订单用幂等索引约束重复提交，压测关注行锁冲突。 \\
 R004 & 11.15 已解决 & \code{RequestIdentityBoundaryTest}、\code{SecurityHardeningTest} 验证，新增接口检查鉴权上下文。 \\
@@ -436,7 +436,7 @@ R012 & 11.15 已解决 & \code{5418af1} 解除云端的本机路径依赖，按 
 \clearpage
 \section{任务 PERT 三点估算与成员工时明细}
 
-本节收录第~\ref{chap:management}~章（表~\ref{tab:pert-estimation} 与图~\ref{fig:mgmt-workload}）对应的全部 11 组任务包 PERT 三点估算明细（表~\ref{tab:pert-detail}）以及四位成员各轮精确投入工时对照（表~\ref{tab:member-workload}）。
+本节收录第~\ref{chap:management}~章（表~\ref{tab:pert-estimation} 与图~\ref{fig:mgmt-workload}）对应的全部 11 组任务包 PERT 三点估算明细（表~\ref{tab:pert-detail}）与成员工时（表~\ref{tab:member-workload}）。T301--303、T307--308 的任务排期分别为 30、18~h，PERT 期望值分别为 28、20~h；第三轮两种估算均合计 82~h。
 
 \begin{longtable}{@{}L{.11\linewidth}L{.355\linewidth}R{.052\linewidth}R{.052\linewidth}R{.052\linewidth}R{.068\linewidth}R{.060\linewidth}R{.068\linewidth}R{.078\linewidth}@{}}
 \caption{核心任务三点估算（PERT）与实际工时偏差明细}\label{tab:pert-detail}\\
