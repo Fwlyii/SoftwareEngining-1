@@ -12,7 +12,7 @@
 
 \paragraph{业务场景}学校和周边店铺的午餐订单集中在很短的时段里。人工记录、微信接龙和电话都能接单，但一忙起来就容易漏掉收货地址、菜品规格或起送金额。顾客改为到店自取时，商家仍要备餐，骑手却不必接手。我们用\textbf{订单状态}记录每一步由谁完成，并能从订单明细回查处理结果。
 
-\paragraph{干系人诉求}梳理干系人后，各端要解决的问题逐渐清晰。商家需要自己调整营业状态、库存和满减；骑手在工作台抢单、确认到店和取餐，并能上报异常；商家和骑手的准入由管理员审核，送不下去的订单也交给管理员处理。顾客则先按口味和忌口挑菜，再看清满减、会员折扣、优惠券和积分各抵扣了多少。
+\paragraph{干系人诉求}梳理干系人后，各端要解决的问题逐渐清晰。商家需要自己调整营业状态、库存和满减；骑手在工作台抢单、确认到店和取餐，并能上报异常；管理员审核商家和骑手的准入申请，并处理骑手上报的配送异常。顾客则先按口味和忌口挑菜，再看清满减、会员折扣、优惠券和积分各抵扣了多少。
 
 \paragraph{交易难点}店铺日后改价、改名或下架，原来的账单仍要说得清。同时买最后一份菜、两名骑手同时抢一单、弱网下重复提交或支付，都需要明确的结果。我们把\textbf{库存、任务归属和资金}分别放进相应的事务边界，并将这些情形列入联调和回归。
 
@@ -87,21 +87,21 @@
 
 \subsection{Product Backlog}
 
-我们把《软件需求规格说明书》（SRS）中的用例整理为 22 项用户故事（\code{US001}--\code{US022}），并保留它们在 \code{UC-COM/CUS/MER/RID/ADM/AI/MKT/PER} 中的来源编号。按 MoSCoW 分级后，\textbf{P0 优先处理交易和履约}，P1 包括资产、评价等增量，P2 为图片识菜和语音草稿。表~\ref{tab:backlog-summary} 由附录表~\ref{tab:product-backlog} 的明细汇总而来，共 113 点；第~\ref{chap:management} 章的 118 点则来自三轮 Sprint 的过程计划。
+我们把《软件需求规格说明书》（SRS）中的用例整理为 22 项用户故事（\code{US001}--\code{US022}），并保留它们在 \code{UC-COM/CUS/MER/RID/ADM/AI/MKT/PER} 中的来源编号。按 MoSCoW 分级后，\textbf{P0 优先处理交易和履约}，P1 包括资产、评价等增量，P2 为图片识菜和语音草稿。三轮迭代分别计划 42、40、36 个故事点，共 118 点。表~\ref{tab:backlog-summary} 按优先级列出故事数量与迭代计划点数，燃尽图和迭代完成率均以迭代计划为准。
 
 \begin{table}[!htb]
   \centering
-  \caption{Product Backlog 优先级与故事点}\label{tab:backlog-summary}
+  \caption{需求优先级与迭代计划点数}\label{tab:backlog-summary}
   \ReportTableStyle
   \begin{tabularx}{\linewidth}{@{}p{5.6em}Xccl@{}}
     \toprule
-    \TH{优先级} & \TH{MoSCoW 业务定位} & \TH{故事数} & \TH{故事点（占比）} & \TH{主要迭代} \\
+    \TH{优先级} & \TH{MoSCoW 业务定位} & \TH{故事数} & \TH{计划点（占比）} & \TH{主要迭代} \\
     \midrule
-    P0（Must） & 核心交易、四端履约、权限与异常仲裁 & 15 & 78（69.03\%） & Sprint 1--2 \\
-    P1（Should） & 资产优惠、评价、偏好、看板及结构化助手 & 6 & 30（26.55\%） & Sprint 2--3 \\
-    P2（Could） & 图片识菜和语音点餐草稿 & 1 & 5（4.42\%） & Sprint 3 \\
+    P0（Must） & 核心交易、四端履约、权限与异常仲裁 & 15 & 78（66.10\%） & Sprint 1--2 \\
+    P1（Should） & 资产优惠、评价、偏好、看板及结构化助手 & 6 & 31（26.27\%） & Sprint 2--3 \\
+    P2（Could） & 图片识菜和语音点餐草稿 & 1 & 9（7.63\%） & Sprint 3 \\
     \midrule
-    \textbf{合计} & \textbf{四端业务与扩展需求} & \textbf{22} & \textbf{113（100\%）} & \textbf{Sprint 1--3} \\
+    \textbf{合计} & \textbf{四端业务与扩展需求} & \textbf{22} & \textbf{118（100\%）} & \textbf{Sprint 1--3} \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -109,7 +109,7 @@
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=.98\linewidth]{charts/backlog-donut.pdf}
-  \caption{需求优先级、业务域双环构成与三轮 Sprint 收敛节奏}\label{fig:backlog-donut}
+  \caption{左图为需求清单的原始估算，右图为三轮迭代计划点数}\label{fig:backlog-donut}
 \end{figure}
 
 \subsection{从用户故事到验收场景}
@@ -190,7 +190,7 @@
 
 \paragraph{默认地址}脚本从各顾客仍在使用的地址中选取主键最小的一条设为默认，其余地址及其归属全部保留。之后由地址管理功能维护默认项；没有历史地址的账号保持原状，录入首条地址时自动设为默认。
 
-\paragraph{缺失的历史资料}有些资料原本就没有留下。订单明细新增菜名快照后，旧订单该列为空，详情页显示“名称未留存”；地图坐标、兴趣点编号和格式化地址也允许为空，原有地址照常以文字显示，顾客重新选址后才写入坐标。这样新功能上线后，旧数据打开的订单和地址仍然可用。
+\paragraph{缺失的历史资料}有些资料原本就没有留下。订单明细新增菜名快照后，旧订单该列为空，详情页显示“名称未留存”；地图坐标、兴趣点编号和格式化地址也允许为空，原有地址照常以文字显示，顾客重新选址后才写入坐标。升级后，用户仍可查看历史订单，也可继续使用原有收货地址。
 
 \subsection{并发控制与事务接口}
 

@@ -40,7 +40,7 @@
   \textbf{01 约束输入}\quad 先附上项目现有 DTO、表结构与权限红线，限定生成上下文；\quad
   \textbf{02 辅助产出}\quad 由 AI 起草迁移 SQL、映射模板与边界单测样板；\quad
   \textbf{03 人工审计}\quad 逐项核查身份来源、更新条件、空值处理与事务起止；\quad
-  \textbf{04 门禁验证}\quad 经 \code{./mvnw test}、\code{npm test} 与 PR 复核放行，漂移则打回重写。}
+  \textbf{04 门禁验证}\quad 若草稿与接口约定不符，由负责人修改后复测。\code{./mvnw test} 和 \code{npm test} 均通过且 PR 评审通过后，方可合入。}
 
 给 AI 布置任务时，我们先附上项目现有的 DTO、表结构和业务条件（图~\ref{fig:ai-collab-loop} 第一步）；拿到草稿后，组员检查身份来源、更新条件、空值和事务的起止，约定应当看到的结果，再运行 \code{./mvnw test} 和 \code{npm test}。像管理员检索这类时序问题，AI 能提示几处可疑调用，但\textbf{哪次请求回来得晚，仍要靠浏览器复现和写好的用例来确认}。
 
@@ -50,7 +50,7 @@
 
 \CaseCard{核查二：测试最后比较的是哪个值}{结算接口响应成功以后，还要查清用的是哪一份价格。\code{OrderPricingTrustBoundaryTest} 对照服务端算出的应收金额，检查请求里多传的价格字段是否改变结果。图片或语音服务缺少密钥时，后端统一返回 \code{503 FEATURE_UNAVAILABLE}，前端给出具体提示。这些结果写成断言后，每次回归都会再查一遍。}
 
-核查一的修改落到代码上，只是在 DTO 字段上加了一行注解（代码~\ref{lst:readonly}），但它把“我是谁”的判断彻底收回到了服务端。
+代码~\ref{lst:readonly} 中的只读注解使服务端在解析请求体时忽略客户端传入的 \code{userId}。当前用户 ID 由服务端从认证上下文取得。
 
 \Needspace{12\baselineskip}
 \begin{lstlisting}[language=Java,caption={请求体中的用户 ID 只读，由服务端从登录态注入（AiChatRequestDTO）},label={lst:readonly}]

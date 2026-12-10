@@ -78,7 +78,7 @@ AI 与页面返回规则 & \code{06780ac} & \code{12c3d6e} & \code{d319c5e} & �
 \endhead
 \bottomrule
 \endfoot
-E2E-01 & 四端登录与路由隔离 & 分别使用 \code{demo_user}/\code{demo_merchant}/\code{demo_rider}/\code{demo_admin} 登录。跨端访问受保护路由时\mbox{自动重定向。} & 通过 & 图~\ref{fig:def-ui-auth} \\
+E2E-01 & 四端登录与路由隔离 & 分别使用 \code{demo_user}/\code{demo_merchant}/\code{demo_rider}/\code{demo_admin} 登录。跨端访问受保护路由时\mbox{自动重定向。} & 通过 & 图~\ref{fig:proc-four-roles}；前端用例~59 \\
 E2E-02 & 游客浏览与店铺休息拦截 & 未登录访问 \code{/index} 与 \code{/businessInfo}。查看在售库存，休息店铺不能下单。 & 通过 & 图~\ref{fig:def-ui-customer} \\
 E2E-03 & 购物车加购与订单快照 & 加购菜品进入 \code{/cart} 结算。查看 \code{/listDetail} 验证下单菜名快照、单价与状态时间线。 & 通过 & 图~\ref{fig:def-ui-customer} \\
 E2E-04 & 钱包资产与主题持久化 & 查看余额 \yen 100.00、1200 积分与 2 张红包。切换“薄荷青”主题后刷新，主题仍生效。 & 通过 & 图~\ref{fig:def-ui-customer} \\
