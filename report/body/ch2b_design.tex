@@ -101,7 +101,7 @@ return new OrderQuote(money(subtotal), money(merchantDiscount),
 
 骑手上报异常时，系统保存异常前的任务状态，管理员据此选择处理动作：
 \begin{reportpoints}
-  \item \textbf{恢复}\quad 任务回到异常前的节点，由原骑手继续配送。
+  \item \textbf{恢复}\quad 对于已接单、已到店或配送中的任务，管理员可将其恢复至异常发生前的状态，由原骑手继续履约。若任务在已送达后上报异常，则不支持直接恢复至已送达状态，需由管理员根据实际情况选择改派或取消。
   \item \textbf{改派}\quad 清除原骑手归属，任务重新进入接单大厅。
   \item \textbf{取消}\quad 关闭配送与订单，并按原订单回退库存、优惠券、积分和余额。
 \end{reportpoints}
