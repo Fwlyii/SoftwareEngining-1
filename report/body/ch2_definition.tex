@@ -30,7 +30,7 @@
 
 \subsection{项目定义与目标用户}
 
-项目名称为\textbf{轻量级外卖服务平台}（面向校园场景，内部代号“饿了吧”）。平台面向四类用户，它们之间的职责与交互边界见图~\ref{fig:def-actors}：
+项目名称为\textbf{轻量级外卖服务平台}（面向校园场景，内部代号“饿了吧”）。平台面向顾客、商家、骑手和管理员四类用户。各类用户共享账号管理、业务角色管理和消息通知等基础功能，如图~\ref{fig:def-actors} 所示。在此基础上，各类用户分别承担以下业务职责。
 
 \begin{reportpoints}
   \item \textbf{顾客}\quad 校园及周边消费者。游客可以浏览店铺和菜单，登录后管理偏好、地址和购物车；下单支持部分勾选、外送或自取及多种优惠，完成后可以评价、点赞或收藏，选菜时可求助 AI 助手。
@@ -42,7 +42,7 @@
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=.60\linewidth]{srs/10-user-use-case.png}
-  \caption{系统四端参与者职责与交互边界}\label{fig:def-actors}
+  \caption{用户公共功能用例图}\label{fig:def-actors}
 \end{figure}
 
 立项时，我们用 Boehm 的 7W 原则~\cite{pressman2020} 把项目的本质问清楚（表~\ref{tab:boehm-7w}），作为后续规划、分工和验收的共同基准。
