@@ -33,14 +33,15 @@
   \draw[arr] (s4.east) -- node[lbl,above=1pt]{确认/超时} (s5.west);
   \draw[arr] (s5.east) -- (459,108);
 
-  % 配送异常挂起汇总汇流线（来自 已接单 / 已到店 / 配送中）
-  \draw[black!65,line width=.65pt] (s1.south) -- (144,86) -- (288,86) -- (s3.south);
+  % 配送异常挂起汇总汇流线（来自 已接单 / 已到店 / 配送中 / 已送达）
+  \draw[black!65,line width=.65pt] (s1.south) -- (144,86) -- (360,86) -- (s4.south);
+  \draw[black!65,line width=.65pt] (s3.south) -- (288,86);
   \draw[black!65,line width=.65pt] (s2.south) -- (216,86);
   \draw[arr] (216,86) -- node[lbl,right=2pt]{骑手上报异常} (216,70);
 
   % 配送异常仲裁框
   \draw[exbox] (124,42) rectangle (308,70);
-  \node[font=\fontsize{8.4bp}{9.5bp}\selectfont\bfseries,text=black!90] at (216,61) {配送异常（状态 9 · 挂起仲裁）};
+  \node[font=\fontsize{8.4bp}{9.5bp}\selectfont\bfseries,text=black!90] at (216,61) {配送异常（订单状态 9）};
   \node[font=\fontsize{7.1bp}{8.2bp}\selectfont,text=black!72] at (216,49) {地址异常 / 商家未出餐 / 无法联系顾客 / 其他异常};
 
   % 三条管理员仲裁分支

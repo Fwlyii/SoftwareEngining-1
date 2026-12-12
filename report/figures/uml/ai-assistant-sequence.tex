@@ -46,7 +46,7 @@
   % 分支 2：多模态外调（脱事务）
   \draw[dashed,black!55,line width=.5pt] (94,185) -- (418,185);
   \node[anchor=west,font=\fontsize{6.6bp}{7.6bp}\selectfont\itshape,fill=white,inner sep=1.2pt,text=black!70] at (124,174) {[图片识菜 / 语音转写（脱事务外调，10s 超时）]};
-  \draw[msg] (\xb+2.5,158) -- node[mlbl,above=1.5pt]{调用 DashScope / DeepSeek 识别} (\xd-2.5,158);
+  \draw[msg] (\xb+2.5,158) -- node[mlbl,above=1.5pt]{调用 DashScope 识别} (\xd-2.5,158);
   \draw[ret] (\xd-2.5,140) -- node[mlbl,above=1.5pt]{菜名关键词 / 失败返 503 提示} (\xb+2.5,140);
   \draw[msg] (\xb+2.5,122) -- node[mlbl,above=1.5pt,pos=0.62]{按关键词回查真实在售菜品} (\xe,122);
 
@@ -56,7 +56,7 @@
   % 4. opt 顾客确认加购
   \draw[frag] (8,10) rectangle (474,80);
   \node[ftag] at (8,80) {opt 顾客主动点击“加入购物车”};
-  \draw[msg] (\xa,56) -- node[mlbl,above=1.5pt,pos=0.52]{POST /api/carts（携带 foodId 与数量）} (\xf-2.5,56);
-  \draw[msg] (\xf-2.5,39) -- node[mlbl,above=1.5pt,pos=0.5]{复核上架、库存与单价} (\xe,39);
-  \draw[ret] (\xf-2.5,22) -- node[mlbl,above=1.5pt,pos=0.52]{200 OK（写入购物车，返回最新金额）} (\xa,22);
+  \draw[msg] (\xa,56) -- node[mlbl,above=1.5pt,pos=0.52]{POST /api/carts/items（foodId、quantity）} (\xf-2.5,56);
+  \draw[msg] (\xf-2.5,39) -- node[mlbl,above=1.5pt,pos=0.5]{核对上架与库存} (\xe,39);
+  \draw[ret] (\xf-2.5,22) -- node[mlbl,above=1.5pt,pos=0.52]{200 OK（返回购物车条目 ID）} (\xa,22);
 \end{tikzpicture}
