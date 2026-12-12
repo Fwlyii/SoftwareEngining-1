@@ -15,10 +15,10 @@
 \bottomrule
 \endfoot
 结构化智能助手（问答与订单咨询） & \code{/api/v1/assistant/messages}\newline\code{StructuredAssistant}\allowbreak\code{ServiceImpl} & 使用 DeepSeek 提供智能问答服务，具体模型通过配置文件指定。当未配置 API 密钥或外部服务不可用时，系统自动切换到本地问答和订单查询功能。 \\
-条件智能推荐（关联真实菜单） & \code{/api/ai/chat/recommendations}\newline\mbox{\code{RuleBased}}\allowbreak\mbox{\code{RecommendationAdapter}} & 查询 MySQL 中在售且有库存的菜品，结合用户偏好与历史订单生成候选卡片。顾客可在卡片确认加购。 \\
+按条件推荐菜品 & \code{POST /api/v1/recommendations}\newline\mbox{\code{RuleBased}}\allowbreak\mbox{\code{RecommendationAdapter}} & 顾客输入菜名、份数和预算后，系统先检查库存和限购，再估算结算金额。顾客授权后，还会参考口味偏好和购买记录。 \\
 多轮对话与\mbox{历史管理} & \code{/api/ai/chat/**}\newline\code{AiChatServiceImpl} & 按 \code{session_id} 持久化至 \code{ai_chat_history}，支持会话查询、单条删除与\mbox{保留最新 N 条清理。} \\
-图片识菜与\mbox{菜品匹配} & \code{/api/v1/dish-recognitions}\newline\mbox{\code{DashScopeImage}}\allowbreak\mbox{\code{RecognitionAdapter}} & 接入 DashScope 视觉模型（默认 \code{qwen-vl-plus}）。图片大小上限为 5~MB。未配置凭证时返回 503。 \\
-语音点菜\mbox{草稿生成} & \code{/api/v1/voice-order-drafts}\newline\code{DashScopeSpeechAdapter} & 接入 DashScope 语音识别（默认 \code{qwen3-asr-flash}）。关闭抽屉主动释放麦克风流。支持文本兜底。 \\
+图片识菜与\mbox{菜品匹配} & \code{/api/v1/dish-recognitions}\newline\mbox{\code{DashScopeImage}}\allowbreak\mbox{\code{RecognitionAdapter}} & 图片上限为 5~MB。系统把识别出的关键词与在售菜品匹配，最多列出 6 项供顾客选择。缺少百炼配置时，直接请求返回 409。 \\
+语音点菜\mbox{草稿生成} & \code{/api/v1/voice-order-drafts}\newline\code{DashScopeSpeechAdapter} & 根据转写结果提取菜名、份数、口味和预算，生成可修改的草稿。缺少百炼配置时，直接请求返回 409，顾客仍可手动选菜。 \\
 \end{longtable}
 
 \section{需求与实现对照}
@@ -38,7 +38,8 @@
 \bottomrule
 \endfoot
 订单阶段\mbox{命名口径} & SRS 中阶段 2 写作“制作中”，代码枚举写作“待派单”，前端另有 \code{ORDER_STATUS} 映射。 & 统一阶段枚举与中文标签，消除跨端歧义。 \\
-高德检索与\mbox{多模态点餐} & 高德检索和图片识菜都能正常使用。语音点餐换用百炼原生接口后才跑通，目前只在测试程序里做了这项调整。 & 在项目中接入百炼原生语音接口，再核对点餐草稿中的菜名、份数和备注。 \\
+高德检索与\mbox{多模态点餐} & 高德检索和图片识菜都得到了预期结果。所选语音模型在测试程序改用百炼原生接口后，正确转写了点餐要求。 & 把原生语音接口接入项目，分别用浏览器录音和本地音频文件测试，检查点餐草稿能否修改和重新匹配。 \\
+订单评价配图 & 需求允许每条评价附 0--3 张图片。当前评价页只提交评分和文字，后端仅限制图片信息字段的长度。 & 增加选图和上传入口。按需求检查 JPG、PNG、WebP 格式和单张 5~MB 上限，验证 3 张能提交、第 4 张会被拒绝。 \\
 分布式缓存与高并发压测 & Redis 配置仍处于注释状态，缺少并发压测与 AI 限流数据。 & 引入 Redis 缓存，用 JMeter 或 k6 压测抢单、下单和 AI 接口。 \\
 个人与商家\mbox{财务深化} & 钱包与会员为演示用的模拟能力，未对接真实支付与对账。 & 接入支付网关回调验签、对账单与骑手结算。 \\
 \end{longtable}

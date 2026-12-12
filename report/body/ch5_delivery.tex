@@ -7,7 +7,7 @@
 
 \section{项目制品总览与归档清单}\label{sec:deliv-artifacts}
 
-围绕课程对\textbf{项目制品（软件代码及项目定义、过程管理、项目管理全套文档）}的考核要求，表~\ref{tab:artifact-inventory} 按四类列出最终归档的制品、它们在仓库里的位置和规模（以源码快照 \code{6ddb219} 为准）。
+表~\ref{tab:artifact-inventory} 列出了代码、需求、过程记录和验收材料。我们用轻量级外卖平台的 \code{6ddb219} 版本核对代码和运行结果。前后端源码、数据库脚本和部署说明放在项目仓库，课程报告的正文、插图和回归记录放在课程仓库的 \code{report/} 目录。表中代码和部署文件的路径从项目根目录算起，插图和测试记录的路径从 \code{report/} 算起。
 
 \begin{table}[!htb]
   \centering
@@ -21,6 +21,10 @@
     \textbf{管理与验证文档} & WBS、PERT、甘特、燃尽与挣值、风险台账 & \code{docs/DEPLOYMENT.md}、\code{evidence/}、第 4--5 章与附录 D、F & 238 h · 12 风险\newline 575 项测试 \\
   \end{tabularx}
 \end{table}
+
+\paragraph{拿到材料后如何复核}先在源码目录找到 \code{docker-compose.demo.yml}，确认同级目录有 \code{elm_bk/}、\code{elmclient/} 和 \code{scripts/}。如果直接用压缩包里的代码，可以从代码~\ref{lst:compose} 的第 2 步开始。如果从仓库下载，先切换到报告对应的版本，避免后续改动影响复现结果。
+
+查某个功能时，可以从需求一直对照到运行结果。比如顾客按预算选菜，先看第 2 章对顾客操作的说明，再看附录 C 的第 133 号接口，最后在后端的 \code{AssistantIntegrationTest} 中找到两份牛肉面的预算用例。查整套回归的结果时，打开 \code{evidence/2026-11-16/}，分别核对前后端日志中的通过、失败和跳过数量。第 6 章单独记录了调用外部模型时的输入和返回结果，这些接口检查没有重复计入 575 项自动化测试。
 
 \Needspace{10\baselineskip}
 \section{项目测试文档}\label{sec:deliv-test}
@@ -189,6 +193,7 @@ test('AI main -> tool -> return -> return exits to the original page', async () 
 # 1. 克隆仓库并进入根目录
 git clone --branch main https://github.com/Fwlyii/lightweight-takeout-platform.git
 cd lightweight-takeout-platform
+git checkout --detach 6ddb21994aabad4578b3d2afe3c7ce1cf735e590
 # 2. 生成本地 .env，取 64 字节随机值作为 JWT_SECRET（需 zsh 与 OpenSSL）
 zsh scripts/ensure-demo-env.sh
 # 3. 构建镜像并启动 mysql、migrate、backend、frontend 四个服务

@@ -38,7 +38,7 @@
 资产与互动 & \code{user_asset} & \code{user_id} 唯一，\code{balance}、\code{points} 和 \code{membership_expire} 分别保存余额、积分和会员到期时间。 \\
 资产与互动 & \code{user_coupon} & \code{discount_amount}、\code{min_order_amount}、\code{expires_at} 与 \code{used} 记录面额、门槛、有效期和核销状态。\code{order_id} 关联\mbox{使用的订单。} \\
 资产与互动 & \code{user_asset_ledger} & \code{type}、\code{amount}、\code{points_delta} 和 \code{reference_id} 记录变更类型、金额、积分差额与业务来源。 \\
-资产与互动 & \code{review} & \code{order_id} 唯一。\code{rating}、\code{content}、\code{images} 和 \code{merchant_reply} 记录评分、内容、图片和回复，\code{is_hidden} 控制公开展示。 \\
+资产与互动 & \code{review} & \code{order_id} 唯一。\code{rating} 和 \code{content} 存放评分和文字，\code{merchant_reply} 保存商家回复，\code{is_hidden} 控制公开展示。\code{images} 是预留的图片信息字段。 \\
 资产与互动 & \code{notification} & \code{user_id} 对应接收者。\code{notification_type}、\code{notification_content}、\code{is_read} 和 \code{read_time} 支持\mbox{站内消息列表。} \\
 资产与互动 & \code{user_preference} & \code{user_id} 唯一。\code{theme}、\code{spicy_level} 及口味、忌口和品类标签支持主题与个性化推荐。 \\
 资产与互动 & \code{ai_chat_history} & \code{user_id} 与 \code{session_id} 定位会话，保存问答、类型、\mbox{耗时及上下文。} \\

@@ -93,7 +93,7 @@
   \begin{minipage}[c]{.37\linewidth}
     \centering
     \captionsetup{type=table}
-    \caption{三轮 Sprint 速率与完成率}\label{tab:sprint-velocity}
+    \caption{三轮 Sprint 点数完成率}\label{tab:sprint-velocity}
     \ReportTableStyleCompact
     \renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{3.5pt}
     \begin{tabular}{@{}lccc@{}}
@@ -111,6 +111,10 @@
 \end{figure}
 
 第二轮用 5 天验收了计划的 40 点，实际投入 70.0~h，比计划多 2.0~h，额外工作主要是新人券判重和登录样式隔离。这提醒我们，\textbf{后续估算应把联调返工计入工作量}。
+
+\paragraph{怎样理解表里的完成率}表~\ref{tab:sprint-velocity} 统计的是每轮计划和交付的故事点。比如第二轮计划 40 点，迭代记录里交付了 40 点，所以表中记为 100\%。我们在核对需求时还会把每个故事拆开看。以 \code{US008} 为例，顾客已经可以给订单打分、写评价、查看商家回复，但评价页还不能上传图片。单看完成率，很容易漏掉这一项。
+
+附录 A 保留了 22 项用户故事最初的估算，合计 113 点。迭代计划用的是 118 点，两份记录相差 5 点。现有记录没有列出这 5 点分到了哪些故事，也没有给评价配图单独估点。因此我们保留迭代记录中的点数，把尚未实现的配图功能单独列在附录表~\ref{tab:gap-improvement} 中。
 
 \subsection{挣值分析}
 

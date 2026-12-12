@@ -20,9 +20,9 @@
 401 Unauthorized & \code{AUTHENTICATION_FAILED} 等认证错误 & 登录凭证缺失或无效时，前端引导登录。 \\
 403 Forbidden & \code{UNAUTHORIZED}、\code{NOT_ENOUGH_PERMISSION}、\code{USER_DENIED}、\code{ACCOUNT_DISABLED} & 授权失败、资源归属不符，或\mbox{账号已停用。} \\
 404 Not Found & \code{NOT_FOUND}、\code{BUSINESS_MISSED}、\code{ORDER_MISSED}、\code{FOOD_MISSED} & 目标店铺、菜品、地址或订单 ID 不存在或已被逻辑删除。 \\
-409 Conflict & \code{WITHOUT_ERROR_CODE}（订单/任务状态冲突） & 并发抢单已被他人抢走、重复支付或订单处于不可取消阶段。 \\
+409 Conflict & \code{WITHOUT_ERROR_CODE} & 抢单冲突时刷新任务列表。未配置百炼时，直接提交识菜或语音请求也会收到 409，页面按提示引导顾客手动选菜。 \\
 422 Unprocessable & \code{QUANTITY_ILLEGAL}、\code{CART_EMPTY}、\code{ORDER_SUBMIT_FAILED} & 校验未通过的业务请求，例如商品数量不符合规则或待结算购物车为空。 \\
-503 Unavailable & \code{FEATURE_UNAVAILABLE} & DashScope 识菜或语音服务缺少配置时，前端提示服务不可用。地图配置接口另以 \code{enabled=false} 指示界面保留手填地址。 \\
+503 Unavailable & 依接口返回的提示处理 & 未配置高德 Web 服务密钥时，地点搜索返回 503。地图配置接口仍返回 \code{enabled=false}，顾客可以手填地址。 \\
 \end{longtable}
 
 \section{联调用例速查}
@@ -46,8 +46,10 @@
 订单提交 & 同一顾客、同一幂等键，或已变化的购物车 & 重试核对订单号与库存扣减次数。选择已失效时查看分项提示。 \\
 付款与冲正 & 待支付订单、券不可用、余额不足或重复支付 & 核对扣款状态、余额与积分流水，失败请求不应增加账本记录。 \\
 领取配送任务 & 当前在线骑手、任务已被\mbox{他人领取} & 核对任务归属和订单状态，冲突后刷新\mbox{待接列表。} \\
-图片与语音入口 & 正常文件、缺少表单文件、未配置识别服务 & 核对识别结果或草稿。按 HTTP 状态处理输入问题，服务不可用时保留手工入口。 \\
+图片与语音入口 & 上传菜品图、提交点餐音频，再分别检查未配置时的表现 & 对照图片和候选菜品，核对语音草稿的菜名、份数和备注。未配置时检查入口提示与直接请求的返回值。 \\
 \end{longtable}
+
+\paragraph{两个推荐接口的区别}表中的第 130 号和第 133 号接口都能查到菜品，但接收的参数不同。第 130 号接口通过 \code{GET /api/ai/chat/recommendations} 接收关键词和预算。当前顾客端的智能筛选使用第 133 号接口 \code{POST /api/v1/recommendations}，可以在请求正文里传入份数和是否使用偏好。修改语音草稿中的份数后，页面也会调用这个接口重新匹配菜品。复现预算筛选时，既要看每份的价格，也要看所选份数和配送费。
 
 
 \section{联调检查记录}

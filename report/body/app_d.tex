@@ -49,6 +49,10 @@
 \setlength{\LTpost}{3pt}
 \Needspace{6\baselineskip}
 \section{缺陷驱动开发与内部验收}
+\paragraph{评价能提交到哪一步}我们在独立的 H2 测试库中准备了几笔订单，使用同一个顾客账号调用 \code{POST /api/v1/reviews}。在已完成的订单上提交 5 星和 500 字的评价，接口返回 200。再评价同一笔订单时返回 409。换一笔订单，把文字增加到 501 字，或者把评分改成 6 星，接口都返回 400。对尚未完成的订单提交评价，接口返回 409。
+
+为了判断系统在哪里检查配图数量，我们又选了一笔已完成且没有评价的订单，在请求的 \code{images} 字段里填入 4 个用逗号分开的文件名。接口返回 200，数据库里也能查到这串文件名。这个请求没有上传图片文件，只说明当前接口接收了这段文字。要验收配图功能，还需要在页面上选图，检查上传、保存和重新打开评价时的显示结果。
+
 表~\ref{tab:tdd-trace} 按缺陷主题列出三步提交。四端实机检查与缺陷修复分别按原用例编号和缺陷编号记录。
 
 \begin{longtable}{L{.205\linewidth}L{.145\linewidth}L{.183\linewidth}L{.137\linewidth}L{.264\linewidth}}
@@ -147,7 +151,8 @@ MySQL 8 数据库 & \code{127.0.0.1:13306}（库 \code{elm_v2}） & 持久化存
 \code{JWT_SECRET} & 由 \code{ensure-demo-env.sh} 生成 & 必填。后端 JWT 令牌签名密钥，禁止提交至代码仓库。 \\
 \code{APP_DEMO_ENABLED} & \code{false}（演示环境为 \code{true}） & 控制模拟钱包充值、模拟支付与体验会员接口开关。 \\
 \code{DEEPSEEK_API_KEY} & 空（按需注入） & 启用 AI 文字客服外部模型。未配置时自动降级为本地规则与帮助问答。 \\
-\code{DASHSCOPE_API_KEY} / \code{DASHSCOPE_BASE_URL} & 空（按需注入） & 启用 \code{qwen-vl-plus} 图片识菜与 \code{qwen3-asr-flash} 语音草稿。未配置时返回 503 并禁用入口。 \\
+\code{DASHSCOPE_API_KEY} / \code{DASHSCOPE_BASE_URL} & 空（按需注入） & 密钥与地址应属于同一地域。未配置时，页面停用识菜和语音入口，直接提交文件返回 409。 \\
+\code{DASHSCOPE_VISION_MODEL} / \code{DASHSCOPE_SPEECH_MODEL} & \code{qwen-vl-plus} / \code{qwen3-asr-flash} & 两个变量分别指定识菜和语音模型。实测所用的模型与默认值不同，详见第~\ref{chap:ai}~章。 \\
 \code{AMAP_WEB_KEY} / \code{AMAP_JS_KEY} / \code{AMAP_SECURITY_CODE} & 空（\mbox{后端环境变量注入}） & 启用高德 POI 搜索代理、逆地理编码与前端选址弹窗。未配置时降级为离线地址填写。 \\
 \bottomrule
 \end{longtable}
