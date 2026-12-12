@@ -14,7 +14,7 @@
 \endhead
 \bottomrule
 \endfoot
-结构化智能助手（问答与订单咨询） & \code{/api/v1/assistant/messages}\newline\code{StructuredAssistant}\allowbreak\code{ServiceImpl} & 接入 DeepSeek（\code{deepseek-chat}）。无 Key 或触发熔断时，自动回退至本地帮助问答与\mbox{订单查询。} \\
+结构化智能助手（问答与订单咨询） & \code{/api/v1/assistant/messages}\newline\code{StructuredAssistant}\allowbreak\code{ServiceImpl} & 使用 DeepSeek 提供智能问答服务，具体模型通过配置文件指定。当未配置 API 密钥或外部服务不可用时，系统自动切换到本地问答和订单查询功能。 \\
 条件智能推荐（关联真实菜单） & \code{/api/ai/chat/recommendations}\newline\mbox{\code{RuleBased}}\allowbreak\mbox{\code{RecommendationAdapter}} & 查询 MySQL 中在售且有库存的菜品，结合用户偏好与历史订单生成候选卡片。顾客可在卡片确认加购。 \\
 多轮对话与\mbox{历史管理} & \code{/api/ai/chat/**}\newline\code{AiChatServiceImpl} & 按 \code{session_id} 持久化至 \code{ai_chat_history}，支持会话查询、单条删除与\mbox{保留最新 N 条清理。} \\
 图片识菜与\mbox{菜品匹配} & \code{/api/v1/dish-recognitions}\newline\mbox{\code{DashScopeImage}}\allowbreak\mbox{\code{RecognitionAdapter}} & 接入 DashScope 视觉模型（默认 \code{qwen-vl-plus}）。图片大小上限为 5~MB。未配置凭证时返回 503。 \\
