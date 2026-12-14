@@ -11,7 +11,7 @@
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.78\linewidth]{generated/fig-scrum-flywheel.jpg}
+  \includegraphics[width=.73\linewidth]{generated/fig-scrum-flywheel.png}
   \caption{CMM3 与 Scrum 融合飞轮}\label{fig:proc-workflow}
 \end{figure}
 
@@ -27,7 +27,7 @@
   \centering
   \caption{过程模型对照与选型理由}\label{tab:process-models}
   \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.28}
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{6.0em}|>{\raggedright\arraybackslash}p{9.2em}|>{\raggedright\arraybackslash}X@{}}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{6.0em}|>{\raggedright\arraybackslash}p{10.5em}|>{\raggedright\arraybackslash}X@{}}
     \textbf{过程模型} & \textbf{适用场景} & \textbf{对本项目的判断} \\[3pt]
     瀑布 / V 模型 & 需求稳定、变更极少 & 自取、地图、AI 等需求逐步明确，末期一次交付风险高 \\
     增量模型 & 可拆分为多个可用版本 & \textbf{采用}：顾客下单、多端履约、治理与 AI 三轮交付 \\
@@ -139,9 +139,13 @@
     \includegraphics[width=\linewidth]{charts/burndown-s1.pdf}
   \end{minipage}\hfill
   \begin{minipage}[c]{.41\linewidth}
-    \CaseCard{评审与回顾}{\textbf{增量}\quad US001--US007 顾客点餐链路全部跑通，认证与商品目录完成 2 轮 TDD 提交，Docker 基础服务可启动。\\[3pt]
-    \textbf{问题}\quad 初版接口未对齐自取规则，结算联调中补做调整。\\[3pt]
-    \textbf{改进}\quad Sprint 2 全面推行“红—绿—重构”三步提交；状态编码变更须先在组会同步。}
+    \setlength{\parindent}{0pt}\setlength{\parfillskip}{0pt plus 0.78\linewidth}\fontsize{9.6bp}{13.6bp}\selectfont
+    \hrule height 0.6pt\vspace{5.5pt}
+    \textbf{评审与回顾}\par\vspace{3.5pt}
+    \textbf{增量}\quad US001--US007 顾客点餐链路全部跑通，认证与商品目录完成 2 轮 TDD 提交，Docker 基础服务可启动。\par\vspace{3pt}
+    \textbf{问题}\quad 初版接口未对齐自取规则，结算联调中补做调整。\par\vspace{3pt}
+    \textbf{改进}\quad Sprint 2 全面推行“红—绿—重构”三步提交；状态编码变更须先在组会同步。\par\vspace{5.5pt}
+    \hrule height 0.6pt
   \end{minipage}
   \caption{Sprint 1 工时燃尽（总工时 80 h）与评审回顾}\label{fig:burndown-s1}
 \end{figure}
@@ -164,9 +168,13 @@
     \includegraphics[width=\linewidth]{charts/burndown-s2.pdf}
   \end{minipage}\hfill
   \begin{minipage}[c]{.41\linewidth}
-    \CaseCard{评审与回顾}{\textbf{增量}\quad US008--US016 商家接单出餐、骑手抢单送达、钱包积分抵扣与评价回复联调成功，WPS 缺陷表正式运转。\\[3pt]
-    \textbf{问题}\quad 跨分支样式合并暴露全局 CSS 覆盖冲突。\\[3pt]
-    \textbf{改进}\quad 返回死循环、窄屏溢出优先修复；推行页面级主题变量与壳层对齐规范。}
+    \setlength{\parindent}{0pt}\setlength{\parfillskip}{0pt plus 0.78\linewidth}\fontsize{9.6bp}{13.6bp}\selectfont
+    \hrule height 0.6pt\vspace{5.5pt}
+    \textbf{评审与回顾}\par\vspace{3.5pt}
+    \textbf{增量}\quad US008--US016 商家接单出餐、骑手抢单送达、钱包积分抵扣与评价回复联调成功，WPS 缺陷表正式运转。\par\vspace{3pt}
+    \textbf{问题}\quad 跨分支样式合并暴露全局 CSS 覆盖冲突。\par\vspace{3pt}
+    \textbf{改进}\quad 返回死循环、窄屏溢出优先修复；推行页面级主题变量与壳层对齐规范。\par\vspace{5.5pt}
+    \hrule height 0.6pt
   \end{minipage}
   \caption{Sprint 2 工时燃尽（总工时 68 h）与评审回顾}\label{fig:burndown-s2}
 \end{figure}
@@ -183,23 +191,24 @@
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.82\linewidth]{generated/fig-tdd-ring.jpg}
+  \includegraphics[width=.76\linewidth]{generated/fig-tdd-ring.png}
   \caption{Sprint 3 页面返回问题的红—绿—重构三步 TDD 修复}\label{fig:nav-tdd}\label{tab:nav-tdd-process}
 \end{figure}
 
-\CaseCard{红—绿—重构三步提交追溯}{%
-  \textbf{01 RED（\code{06780ac}）}\quad 先提交失败用例，复现从 AI 主页进工具页连退两次绕回原页的死循环。\quad
-  \textbf{02 GREEN（\code{12c3d6e}）}\quad 统一复用历史栈与安全回退入口，令 42 项导航测试首次全绿。\quad
-  \textbf{03 REFACTOR（\code{d319c5e}）}\quad 抽离公共路由返回工具，保留来源页与查询参数并全量复测。}
+\paragraph{红—绿—重构三步提交追溯}本次修复对应三次递进提交：第一步 RED（\code{06780ac}）先提交失败用例，复现从 AI 主页进入工具页后连退两次绕回原页的死循环；第二步 GREEN（\code{12c3d6e}）统一复用历史栈与安全回退入口，令 42 项导航测试首次全绿；第三步 REFACTOR（\code{d319c5e}）抽离公共路由返回工具，保留来源页与查询参数并完成全量复测。
 
 \begin{figure}[!htb]
   \begin{minipage}[c]{.56\linewidth}\centering
     \includegraphics[width=\linewidth]{charts/burndown-s3.pdf}
   \end{minipage}\hfill
   \begin{minipage}[c]{.41\linewidth}
-    \CaseCard{评审与回顾}{\textbf{增量}\quad US017--US022 管理治理、多模态 AI、高德适配与四端看板完成集成，575 项自动化测试通过，形成一键启动的 Docker 演示环境。\\[3pt]
-    \textbf{问题}\quad 未配置外部 API 密钥的降级测试集中在后期完成。\\[3pt]
-    \textbf{改进}\quad 外部依赖在设计初期同步定义降级提示与测试替身。}
+    \setlength{\parindent}{0pt}\setlength{\parfillskip}{0pt plus 0.78\linewidth}\fontsize{9.6bp}{13.6bp}\selectfont
+    \hrule height 0.6pt\vspace{5.5pt}
+    \textbf{评审与回顾}\par\vspace{3.5pt}
+    \textbf{增量}\quad US017--US022 管理治理、多模态 AI、高德适配与四端看板完成集成，575 项自动化测试通过，形成一键启动的 Docker 演示环境。\par\vspace{3pt}
+    \textbf{问题}\quad 未配置外部 API 密钥的降级测试集中在后期完成。\par\vspace{3pt}
+    \textbf{改进}\quad 外部依赖在设计初期同步定义降级提示与测试替身。\par\vspace{5.5pt}
+    \hrule height 0.6pt
   \end{minipage}
   \caption{Sprint 3 工时燃尽（总工时 82 h）与评审回顾}\label{fig:burndown-s3}
 \end{figure}
@@ -212,7 +221,7 @@
   \centering
   \caption{三轮立会与小组工作日志典型问题处理摘录}\label{tab:standup-digest}
   \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.28}
-  \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{2.6em}|>{\raggedright\arraybackslash}p{7.8em}|>{\hsize=1.18\hsize\raggedright\arraybackslash}X|>{\hsize=0.82\hsize\raggedright\arraybackslash}X@{}}
+  \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{2.6em}|>{\raggedright\arraybackslash}p{8.6em}|>{\hsize=1.18\hsize\raggedright\arraybackslash}X|>{\hsize=0.82\hsize\raggedright\arraybackslash}X@{}}
     \textbf{日期} & \textbf{迭代 / 问题} & \textbf{根因定位与解决措施} & \textbf{验证结果} \\[3pt]
     11.5 & S1 · 菜名漂移 & 明细未存菜名，补迁移 \code{003} 改读快照 & 快照回归用例通过 \\
     11.7 & S1 · 自取被拦 & 自取沿用外送校验，计价按方式分开 & 双模计价回归通过 \\
@@ -236,6 +245,7 @@
 
 \paragraph{提交与合入}GitHub 概览列出 227 条普通提交，其中 220 条进入主分支，全分支统计计入 38 条合并提交，共 \textbf{265 条}（图~\ref{fig:proc-gh}）。PR 列表按合入请求记录结算支付、商家履约和登录动效等工作，可据此追查改动所属的版本。以 11 月 15 日封板为例，先在 PR 记录中查到公共壳层和导航修复的改动，再结合当日会议纪要与回归检查，判断合入版本是否达到验收条件。
 
+\FloatBarrier
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=.84\linewidth]{charts/git-daily.pdf}
@@ -244,4 +254,4 @@
 
 \paragraph{提交节奏与过程可追溯性}图~\ref{fig:proc-git-daily} 将去重后的提交按复盘节点展示，横轴为课程日程：11 月 3 日出现首个高峰（60 条），集中于 SRS 基线、UML 建模与工程骨架搭建；11 月 7 日形成第二波峰值（35 条），对应 Sprint 1 末端的认证鉴权、订单事务与容器环境联调；11 月 15 日的 28 条提交则对应 Sprint 3 封板前的多端壳层收口、AI 入口合入与导航返回 TDD 修复。图中迭代结束后的区间为材料整理期，未计入新的源码提交。
 
-在实际排查回归缺陷时，这套“提交频次—PR 评审—会议纪要—缺陷台账”的证据链发挥了直接作用：组员先按提交日期定位集中改动，再查 PR 核对接口、迁移与单测，结合当日决议确认业务约定，最后沿同一笔订单复测四端。凭借这套轻量化 Scrum 与 CMM3 过程记录，小组在三周并行开发中兼顾了快速响应与主干稳定。
+在实际排查回归缺陷时，这套“提交频次—PR 评审—会议纪要—缺陷台账”的证据链发挥了直接作用：组员先按提交日期定位集中改动，再查 PR 核对接口、迁移与单测，结合当日决议确认业务约定，最后沿同一笔订单复测四端。此外，每次特性分支合入 \code{main} 前均执行 \code{./mvnw test}、\code{npm test} 与 \code{scripts/check-repository.mjs} 一致性检查，确保提交历史、数据库迁移序号与部署脚本始终同步，避免因跨分支覆盖引入隐蔽回归。凡涉及核心接口字段变更、订单状态编码调整或公共样式重构的 PR，均须附上对应回归日志并由跨端同学复核后方能合并，从流程源头压低返工概率。凭借这套轻量化 Scrum 与 CMM3 过程记录，小组在三周并行开发中兼顾了快速响应与主干稳定，也为下一章的工作分解、工时偏差核算与挣值分析提供了连续、可核查的原始过程数据。

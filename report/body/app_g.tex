@@ -1,6 +1,7 @@
 \section{运行时 AI 接口与模型}
 表~\ref{tab:runtime-ai-matrix} 汇总接口、模型与本地处理方式。
 
+{\renewcommand{\arraystretch}{1.14}\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
 \begin{longtable}{L{.20\linewidth}L{.31\linewidth}L{.448\linewidth}}
 \caption{系统运行时 AI 服务能力与配置依据表}\label{tab:runtime-ai-matrix}\\
 \toprule
@@ -19,11 +20,13 @@
 多轮对话与\mbox{历史管理} & \code{/api/ai/chat/**}\newline\code{AiChatServiceImpl} & 按 \code{session_id} 持久化至 \code{ai_chat_history}，支持会话查询、单条删除与\mbox{保留最新 N 条清理。} \\
 图片识菜与\mbox{菜品匹配} & \code{/api/v1/dish-recognitions}\newline\mbox{\code{DashScopeImage}}\allowbreak\mbox{\code{RecognitionAdapter}} & 图片上限为 5~MB。系统把识别出的关键词与在售菜品匹配，最多列出 6 项供顾客选择。缺少百炼配置时，直接请求返回 409。 \\
 语音点菜\mbox{草稿生成} & \code{/api/v1/voice-order-drafts}\newline\code{DashScopeSpeechAdapter} & 根据转写结果提取菜名、份数、口味和预算，生成可修改的草稿。缺少百炼配置时，直接请求返回 409，顾客仍可手动选菜。 \\
-\end{longtable}
+\end{longtable}}
 
+\vspace{-4pt}
 \section{需求与实现对照}
 核对记录见表~\ref{tab:gap-improvement}。
 
+{\renewcommand{\arraystretch}{1.14}\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
 \begin{longtable}{L{.178\linewidth}L{.39\linewidth}L{.390\linewidth}}
 \caption{需求基线与当前实现的核对差异及后续演进清单}\label{tab:gap-improvement}\\
 \toprule
@@ -42,4 +45,4 @@
 订单评价配图 & 需求允许每条评价附 0--3 张图片。当前评价页只提交评分和文字，后端仅限制图片信息字段的长度。 & 增加选图和上传入口。按需求检查 JPG、PNG、WebP 格式和单张 5~MB 上限，验证 3 张能提交、第 4 张会被拒绝。 \\
 分布式缓存与高并发压测 & Redis 配置仍处于注释状态，缺少并发压测与 AI 限流数据。 & 引入 Redis 缓存，用 JMeter 或 k6 压测抢单、下单和 AI 接口。 \\
 个人与商家\mbox{财务深化} & 钱包与会员为演示用的模拟能力，未对接真实支付与对账。 & 接入支付网关回调验签、对账单与骑手结算。 \\
-\end{longtable}
+\end{longtable}}

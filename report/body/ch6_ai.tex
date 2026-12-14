@@ -7,7 +7,7 @@
 
 \section{AI 用在了哪里}\label{sec:ai-overview}
 
-图~\ref{fig:ai-dual-arch} 左侧是研发链路：从 SRS 用例出发，经 AI 起草，再到人工审查和回归测试；右侧是运行链路：从顾客发出请求开始，系统按输入选择本地问答、菜单筛选或外部模型，调用出错时按既定规则回退。两条链路共享一个核心信任边界（定义~\ref{def:ai-boundary}）——\textbf{AI 只提供候选，结论由人或业务规则给出}。
+图~\ref{fig:ai-dual-arch} 上方是开发过程链路：从需求用例出发，经 AI 起草，再到人工审查、自动化回归与合入主干；下方是系统运行链路：从顾客请求开始，经意图分类路由至本地问答、菜单筛选或外部模型，调用出错时按既定规则回退。两条链路共享一个核心信任边界（定义~\ref{def:ai-boundary}）——\textbf{AI 只提供候选，结论由人或业务规则给出}。
 
 \begin{definition}[AI 辅助与业务裁决的信任边界]\label{def:ai-boundary}
 设研发阶段产物集合为 $\mathcal{A}_{\mathrm{dev}}$、运行时写操作集合为 $\mathcal{W}_{\mathrm{run}}$。任何由大语言模型生成的草稿 $a\in\mathcal{A}_{\mathrm{dev}}$ 须经负责人审查并通过自动化回归门禁后方可合入主干；任何运行时智能输出仅可生成只读候选卡片，绝不绕过服务端认证上下文、库存校验与定价引擎直接触发 $w\in\mathcal{W}_{\mathrm{run}}$。
@@ -15,7 +15,7 @@
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.82\linewidth]{generated/fig-ai-dual-wing.jpg}
+  \includegraphics[width=.82\linewidth]{generated/fig-ai-dual-wing.png}
   \caption{AI 在开发过程和系统运行两方面的用法}\label{fig:ai-dual-arch}
 \end{figure}
 
@@ -32,23 +32,25 @@
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.82\linewidth]{generated/fig-ai-audit-wheel.jpg}
+  \includegraphics[width=.82\linewidth]{generated/fig-ai-audit-wheel.png}
   \caption{研发过程的人机协同的四个步骤}\label{fig:ai-collab-loop}
 \end{figure}
 
-\CaseCard{四步协同操作纪律}{%
-  \textbf{01 约束输入}\quad 先附上项目现有 DTO、表结构与权限红线，限定生成上下文；\quad
-  \textbf{02 辅助产出}\quad 由 AI 起草迁移 SQL、映射模板与边界单测样板；\quad
-  \textbf{03 人工审计}\quad 逐项核查身份来源、更新条件、空值处理与事务起止；\quad
-  \textbf{04 门禁验证}\quad 若草稿与接口约定不符，由负责人修改后复测。\code{./mvnw test} 和 \code{npm test} 均通过且 PR 评审通过后，方可合入。}
+\paragraph{四步协同操作纪律}团队在日常开发中按以下四个步骤约束人机协作，确保每份 AI 产出在合入前都经过人工核查与测试门禁：
+\begin{reportpoints}
+  \item \textbf{约束输入}\quad 先附上项目现有 DTO、表结构与权限红线，限定生成上下文。
+  \item \textbf{辅助产出}\quad 由 AI 起草迁移 SQL、映射模板与边界单测样板。
+  \item \textbf{人工审计}\quad 逐项核查身份来源、更新条件、空值处理与事务起止。
+  \item \textbf{门禁验证}\quad 若草稿与接口约定不符，由负责人修改后复测；\code{./mvnw test} 和 \code{npm test} 均通过且 PR 评审通过后，方可合入。
+\end{reportpoints}
 
 给 AI 布置任务时，我们先附上项目现有的 DTO、表结构和业务条件（图~\ref{fig:ai-collab-loop} 第一步）；拿到草稿后，组员检查身份来源、更新条件、空值和事务的起止，约定应当看到的结果，再运行 \code{./mvnw test} 和 \code{npm test}。像管理员检索这类时序问题，AI 能提示几处可疑调用，但\textbf{哪次请求回来得晚，仍要靠浏览器复现和写好的用例来确认}。
 
 \subsection{人工核查怎样落到代码}
 
-\CaseCard{核查一：请求体不能决定“我是谁”}{评审 AI 对话控制器时，我们发现 DTO 草稿允许请求写入 \code{userId}。于是把 \code{AiChatRequestDTO.userId} 设为 \code{READ_ONLY}，改由后端从认证上下文取得当前用户。同时把模型请求移到事务之外，收到回复后再写入对话，等待网络响应期间数据库连接仍可服务其他请求。}
+\paragraph{核查一：请求体不能决定“我是谁”}评审 AI 对话控制器时，我们发现 DTO 草稿允许请求写入 \code{userId}。于是把 \code{AiChatRequestDTO.userId} 设为 \code{READ_ONLY}，改由后端从认证上下文取得当前用户。同时把模型请求移到事务之外，收到回复后再写入对话，等待网络响应期间数据库连接仍可服务其他请求。
 
-\CaseCard{核查二：测试最后比较的是哪个值}{结算接口响应成功以后，还要查清用的是哪一份价格。\code{OrderPricingTrustBoundaryTest} 对照服务端算出的应收金额，检查请求里多传的价格字段是否改变结果。识菜和语音也要分两步检查。没有配置百炼时，查询功能是否可用的请求能正常返回，但识菜和语音两项的开关都是关闭的。直接向后端提交图片或音频，两个接口都返回了 409，提示中写明了缺少哪项配置。}
+\paragraph{核查二：测试最后比较的是哪个值}结算接口响应成功以后，还要查清用的是哪一份价格。\code{OrderPricingTrustBoundaryTest} 对照服务端算出的应收金额，检查请求里多传的价格字段是否改变结果。识菜和语音也要分两步检查。没有配置百炼时，查询功能是否可用的请求能正常返回，但识菜和语音两项的开关都是关闭的。直接向后端提交图片或音频，两个接口都返回了 409，提示中写明了缺少哪项配置。
 
 代码~\ref{lst:readonly} 中的只读注解使服务端在解析请求体时忽略客户端传入的 \code{userId}。当前用户 ID 由服务端从认证上下文取得。
 
@@ -68,16 +70,19 @@ private Long userId;
 
 顾客从 \code{/ai-chat} 及其子页面进入助手：想问规则可以直接输入文字，想找菜就给出预算和菜名，也可以上传图片或音频。点餐页提供\textbf{文字对话、规则推荐、图片识菜和语音草稿}四个入口，各自的接口、模型及服务不可用时的处理见附录表~\ref{tab:runtime-ai-matrix}。顾客问退款规则时，已有说明就能回答；图片识菜和语音转写则必须调用外部服务。图~\ref{fig:ai-guardrails} 把本地与外部两条路径分开画出，两条路径都要回答三个问题：谁在提问、回复可以使用哪些数据、结果返回后写入什么。
 
+\paragraph{四重安全护栏}围绕数据来源、身份边界、事务隔离与外部依赖降级，运行时智能助手落实了以下四项约束：
+\begin{reportpoints}
+  \item \textbf{数据来源}\quad 候选菜品只来自当前在售且库存充足的菜单；加购由顾客在卡片上确认，金额仍由购物车和结算接口计算。
+  \item \textbf{身份隔离}\quad 用户 ID 取自认证上下文，订单查询限定在当前用户，待查询的业务内容只当作数据处理，日志隐藏对话正文。
+  \item \textbf{事务边界}\quad 模型请求在数据库事务外完成，收到响应后再用短事务写入 \code{ai_chat_history}。
+  \item \textbf{超时降级}\quad DeepSeek 与 DashScope 默认总超时均为 10 秒，重试上限分别为 3 次和 1 次；配置缺失或调用失败时，顾客改用本地帮助和菜单筛选。
+\end{reportpoints}
+
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=.84\linewidth]{generated/fig-ai-guardrail-shield.jpg}
   \caption{运行时意图分流、事务外调用与四重安全护栏}\label{fig:ai-guardrails}
 \end{figure}
-
-\KeyBox{四重安全护栏}{\textbf{数据来源}\quad 候选菜品只来自当前在售且库存充足的菜单；加购由顾客在卡片上确认，金额仍由购物车和结算接口计算。\\
-\textbf{身份隔离}\quad 用户 ID 取自认证上下文，订单查询限定在当前用户，待查询的业务内容只当作数据处理，日志隐藏对话正文。\\
-\textbf{事务边界}\quad 模型请求在数据库事务外完成，收到响应后再用短事务写入 \code{ai_chat_history}。\\
-\textbf{超时降级}\quad DeepSeek 与 DashScope 默认总超时均为 10 秒，重试上限分别为 3 次和 1 次；配置缺失或调用失败时，顾客改用本地帮助和菜单筛选。}
 
 顾客说“某个价格以内想吃什么”时，预算从表单或问题文本中提取（算法~\ref{alg:ai-budget}）。推荐服务先用库存筛掉买不到的商品，再把起送差额、配送费和店铺满减算进去，估算最低结算金额。菜单卡片只是推荐结果，顾客点选以后，购物车再按当时的店铺和库存接受加购。
 
@@ -166,11 +171,14 @@ AI 主要用于准备代码样板、SQL 迁移草稿和回归用例。系统最�
   \caption{人机协同三阶成熟度金字塔与本项目定位}\label{fig:ai-stages}
 \end{figure}
 
-\KeyBox{本组的 AI 使用规范}{\textbf{给上下文}\quad 提问时附上现有 DTO、表结构和业务条件，不让 AI 凭空猜测。\\
-\textbf{不越权}\quad 资金、权限、数据归属与删除操作的规则只由人确定，AI 草稿中涉及这些逻辑的部分逐行复核。\\
-\textbf{必验证}\quad AI 生成的代码与测试必须在本地运行通过，并由另一名组员评审后合入，输出不能直接当作正确结果。\\
-\textbf{留痕迹}\quad 在 PR 描述中说明哪些部分由 AI 起草、做过哪些修改，便于日后追溯。\\
-\textbf{护隐私}\quad 不把真实密钥、个人数据和完整数据库发送给外部模型，演示环境只使用脱敏的种子数据。}
+\paragraph{本组的 AI 使用规范}结合上述分工与审计实践，团队沉淀出五条日常使用规范并在各轮迭代中持续执行：
+\begin{reportpoints}
+  \item \textbf{给上下文}\quad 提问时附上现有 DTO、表结构和业务条件，不让 AI 凭空猜测。
+  \item \textbf{不越权}\quad 资金、权限、数据归属与删除操作的规则只由人确定，AI 草稿中涉及这些逻辑的部分逐行复核。
+  \item \textbf{必验证}\quad AI 生成的代码与测试必须在本地运行通过，并由另一名组员评审后合入，输出不能直接当作正确结果。
+  \item \textbf{留痕迹}\quad 在 PR 描述中说明哪些部分由 AI 起草、做过哪些修改，便于日后追溯。
+  \item \textbf{护隐私}\quad 不把真实密钥、个人数据和完整数据库发送给外部模型，演示环境只使用脱敏的种子数据。
+\end{reportpoints}
 
 \subsection{核查暴露的问题与改进方向}
 
@@ -185,3 +193,5 @@ AI 主要用于准备代码样板、SQL 迁移草稿和回归用例。系统最�
 \paragraph{从一句话生成点餐草稿}我们用一段 3.5 秒的合成语音测试，内容是“我要两份牛肉面，不要葱”。语音模型选用 \code{qwen-audio-3.1-asr-flash}。项目沿用聊天接口发送音频时，百炼返回了 400，提示请求地址有误。我们保留原来的音频和模型，在测试程序里改用百炼原生语音接口，再把转写结果交给项目原有的点餐逻辑处理。
 
 转写的文字和原句一致。草稿里的菜名是“牛肉面”，数量是 2，口味要求是“不要葱”。有货的牛肉面排在第一位，售罄的那一款没有出现。不过，第二个候选是双层芝士牛肉汉堡，和我们想点的菜不一样。这个例子说明，即使每个字都听对了，顾客还是得看一眼匹配出来的菜名。原生语音接口目前只在测试程序里用过，项目代码还没有接入。
+
+综合 11 月 16 日无密钥降级验收与 12 月 12 日实机接入补测的结果可以看到：文字问答在 DeepSeek 与本地规则之间切换平滑，历史记录落库一致；图片识菜与语音草稿能够把非结构化输入转为可检索的候选菜品，但仍存在关键词泛化命中与供应商接口路径差异两类工程细节需要在后续迭代中继续收敛。因此，无论是在研发期用 AI 起草代码和测试，还是在运行时调用多模态模型辅助点餐，我们都坚持\textbf{“模型只提供候选、业务规则与最终确认归人掌控、外部调用与主交易事务严格隔离”}的原则，并在附录表~\ref{tab:gap-improvement} 中记录了原生语音接口适配与关键词权重优化的后续改进计划。

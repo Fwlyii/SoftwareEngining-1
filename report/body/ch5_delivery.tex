@@ -181,7 +181,7 @@ test('AI main -> tool -> return -> return exits to the original page', async () 
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.84\linewidth]{generated/fig-deploy-topo.jpg}
+  \includegraphics[width=.84\linewidth]{generated/fig-deploy-topo.png}
   \caption{容器化部署架构、反向代理与本地 / 云端交付拓扑}\label{fig:deploy-arch}
 \end{figure}
 
@@ -213,9 +213,11 @@ docker compose -f docker-compose.demo.yml ps -a
 
 部署异常按出现的环节分段排查，既能避免误删已有演示数据，也能把定位范围迅速收窄到单个容器或配置项（完整故障对照与处置命令见附录表~\ref{tab:deploy-troubleshoot}）：
 \begin{reportpoints}
-  \item \textbf{启动阶段}\quad 后端读不到签名密钥或数据库连接被拒绝时，先核对 \code{ensure-demo-env.sh} 生成的 \code{.env} 文件以及 Compose 环境变量向后端容器的传递，再检查 \code{mysql} 健康状态与 \code{migrate} 容器退出码。
-  \item \textbf{访问阶段}\quad 出现 404、502 或鉴权跳转异常时，先核对 Nginx 的 \code{/api} 与 \code{/uploads/} 代理路径及前端接口地址，再清理浏览器本地存储中残留的旧角色令牌，避免跨角色会话串扰。
-  \item \textbf{数据阶段}\quad 浏览和登录正常但历史订单菜名、订单备注或地址坐标字段为空时，优先核对旧库是否已顺序执行 \code{001}--\code{006} 迁移脚本，再对照 MyBatis 映射检查查询列是否对齐。
+  \item \textbf{启动阶段}\quad 后端读不到签名密钥或数据库连接被拒绝时，先核对 \code{ensure-demo-env.sh} 生成的 \code{.env} 文件以及 Compose 环境变量向后端容器的传递，再检查 \code{mysql} 健康状态、\code{migrate} 容器退出码以及后端日志中的数据源初始化信息。
+  \item \textbf{访问阶段}\quad 出现 404、502 或鉴权跳转异常时，先核对 Nginx 的 \code{/api} 与 \code{/uploads/} 代理路径、\code{runtime-uploads/} 静态挂载目录权限及前端接口地址，再清理浏览器本地存储中残留的旧角色令牌，避免跨角色会话串扰。
+  \item \textbf{数据阶段}\quad 浏览和登录正常但历史订单菜名、订单备注或地址坐标字段为空时，优先核对旧库是否已顺序执行 \code{001}--\code{006} 迁移脚本，再对照 MyBatis 映射检查查询列是否对齐，必要时在备份演示数据后重新导入种子脚本。
 \end{reportpoints}
 
-为了检查项目各项功能能否正常运行，我们在独立的测试环境中重新运行了前后端测试。其中，前端共 235 项，后端共 340 项，全部通过。我们还对四个角色的主要功能进行了实际操作，并保留了测试日志和部分页面截图，方便后续检查。复验时，可在满足本章环境要求的主机上按上述步骤部署演示环境、运行测试，并将结果与归档记录核对。
+为了检查项目各项功能能否正常运行，我们在独立的测试环境中重新运行了前后端全量自动化测试。其中，前端 28 个测试文件的 235 项用例与后端 53 个测试类的 340 项用例全部通过；在此基础上，又结合真实 MySQL 8.0.46 演示库完成了防重提交、库存不足回滚与骑手并发抢单三组接口实测，以及覆盖四端角色与外部服务无密钥降级的八项端到端实机走查。所有验收步骤、截图编号、接口摘要与测试输出均与源码快照 \code{6ddb219} 绑定写入 \code{verification.json} 归档记录，确保每一项测试结论都能回溯到可执行的源码与命令。
+
+无论是通过 \code{docker-compose.demo.yml} 一键拉起四个容器，还是在无容器环境中按“数据库初始化—增量迁移—后端启动—前端代理”的顺序手动部署，上述流程均已实际跑通并留有可核对的排查路径。所有部署脚本、迁移 SQL、环境变量模板与排查命令均随代码仓库一并版本化管理，不依赖开发者的个人本机路径或手工建表记录，任何新环境均可按固定顺序从零复现一致的演示数据与运行状态。复验人员在满足本章环境要求的主机上按上述步骤启动演示环境并执行回归命令后，即可沿顾客下单、商家接单出餐、骑手配送送达及管理员治理的主链路完成全流程核查，并将实际输出与归档日志逐项比对。至此，软件制品、测试验证与部署复现三项交付工作全部收口，下一章将聚焦研发与运行时两个层面，专门总结本项目中的 AI 赋能实践与安全护栏设计。

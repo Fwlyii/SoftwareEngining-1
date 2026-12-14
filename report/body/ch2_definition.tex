@@ -18,13 +18,20 @@
 
 \subsection{项目目标（TQCS）}
 
-课程周期只有三周，四个人可投入的时间有限。我们先商定本期交付哪些功能，再确定进度和验收条件。时间、质量、成本和范围四个维度的目标见图~\ref{fig:tqcs}，完整验收依据见附录表~\ref{tab:tqcs-goals}。
+课程周期只有三周，四个人可投入的时间有限。我们先商定本期交付哪些功能，再确定进度和验收条件。时间、质量、成本和范围四个维度的核心目标见表~\ref{tab:tqcs}，完整验收依据见附录表~\ref{tab:tqcs-goals}。
 
-\begin{figure}[!htb]
+\begin{table}[!htb]
   \centering
-  \includegraphics[width=.80\linewidth]{generated/fig-tqcs-compass.jpg}
-  \caption{项目的 TQCS 目标与验收标准}\label{fig:tqcs}
-\end{figure}
+  \caption{项目的 TQCS 目标与验收标准}\label{tab:tqcs}
+  \ReportTableStyle\fontsize{9.5bp}{12.8bp}\selectfont\setlength{\tabcolsep}{6.5pt}\renewcommand{\arraystretch}{1.24}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{7.4em}|>{\raggedright\arraybackslash}p{8.8em}|>{\raggedright\arraybackslash}X@{}}
+    \textbf{维度} & \textbf{核心指标} & \textbf{本期目标与验收口径} \\[5pt]
+    Time（进度） & 19 天 · 3 轮迭代 & 11 月 1--19 日完成 M1--M4 里程碑与演示封板，11 月下旬完成验收归档 \\[5pt]
+    Quality（质量） & 575 项测试全通过 & 后端 340 项与前端 235 项自动化回归全部通过，覆盖鉴权、计价与并发边界 \\[5pt]
+    Cost（成本） & 238 h（+3.48\%） & 4 人计划投入 230 h、实际 238 h；无外部密钥时保持手填地址与本地筛选 \\[5pt]
+    Scope（范围） & 22 项用户故事 & 聚焦顾客、商家、骑手、管理四端闭环与 AI/地图增值，排除真实清算与实时 GPS \\
+  \end{tabularx}
+\end{table}
 
 范围和质量最终都落在一笔订单上。外送要经过顾客、商家和骑手，遇到异常还能交给管理员；自取则由顾客直接取餐。服务端负责定价，建单时保存商品和地址快照，用条件更新扣减库存；检查幂等键和当前状态后才继续建单或付款；取消订单后，仍能按原订单号找到资金和积分的变动。文字问答、智能推荐、图片识菜、语音点餐草稿和高德选址作为后续增量，在主流程跑通后接入。
 
@@ -130,7 +137,7 @@
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.84\linewidth]{generated/fig-arch-stack.jpg}
+  \includegraphics[width=.84\linewidth]{generated/fig-arch-stack.png}
   \caption{五层技术架构、安全鉴权柱与外部服务隔离舱}\label{fig:def-arch}
 \end{figure}
 
@@ -239,7 +246,7 @@ UPDATE delivery_task
 
 \subsection{订单快照与可变资料}
 
-\KeyBox{设计原则：选餐读当前菜单，账单读成交快照}{菜品表保存当前名称、单价和上架状态，每次打开菜单都读取最新配置；订单明细在下单时同时保存菜品编号、名称快照、成交单价与数量。查看历史订单时，可以用编号找到对应商品，但展示原账单只读明细上的快照。收货地址遵循同一规则：顾客修改联系电话、重命名或删除地址，只影响今后的下单选项，已生成的订单保留提交时的地址、联系人和电话。}
+\paragraph{设计原则：选餐读当前菜单，账单读成交快照}菜品表保存当前名称、单价和上架状态，每次打开菜单都读取最新配置；订单明细在下单时同时保存菜品编号、名称快照、成交单价与数量。查看历史订单时，可以用编号找到对应商品，但展示原账单只读明细上的快照。收货地址遵循同一规则：顾客修改联系电话、重命名或删除地址，只影响今后的下单选项，已生成的订单保留提交时的地址、联系人和电话。
 
 外送任务和售后问题往往发生在下单之后。若详情页把修改后的地址当作原地址显示，顾客、商家和骑手就无法以同一份记录核对事实。回归时先创建订单，再修改菜品名称并重新查询，核对选餐页与订单页是否分别读取最新菜单和原有明细；缺少快照的旧记录则显示历史名称未留存。订单查询涉及的各项数据来源见附录表~\ref{tab:def-order-data-origin}。
 
