@@ -45,7 +45,7 @@
 
 \begin{figure}[!htb]
   \centering
-  \scalebox{.80}{\input{figures/uml/fulfillment-activity}}
+  \scalebox{.76}{\input{figures/uml/fulfillment-activity}}
   \caption{跨角色订单创建、履约与结算泳道活动图}\label{fig:def-activity}
 \end{figure}
 
@@ -63,7 +63,7 @@
 
 \begin{figure}[!htb]
   \centering
-  \scalebox{.9}{\input{figures/uml/settlement-sequence}}
+  \scalebox{.86}{\input{figures/uml/settlement-sequence}}
   \caption{下单试算、幂等提交与混合资产结算时序图}\label{fig:def-settlement-seq}
 \end{figure}
 
@@ -94,7 +94,7 @@ return new OrderQuote(money(subtotal), money(merchantDiscount),
 
 \begin{figure}[!htb]
   \centering
-  \scalebox{.92}{\input{figures/uml/order-main-state}}\par\vspace{4pt}
+  \scalebox{.88}{\input{figures/uml/order-main-state}}\par\vspace{4pt}
   {\subcapfont (a) 订单主状态机（0--9 状态编码与合法跃迁条件）\par}\vspace{10pt}
   \resizebox{.94\linewidth}{!}{\input{figures/uml/delivery-task-state}}\par\vspace{4pt}
   {\subcapfont (b) 骑手配送任务状态机与异常挂起仲裁\par}
@@ -243,17 +243,26 @@ return new OrderQuote(money(subtotal), money(merchantDiscount),
 
 \begin{lstlisting}[float=!htb,language=JavaScript,caption={结算页的幂等提交器（elmclient/src/utils/checkout.js，节选）},label={lst:submitter}]
 export function createOrderSubmitter(request, makeKey = () => crypto.randomUUID()) {
-  const requestId = makeKey();          // 一次结算只生成一个幂等键
-  let pending = null;
-  let orderId = null;
+  const requestId = makeKey();            // 一次结算只生成一个幂等键
+  let pending = null, orderId = null;
   return (context, addressId) => {
-    if (orderId) return Promise.resolve(orderId);   // 已成功：直接返回原订单号
-    if (pending) return pending;                    // 请求中：复用同一个 Promise
+    if (orderId) return Promise.resolve(orderId); // 已成功：直接返回原订单号
+    if (pending) return pending;                  // 请求中：复用同一个 Promise
+    const deliveryAddress = context.serviceMode === 'delivery' ? positiveId(addressId) : null;
+    if (context.serviceMode === 'delivery' && !deliveryAddress)
+      return Promise.reject(new Error('请选择收货地址'));
     pending = request.post('/api/orders/submit', null, {
       headers: { 'Idempotency-Key': requestId },
-      params: { businessId: context.businessId, serviceMode: context.serviceMode }
-    }).then(response => (orderId = Number(response.data)))
-      .finally(() => { pending = null; });
+      params: {
+        businessId: context.businessId, serviceMode: context.serviceMode,
+        ...(deliveryAddress ? { addressId: deliveryAddress } : {}),
+        ...(context.foodIds ? { foodIds: context.foodIds.join(',') } : {})
+      }
+    }).then(response => {
+      if (!response?.success || !positiveId(response.data))
+        throw new Error(response?.message || '下单失败，请重试');
+      return (orderId = Number(response.data));
+    }).finally(() => { pending = null; });
     return pending;
   };
 }
@@ -265,7 +274,7 @@ export function createOrderSubmitter(request, makeKey = () => crypto.randomUUID(
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=.72\linewidth]{srs/16-key-page-wireframes.png}
+  \includegraphics[width=.60\linewidth]{srs/16-key-page-wireframes.png}
   \caption{需求阶段核心页面线框原型}\label{fig:def-wireframe}
 \end{figure}
 
@@ -326,7 +335,7 @@ export function createOrderSubmitter(request, makeKey = () => crypto.randomUUID(
 
 \subsection{一笔订单的四端旅程}\label{sec:order-journey}
 
-为了检验四端能否真正接得上，我们在部署好的演示环境中，用 \code{demo_user}、\code{demo_merchant} 和 \code{demo_rider} 三个账号从头到尾走了一笔真实的外送订单（订单号 1033），并在每个关键节点截图（图~\ref{fig:journey-customer} 至图~\ref{fig:journey-notify}）。
+为了直观检验四端状态能否连续衔接，我们在 11 月 16 日基线验收所用的同一套 MySQL 8.0.46 演示环境中，于 2026 年 12 月 6 日用 \code{demo_user}、\code{demo_merchant} 和 \code{demo_rider} 三个账号从头到尾补拍了一笔真实的外送订单全旅程（订单号 1033，图~\ref{fig:journey-customer} 至图~\ref{fig:journey-notify}；因系后续补拍，骑手问候栏、支付回执与通知时间线均真实记录当日时间 2026-12-06）。
 
 \paragraph{顾客下单}顾客在“北洋食堂·现炒”选了照烧鸡腿饭和番茄滑蛋牛肉饭各一份，购物车按店铺分组，底栏显示商品合计 40.80 元，并提示另需配送费 2 元。结算时确认收货地址后提交订单，进入在线支付页：页面逐项列出配送费、\textbf{商家及会员优惠 4.89 元}和校园午餐红包 3.00 元，应付 \textbf{34.91 元}，与上文计价公式的推算完全一致。
 
@@ -365,9 +374,9 @@ export function createOrderSubmitter(request, makeKey = () => crypto.randomUUID(
 
 \begin{figure}[!htb]
   \centering
-  \subshot{.235\linewidth}{live/c5-paid.png}{(a) 支付回执}\hspace{1.2em}
-  \subshot{.235\linewidth}{live/c7-notify.png}{(b) 通知时间线}\hspace{1.2em}
-  \subshot{.235\linewidth}{live/x-orderlist.png}{(c) 确认收货}
+  \subshot{.218\linewidth}{live/c5-paid.png}{(a) 支付回执}\hspace{1.4em}
+  \subshot{.218\linewidth}{live/c7-notify.png}{(b) 通知时间线}\hspace{1.4em}
+  \subshot{.218\linewidth}{live/x-orderlist.png}{(c) 确认收货}
   \caption{四端旅程之四：回执、通知与收货确认}\label{fig:journey-notify}
 \end{figure}
 
@@ -377,6 +386,4 @@ export function createOrderSubmitter(request, makeKey = () => crypto.randomUUID(
 
 这次走查也顺带检验了几项关键的非功能需求：页面在 375--405~px 宽的手机视口与桌面宽屏下均没有出现横向溢出或按钮遮挡，四套 CSS 变量主题在跨页跳转与整页刷新后均能按已保存偏好准确恢复；路由守卫与服务端鉴权共同拦截了直接输入 URL 跨越角色边界的访问尝试，确保顾客、商家、骑手与管理员会话互不串扰。每次状态推进后，其余三端刷新即可看到一致的新状态，没有发生前端缓存与服务端枚举错位；未配置高德或外部大模型密钥时，地址录入、距离兜底与本地菜单筛选均按约定平滑降级，整个过程没有出现需要手工改库才能继续的情况。
 
-与此同时，订单 1033 的全链路走查与前文的 22 项用户故事、五层架构、23 张数据表和 135 个接口形成了闭环对照：顾客端加购与结算核对对应 \code{OrderPricingService} 的服务端权威计价，建单防重与防超卖对应幂等键唯一索引与库存条件更新，骑手并发抢单对应 \code{delivery_task} 的乐观版本锁，而消息提醒则由站内通知持久化与 WebSocket 实时推送共同兜底。每一处界面交互都能落回确定的接口契约，每一次状态流转都能在数据库快照与资产流水中查到对应记录。为了防止后续界面改版或接口迭代破坏已跑通的交易链路，团队还将订单 1033 涉及的四端账号凭证、接口调用顺序、预期状态编码及关键数据库断言整理为可重复执行的验收剧本，与外送主流程、到店自取时的起送价与配送费豁免规则、取消订单后的库存与资产回退，以及外部服务无密钥降级一并列入交付前的冒烟测试清单。
-
-回顾本章的定义工作，项目从校园外卖高频场景出发，先后锁定了 TQCS 验收口径与范围边界，确立了四端共享认证、服务端权威计价、成交快照隔离和状态机单向推进四条核心架构约束，并经由 UML 模型、数据库字典、REST 契约与实机界面完成了从抽象需求到可验证设计的逐层细化。明确上述产品目标、架构边界与可验证契约之后，下一章将说明团队如何在三周迭代周期内通过轻量级 Scrum 与 CMM3 过程管理把这些设计逐步落地为可运行版本。
+与此同时，订单 1033 的全链路走查与前文的 22 项用户故事、五层架构、23 张数据表和 135 个接口形成了闭环对照：顾客端加购与结算核对对应 \code{OrderPricingService} 的服务端权威计价，建单防重与防超卖对应幂等键唯一索引与库存条件更新，骑手并发抢单对应 \code{delivery_task} 的乐观版本锁，而消息提醒则由站内通知持久化与 WebSocket 实时推送共同兜底。团队将订单 1033 涉及的四端凭证、调用顺序、预期状态编码及外送/自取、取消回退、外部服务降级场景整理为交付前冒烟测试清单。明确上述产品目标、架构边界与可验证契约之后，下一章将说明团队如何在三周迭代周期内通过轻量级 Scrum 与 CMM3 过程管理把这些设计逐步落地为可运行版本。

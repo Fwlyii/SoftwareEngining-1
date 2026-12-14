@@ -47,7 +47,7 @@
   \draw[dashed,black!55,line width=.5pt] (94,185) -- (418,185);
   \node[anchor=west,font=\fontsize{6.6bp}{7.6bp}\selectfont\itshape,fill=white,inner sep=1.2pt,text=black!70] at (124,174) {[图片识菜 / 语音转写（脱事务外调，10s 超时）]};
   \draw[msg] (\xb+2.5,158) -- node[mlbl,above=1.5pt]{调用 DashScope 识别} (\xd-2.5,158);
-  \draw[ret] (\xd-2.5,140) -- node[mlbl,above=1.5pt]{菜名关键词 / 失败返 503 提示} (\xb+2.5,140);
+  \draw[ret] (\xd-2.5,140) -- node[mlbl,above=1.5pt]{菜名关键词 / 未配置返 409 或超时回退} (\xb+2.5,140);
   \draw[msg] (\xb+2.5,122) -- node[mlbl,above=1.5pt,pos=0.62]{按关键词回查真实在售菜品} (\xe,122);
 
   % 3. 返回卡片并人工确认加购

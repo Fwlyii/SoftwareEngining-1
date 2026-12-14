@@ -43,8 +43,9 @@
     + 商品 ID: string\\+ 商品名称: string\\+ 价格: decimal\\+ 库存: int\\
     + 上架状态: ProductStatus\\+ 月销量: int\\+ 限购数量: int\\+ 折扣: decimal}};
 
-  \draw[link] (129.5,44) -- node[count,above,pos=.13]{1} node[count,below,pos=.47]{拥有}
-    node[count,above,pos=.87]{1} (148.5,44);
+  \draw[link] (129.5,44) -- node[count,above,pos=.06,anchor=south west]{1..*}
+    node[count,below,pos=.94,anchor=north east]{0..*} (148.5,44);
+  \node[count,above] at (139,26) {拥有};
   \draw[link] (277.5,44) -- node[count,above,pos=.23]{1}
     node[count,below,pos=.80]{0..1} (296.5,44);
   \draw[link] ([xshift=-33pt]user.south) -- ++(0,-9pt) -|
@@ -82,10 +83,14 @@
   \draw[link] (277.5,370) -- node[count,below,near start]{0..*}
     node[count,above,near end]{1} (296.5,370);
 
-  \draw[black!45,line width=.4pt] (1,332) -- (127,332);
-  \node[annotation,anchor=north west] at (1,341) {%
+  \draw[black!45,line width=.4pt] (1,316) -- (127,316);
+  \node[annotation,anchor=north west] at (1,324) {%
+    \textbf{账号与会话角色}\\[1pt]
+    账号与角色为多对多关联\\
+    （\texttt{user\_authority}），单次\\
+    登录会话仅选中一个当前角色。\\[6pt]
     \textbf{店铺营业状态}\\[1pt]
-    营业 / 休息 / 临时闭店\\[8pt]
+    营业 / 休息 / 临时闭店\\[6pt]
     \textbf{商品业务属性}\\[1pt]
     保存价格、库存、上架状态、\\
     月销量、限购数量和折扣。};

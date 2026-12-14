@@ -209,7 +209,7 @@ docker compose -f docker-compose.demo.yml ps -a
 
 \subsection{手动部署与运行复核}
 
-2026 年 11 月 16 日实机截图时，我们在无法启动 Docker 的主机上手动搭建了隔离环境：先启动用户态 MySQL 8.0，按顺序导入基表 \code{elm_v2.sql}、增量迁移脚本和演示种子；后端由 OpenJDK 17 运行 \code{elm_bk-0.0.1-SNAPSHOT.jar}，用 \code{SPRING_DATASOURCE_URL} 指定隔离库，注入随机生成的 \code{JWT_SECRET} 并打开 \code{APP_DEMO_ENABLED}；前端设好 \code{VUE_APP_API_BASE_URL} 后以 \code{npm run serve} 启动。截图访问的是本机 18381 端口的前端和 18380 端口的后端，浏览器走查通过后端接口读写 MySQL 8.0.46，后端自动化测试仍运行在独立的 H2 内存库中互不干扰。若后端监听端口或本机地址发生调整，需同步更新 \code{VUE_APP_API_BASE_URL} 并重启前端开发服务，确保代理与跨域配置一致。
+2026 年 11 月 16 日在快照 \code{6ddb219} 上采集四端常规功能与降级界面截图（图~\ref{fig:def-ui-customer} 至图~\ref{fig:def-ui-admin}、图~\ref{fig:ai-screens}）时，我们在无法启动 Docker 的主机上手动搭建了隔离环境：先启动用户态 MySQL 8.0，按顺序导入基表 \code{elm_v2.sql}、增量迁移脚本和演示种子；后端由 OpenJDK 17 运行 \code{elm_bk-0.0.1-SNAPSHOT.jar}，用 \code{SPRING_DATASOURCE_URL} 指定隔离库，注入随机生成的 \code{JWT_SECRET} 并打开 \code{APP_DEMO_ENABLED}；前端设好 \code{VUE_APP_API_BASE_URL} 后以 \code{npm run serve} 启动。截图访问的是本机 18381 端口的前端和 18380 端口的后端，浏览器走查通过后端接口读写 MySQL 8.0.46，后端自动化测试仍运行在独立的 H2 内存库中互不干扰；12 月 6 日订单 1033 的四端全旅程补拍（图~\ref{fig:journey-customer} 至图~\ref{fig:journey-notify} 及附录图~\ref{fig:app-ui-more}）亦复用同一套隔离演示环境，故对应界面真实记录了补拍当日的 2026-12-06 日期。若后端监听端口或本机地址发生调整，需同步更新 \code{VUE_APP_API_BASE_URL} 并重启前端开发服务，确保代理与跨域配置一致。
 
 部署异常按出现的环节分段排查，既能避免误删已有演示数据，也能把定位范围迅速收窄到单个容器或配置项（完整故障对照与处置命令见附录表~\ref{tab:deploy-troubleshoot}）：
 \begin{reportpoints}
