@@ -1,6 +1,6 @@
 # 《软件工程 1》课程设计报告 · LaTeX 源码（润色排版版）
 
-第十组项目 **“轻量级外卖服务平台”** 的课程设计报告源码。代码仓库：`https://github.com/Fwlyii/lightweight-takeout-platform.git`。
+**“轻量级外卖服务平台”** 项目的课程设计报告源码。代码仓库：`https://github.com/Fwlyii/lightweight-takeout-platform.git`。
 
 本版在纯橙版的基础上做了三项打磨：正文改成更自然的叙述口吻；修正了表格孤字、越界与末页空页等排版问题；6 张曲线类图表按科研绘图规范重绘。查阅型表格归入分类附录，正文结合并排对照、定义与算法框。全书 109 页（含封面、目录、正文 7 章与参考文献，附录 A–G）。
 
@@ -15,7 +15,7 @@
 ## 快速编译
 
 - **Overleaf**：上传整个目录，Compiler 选 **XeLaTeX**，Main document 选 `tjumain.tex`。
-- **本地**：在本目录运行 `sh build.sh`。需要 TeX Live，包含 `ctex`、`xecjk`、`newtx`、`titlesec`、`wrapfig`、`pgf/tikz`、`listings`、`booktabs`、`tabularx`、`longtable`、`needspace`、`placeins` 等常用宏包。脚本编译三遍后输出 `tjumain.pdf`。
+- **本地**：在本目录运行 `sh build.sh`。需要 TeX Live，包含 `ctex`、`xecjk`、`newtx`、`titlesec`、`wrapfig`、`pgf/tikz`、`listings`、`booktabs`、`tabularx`、`longtable`、`needspace`、`placeins` 等常用宏包。脚本编译三遍后输出 `3024232129_李承文.pdf`。
 - **字体开箱即用**：`setup/report-fonts/` 内置 Fandol 宋体、黑体、仿宋、楷体字体文件（题记使用完整版 FandolKai-Regular.otf），不需要另装中文字体。西文优先使用本机的 Times New Roman，没有时自动换成度量一致的 TeX Gyre Termes。Fandol 缺字时依次回退到 Noto Serif CJK SC、Songti SC。
 
 ## 目录结构
@@ -86,9 +86,9 @@ tools/
 
 ```sh
 sh build.sh
-python3 tools/layout_check.py tjumain.pdf 2 102   # 占位不足 45%、大块空白、段末短行
-python3 tools/short_lines.py tjumain.pdf 2 102    # 正文与表格中的 1–3 字孤行
-python3 tools/margin_check.py tjumain.pdf         # 图表或文字超出版心、压到页脚
+python3 tools/layout_check.py 3024232129_李承文.pdf 2 102   # 占位不足 45%、大块空白、段末短行
+python3 tools/short_lines.py 3024232129_李承文.pdf 2 102    # 正文与表格中的 1–3 字孤行
+python3 tools/margin_check.py 3024232129_李承文.pdf         # 图表或文字超出版心、压到页脚
 ```
 
 需要 Python 3、`numpy`、`Pillow` 与 poppler（`pdftoppm`、`pdftotext`）。当前版本两项检查均通过（`layout_check` 报出的第 30 页行末“。”是标点悬挂，并非孤行）。换字体编译后断行会变化，建议每次正式编译后再跑一次。

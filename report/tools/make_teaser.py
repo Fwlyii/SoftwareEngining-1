@@ -180,7 +180,7 @@ def build_teaser():
             ha="left", va="center", fontproperties=fp(9.4, True), color=BODY, zorder=6)
     ax.plot([59.7, 76.0], [103.6, 103.6], color=NAVY, lw=1.6, zorder=6)
     ax.plot([76.8, 92.8], [103.6, 103.6], color=TEAL, lw=1.6, zorder=6)
-    ax.text(59.7, 101.0, "软件 = 程序 + 数据 + 文档  |  天津大学《软件工程 1》第十组",
+    ax.text(59.7, 101.0, "软件 = 程序 + 数据 + 文档  |  天津大学《软件工程 1》",
             ha="left", va="center", fontproperties=fp(7.5, False), color=MUTED, zorder=6)
 
     # =================================================================
