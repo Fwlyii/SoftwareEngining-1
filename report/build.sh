@@ -6,5 +6,5 @@ for pass in 1 2 3; do
     xelatex -no-pdf -interaction=nonstopmode -halt-on-error tjumain.tex > /dev/null
 done
 xdvipdfmx -q -o tjumain-build.pdf tjumain.xdv
-mv tjumain-build.pdf 3024232129_李承文.pdf
-echo "编译完成：3024232129_李承文.pdf"
+mv tjumain-build.pdf 3024232129李承文.pdf
+echo "编译完成：3024232129李承文.pdf"
